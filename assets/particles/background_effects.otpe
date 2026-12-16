@@ -1,0 +1,257 @@
+Particle
+  name: bg1
+  duration: 3.5
+  size: 1 1
+  min-velocity: 0.02
+  max-velocity: 0.05
+  min-velocity-angle: 0
+  max-velocity-angle: 360
+  min-scale: 0.3
+  max-scale: 0.8
+  texture: textures/fog_purple
+  blend-mode: add
+Particle
+  name: bg2
+  duration: 5.0
+  size: 1 1
+  min-velocity: 0.01
+  max-velocity: 0.06
+  min-velocity-angle: 0
+  max-velocity-angle: 360
+  min-scale: 0.01
+  max-scale: 0.03
+  texture: textures/particle_purple
+  blend-mode: add
+
+Effect
+  name: background_effect
+  requires-accel: true
+
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.2 -0.4
+      max-position: 1.2 0.4
+      burst-rate: 15
+      burst-count: 1
+      particle-type: bg1
+    RadialForceAffector
+      ignore-x: true
+      acceleration: 0.1
+    DampingAffector
+      damping: 0.9
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #000000
+        -0.5 ; #222222
+        -1.0 ; #000000
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.2 -0.4
+      max-position: 1.2 0.4
+      burst-rate: 30
+      burst-count: 1
+      particle-type: bg2
+    DampingAffector
+      damping: 0.9
+    ScaleInterpolatorAffector
+      steps:
+        -0.0 ; 0
+        -0.5 ; 0.03
+        -1.0 ; 0
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #000000
+        -0.5 ; #888888
+        -1.0 ; #000000
+
+Particle
+  name: lugiaFog
+  duration: 3.5
+  size: 1 1
+  min-velocity: 0.02
+  max-velocity: 0.05
+  min-velocity-angle: 0
+  max-velocity-angle: 360
+  min-scale: 0.3
+  max-scale: 0.8
+  texture: textures/fog_blue
+  blend-mode: add
+
+Particle
+  name: lugiaParticle
+  duration: 5.0
+  size: 0.5 0.5
+  min-velocity: 0.01
+  max-velocity: 0.2
+  min-velocity-angle: 0
+  max-velocity-angle: 360
+  min-scale: 0.001
+  max-scale: 0.003
+  texture: textures/particle_blue2
+  blend-mode: add
+
+Particle
+  name: hoohParticle
+  duration: 5.0
+  size: 0.5 0.5
+  min-velocity: 0.01
+  max-velocity: 0.2
+  min-velocity-angle: 0
+  max-velocity-angle: 360
+  min-scale: 0.001
+  max-scale: 0.003
+  texture: textures/particle_red
+  blend-mode: add
+
+Particle
+  name: celebiParticle
+  duration: 5.0
+  size: 0.5 0.5
+  min-velocity: 0.01
+  max-velocity: 0.2
+  min-velocity-angle: 0
+  max-velocity-angle: 360
+  min-scale: 0.001
+  max-scale: 0.003
+  texture: textures/particle_green
+  blend-mode: add
+
+Effect
+  name: lugia_effect
+  requires-accel: true
+
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.2 -0.4
+      max-position: 1.2 0.4
+      burst-rate: 30
+      burst-count: 1
+      particle-type: lugiaParticle
+    DampingAffector
+      damping: 0.5
+    ScaleInterpolatorAffector
+      steps:
+        -0.0 ; 0
+        -0.5 ; 0.03
+        -1.0 ; 0
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #000000
+        -0.5 ; #888888
+        -1.0 ; #000000
+
+Effect
+  name: hooh_effect
+  requires-accel: true
+
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.2 -0.4
+      max-position: 1.2 0.4
+      burst-rate: 30
+      burst-count: 1
+      particle-type: hoohParticle
+    DampingAffector
+      damping: 0.5
+    ScaleInterpolatorAffector
+      steps:
+        -0.0 ; 0
+        -0.5 ; 0.03
+        -1.0 ; 0
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #000000
+        -0.5 ; #888888
+        -1.0 ; #000000
+
+Effect
+  name: celebi_effect
+  requires-accel: true
+
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.2 -0.4
+      max-position: 1.2 0.4
+      burst-rate: 30
+      burst-count: 1
+      particle-type: celebiParticle
+    DampingAffector
+      damping: 0.5
+    ScaleInterpolatorAffector
+      steps:
+        -0.0 ; 0
+        -0.5 ; 0.03
+        -1.0 ; 0
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #000000
+        -0.5 ; #888888
+        -1.0 ; #000000
+
+Particle
+  name: fogBack
+  min-duration: 18
+  max-duration: 22
+  size: 2 1
+  min-velocity: 0.045
+  max-velocity: 0.06
+  min-velocity-angle: 179
+  max-velocity-angle: 181
+  min-scale: 0.7
+  max-scale: 1.1
+  texture-pattern-size: 2 2
+  texture: textures/fog_white
+  blend-mode: blend
+
+Particle
+  name: fogFront
+  min-duration: 12
+  max-duration: 15
+  size: 2 1
+  min-velocity: 0.075
+  max-velocity: 0.1
+  min-velocity-angle: 179
+  max-velocity-angle: 181
+  min-scale: 0.4
+  max-scale: 0.7
+  texture-pattern-size: 2 2
+  texture: textures/fog_white
+  blend-mode: blend
+
+Effect
+  name: fog_effect
+  requires-accel: true
+
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.0 -0.6
+      max-position: 1.4 0.6
+      burst-rate: 0.65
+      burst-count: 1
+      particle-type: fogBack
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #b0b6bc00
+        -0.15 ; #b0b6bc3c
+        -0.75 ; #b0b6bc3c
+        -1.0 ; #b0b6bc00
+  System
+    incremental-time: true
+    RectangleEmitter
+      min-position: -1.0 -0.6
+      max-position: 1.4 0.6
+      burst-rate: 0.9
+      burst-count: 1
+      particle-type: fogFront
+    ColorInterpolatorAffector
+      steps:
+        -0.0 ; #b0b6bc00
+        -0.15 ; #b0b6bc2c
+        -0.75 ; #b0b6bc2c
+        -1.0 ; #b0b6bc00
