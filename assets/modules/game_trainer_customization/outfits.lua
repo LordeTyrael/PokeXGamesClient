@@ -2,7 +2,7 @@
 
 Outfit = {}
 
-local _buildOutfitList, _buildGenderCatalog, _sortOutfits, _addGroupOutfit, _addUnlockedType, _updateFavoriteOutfits, _updateExpBonusFilter, _findOutfit, _findGenderCounterpart, _findFavoriteOutfit, _isSameOutfit, _getExpBonusPercent, _getOutfitGender, _getShownGender, _getShownCatalog, _getSelectedOutfit, _onChangeSelectedAddon, _onChangeSelectedColor, _onChangeSelectedCategory, _updatePreview, _updatePreviewFavorite, _updateStage, _updateAddons, _setOutfitColors, _copyCurrentColors, _selectColorBox, _loadFavorites, _saveFavorites, _onChangeFavorites, _updateConfirmButton, _showOutfit, _updateCardExpBonus, _getDisplayOutfit, p_receivedOutfits, p_genderCatalogs, p_currentOutfitColors, p_tauntEvent, p_baseOutfit, p_baseGender, p_addonRadioGroup, p_categoryRadioGroup, p_colorRadioGroup
+local _buildOutfitList, _buildGenderCatalog, _sortOutfits, _addGroupOutfit, _addUnlockedType, _updateFavoriteOutfits, _updateOutfitBonusFilter, _findOutfit, _findGenderCounterpart, _findFavoriteOutfit, _isSameOutfit, _hasOutfitBonus, _getOutfitBonuses, _getBonusesItemId, _formatBonusTooltip, _getOutfitGender, _getShownGender, _getShownCatalog, _getSelectedOutfit, _onChangeSelectedAddon, _onChangeSelectedColor, _onChangeSelectedCategory, _updatePreview, _updatePreviewFavorite, _updatePreviewBonuses, _updateStage, _updateAddons, _setOutfitColors, _copyCurrentColors, _selectColorBox, _loadFavorites, _saveFavorites, _onChangeFavorites, _updateConfirmButton, _showOutfit, _updateCardBonus, _getDisplayOutfit, p_receivedOutfits, p_genderCatalogs, p_currentOutfitColors, p_tauntEvent, p_baseOutfit, p_baseGender, p_addonRadioGroup, p_categoryRadioGroup, p_colorRadioGroup
 
 function Outfit.init()
 	e_currentOutfit = e_currentOutfitPanel:getChildById("outfit")
@@ -56,6 +56,10 @@ function Outfit.parseOutfitList(params)
 		outfit.outfit = {
 			type = outfit.outfit
 		}
+
+		for _, bonus in ipairs(outfit.bonuses or {}) do
+			bonus.endTime = g_clock.seconds() + bonus.remainingSeconds
+		end
 
 		table.insert(p_receivedOutfits, outfit)
 	end
@@ -331,7 +335,7 @@ function Outfit.createCard(grid, outfitInfo)
 	card:getChildById("outfit"):setOutfit(displayOutfit)
 	card:setOn(outfitInfo.unlocked == false)
 	updateCardLock(card, outfitInfo.shopInfo)
-	_updateCardExpBonus(card, outfitInfo)
+	_updateCardBonus(card, outfitInfo)
 
 	if e_toggleFavorites:isOn() then
 		card:change()
@@ -344,9 +348,9 @@ function Outfit.getShownOutfits()
 	local catalog = _getShownCatalog()
 	local outfits = e_toggleFavorites:isOn() and catalog.favorites or catalog.list
 	local searchText = e_searchWidget:getText():utf8lower()
-	local isExpBonusFilterOn = e_expBonusFilter:isOn()
+	local isOutfitBonusFilterOn = e_outfitBonusFilter:isOn()
 
-	if searchText == "" and not isExpBonusFilterOn then
+	if searchText == "" and not isOutfitBonusFilterOn then
 		return outfits
 	end
 
@@ -355,7 +359,7 @@ function Outfit.getShownOutfits()
 	for _, outfitInfo in ipairs(outfits) do
 		local isSearchMatch = (outfitInfo.search or outfitInfo.name):utf8lower():find(searchText, 1, true)
 
-		if isSearchMatch and (not isExpBonusFilterOn or _getExpBonusPercent(catalog, outfitInfo)) then
+		if isSearchMatch and (not isOutfitBonusFilterOn or _hasOutfitBonus(catalog, outfitInfo.outfit.type)) then
 			table.insert(shownOutfits, outfitInfo)
 		end
 	end
@@ -373,7 +377,7 @@ function _buildOutfitList()
 	}
 
 	_updateFavoriteOutfits()
-	_updateExpBonusFilter()
+	_updateOutfitBonusFilter()
 end
 
 function _buildGenderCatalog(outfits, gender)
@@ -381,12 +385,12 @@ function _buildGenderCatalog(outfits, gender)
 		list = {},
 		groups = {},
 		unlockedTypes = {},
-		expBonusPercents = {}
+		bonuses = {}
 	}
 
 	for _, outfit in ipairs(outfits) do
 		if outfit.gender == nil or outfit.gender == gender then
-			catalog.expBonusPercents[outfit.outfit.type] = outfit.outfitExpBonusPercent
+			catalog.bonuses[outfit.outfit.type] = outfit.bonuses
 
 			if outfit.groupId then
 				_addGroupOutfit(catalog, outfit)
@@ -399,18 +403,18 @@ function _buildGenderCatalog(outfits, gender)
 
 	for _, group in pairs(catalog.groups) do
 		local names = {}
-		local expBonusPercent
+		local bonuses
 
 		for _, outfit in ipairs(group.outfits) do
 			table.insert(names, outfit.name)
 
-			expBonusPercent = expBonusPercent or catalog.expBonusPercents[outfit.outfit.type]
+			bonuses = bonuses or catalog.bonuses[outfit.outfit.type]
 		end
 
 		group.entry.search = table.concat(names, "-")
 
 		for _, outfit in ipairs(group.outfits) do
-			catalog.expBonusPercents[outfit.outfit.type] = expBonusPercent
+			catalog.bonuses[outfit.outfit.type] = bonuses
 		end
 	end
 
@@ -498,20 +502,30 @@ function _updateFavoriteOutfits()
 	end
 end
 
-function _updateExpBonusFilter()
-	local hasExpBonus = false
+function _updateOutfitBonusFilter()
+	local bonuses = {}
 
 	for _, catalog in pairs(p_genderCatalogs) do
-		if not table.empty(catalog.expBonusPercents) then
-			hasExpBonus = true
+		for _, outfitBonuses in pairs(catalog.bonuses) do
+			for _, bonus in ipairs(outfitBonuses) do
+				table.insert(bonuses, bonus)
+			end
 		end
 	end
 
-	e_expBonusFilter:setVisible(hasExpBonus)
+	local hasOutfitBonus = not table.empty(bonuses)
 
-	if not hasExpBonus then
-		e_expBonusFilter:setOn(false)
+	e_outfitBonusFilter:setVisible(hasOutfitBonus)
+
+	if not hasOutfitBonus then
+		e_outfitBonusFilter:setOn(false)
+
+		return
 	end
+
+	local itemId = _getBonusesItemId(bonuses)
+
+	e_outfitBonusFilter:getChildById("icon"):setItemId(itemId)
 end
 
 function _findOutfit(catalog, lookType)
@@ -558,8 +572,38 @@ function _isSameOutfit(outfit, otherOutfit)
 	return outfit.type == otherOutfit.type and outfit.head == otherOutfit.head and outfit.body == otherOutfit.body and outfit.legs == otherOutfit.legs and outfit.feet == otherOutfit.feet
 end
 
-function _getExpBonusPercent(catalog, outfitInfo)
-	return catalog.expBonusPercents[outfitInfo.outfit.type]
+function _hasOutfitBonus(catalog, lookType)
+	return catalog.bonuses[lookType] ~= nil
+end
+
+function _getOutfitBonuses(catalog, lookType)
+	return catalog.bonuses[lookType] or {}
+end
+
+function _getBonusesItemId(bonuses)
+	local bonusType = bonuses[1].type
+
+	for _, bonus in ipairs(bonuses) do
+		if bonus.type ~= bonusType then
+			return MULTIPLE_OUTFIT_BONUSES_ITEM_ID
+		end
+	end
+
+	return ConfigByOutfitBonusType[bonusType].itemId
+end
+
+function _formatBonusTooltip(bonuses)
+	local bonusTexts = {}
+
+	for _, bonus in ipairs(bonuses) do
+		local bonusText = string.format(ConfigByOutfitBonusType[bonus.type].text, bonus.value)
+
+		table.insert(bonusTexts, string.format("<highlight>%s</highlight>", bonusText))
+	end
+
+	local text = string.format(e_outfitBonusList.baseTextTooltip, string.formatStrings(bonusTexts))
+
+	return string.format("<span style=\"display:inline-block;text-align:center\">%s</span>", text)
 end
 
 function _getOutfitGender(lookType)
@@ -649,6 +693,44 @@ function _updatePreviewFavorite(outfitInfo)
 	updatePreviewFavorite(e_outfitFavoriteButton, outfitInfo.unlocked ~= false, isFavorite)
 end
 
+function _updatePreviewBonuses(lookType)
+	for _, bonusWidget in ipairs(e_outfitBonusList:getChildren()) do
+		if bonusWidget ~= e_outfitBonusEvent then
+			bonusWidget:destroy()
+		end
+	end
+
+	local catalog = _getShownCatalog()
+	local bonuses = _getOutfitBonuses(catalog, lookType)
+	local endTime
+
+	for index, bonus in ipairs(bonuses) do
+		local config = ConfigByOutfitBonusType[bonus.type]
+		local tooltip = _formatBonusTooltip({
+			bonus
+		})
+		local bonusWidget = e_styler:createWidget("OutfitBonusWidget", e_outfitBonusList)
+
+		e_outfitBonusList:moveChildToIndex(bonusWidget, index)
+		bonusWidget:getChildById("icon"):setItemId(config.itemId)
+		bonusWidget:getChildById("text"):setText(string.format(config.valueText, bonus.value))
+		bonusWidget:setTooltip(tooltip)
+
+		endTime = math.min(endTime or bonus.endTime, bonus.endTime)
+	end
+
+	if endTime then
+		local remainingSeconds = endTime - g_clock.seconds()
+		local remainingTime = gameutil.convertTime(remainingSeconds)
+
+		e_outfitBonusEvent:setText(gameutil.convertTimeMillis(remainingSeconds * 1000))
+		e_outfitBonusEvent:setTooltip(string.format(e_outfitBonusEvent.baseTextTooltip, remainingTime))
+	end
+
+	e_outfitBonusEvent:setVisible(endTime ~= nil)
+	e_outfitBonusPanel:setCustomState("hasBonus", not table.empty(bonuses))
+end
+
 function _updateStage(outfitInfo, outfit)
 	e_currentOutfit:setOutfit(outfit)
 
@@ -683,6 +765,8 @@ function _updateStage(outfitInfo, outfit)
 		e_tauntButton:setVisible(false)
 		e_randomTauntInfo:setVisible(false)
 	end
+
+	_updatePreviewBonuses(outfit.type)
 end
 
 function _updateAddons(outfits)
@@ -778,17 +862,21 @@ function _showOutfit(lookType)
 	selectGridEntry(e_outfitsGrid, entry)
 end
 
-function _updateCardExpBonus(card, outfitInfo)
-	local expBonusPercent = _getExpBonusPercent(_getShownCatalog(), outfitInfo)
+function _updateCardBonus(card, outfitInfo)
+	local catalog = _getShownCatalog()
+	local bonuses = _getOutfitBonuses(catalog, outfitInfo.outfit.type)
 
-	if not expBonusPercent then
+	if table.empty(bonuses) then
 		return
 	end
 
-	local expBonus = card:getChildById("expBonus")
+	local itemId = _getBonusesItemId(bonuses)
+	local tooltip = _formatBonusTooltip(bonuses)
+	local bonus = card:getChildById("bonus")
 
-	expBonus:setTooltip(string.format(expBonus.baseText, expBonusPercent))
-	expBonus:setVisible(true)
+	bonus:setItemId(itemId)
+	bonus:setTooltip(tooltip)
+	bonus:setVisible(true)
 end
 
 function _getDisplayOutfit(outfitInfo)

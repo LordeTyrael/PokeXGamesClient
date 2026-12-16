@@ -72,3 +72,47 @@ CinematicsWindow < MainWindowHeadless
     anchors.left: parent.horizontalCenter
     margin-left: 5sp
     @slot onClick: emit(self:getParent(), 'onEscape')
+
+CinematicSkipButton < TextHandButton
+  id: cinematicSkipButton
+  !text: tr('Skip')
+  size: 116sp 32sp
+  anchors.top: topMenu.bottom
+  anchors.horizontalCenter: topMenu.horizontalCenter
+  margin-top: 34sp
+  text-align: center
+  text-padding-right: 24sp
+  font-style: bold
+  font-size: 1.1em
+  color: pallet-idle
+  background-color: pallet-a-3-heavy
+  background-border-radius: 16sp
+  focusable: false
+  visible: false
+  @slot onClick: onClickSkip()
+  @forward-state hover
+  @forward-state pressed
+
+  $hover:
+    color: pallet-hover
+    background-color: button-hover
+  $pressed:
+    color: pallet-pressed
+  @transition background-color: 0.2s cubic ease-out
+
+  UIWidget
+    size: 20sp 20sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 8sp
+    background-color: pallet-blue-idle
+    background-border-radius: 10sp
+    icon-source: @FontAwesome-flat-12sp-xf04e
+    icon-align: center
+    icon-color: white
+    phantom: true
+
+    $hover:
+      background-color: pallet-blue-hover
+    $pressed:
+      background-color: pallet-blue-pressed

@@ -52,16 +52,15 @@ OutfitSelectorPanel < SelectorCard
     @slot onClick: function(self) Outfit.removeFavorite(self:getParent()) end
 
   PlainItem
-    id: expBonus
+    id: bonus
     size: 24sp 24sp
     anchors.top: parent.top
     anchors.right: parent.right
     margin-top: 8sp
     margin-right: 4sp
-    item-id: 45377
     fixed-item-size: true
+    tooltip-html: true
     visible: false
-    @field baseText: tr('This outfit is temporarily granting %s%% bonus experience due to an active event')
     @field hideLook: true
 
     $changed:
@@ -211,8 +210,8 @@ GenderFilterButton < GridFilterButton
     $!on !hover:
       icon-color: pallet-disabled
 
-ExpBonusFilterButton < GridFilterButton
-  !tooltip: tr('Show outfits with bonus experience')
+OutfitBonusFilterButton < GridFilterButton
+  !tooltip: tr('Show outfits with bonuses')
   @forward-state hover
   @forward-state pressed
   @forward-state on
@@ -221,13 +220,44 @@ ExpBonusFilterButton < GridFilterButton
     !tooltip: tr('Show all outfits')
 
   PlainItem.phantom.button-transition-item-color
+    id: icon
     size: 30sp 30sp
     anchors.centerIn: parent
-    item-id: 45377
     fixed-item-size: true
 
     $!on !hover:
       item-color: pallet-disabled
+
+OutfitBonusWidget < Panel
+  height: 20sp
+  padding-right: 8sp
+  background-color: pallet-disabled-light
+  background-border-radius: 10sp
+  tooltip-html: true
+  phantom: false
+  layout: anchor
+    fit-horizontal-children: true
+
+  PlainItem.phantom
+    id: icon
+    size: 18sp 18sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 3sp
+    fixed-item-size: true
+
+  Label
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 24sp
+    text-auto-resize: true
+    font-size: 0.9em
+    color: pallet-yellow-idle
+
+OutfitPaletteWidthPanel < Panel
+  !width: 23 * math.ceil(dpunittopixels('14sp')) + 1
+  anchors.horizontalCenter: parent.horizontalCenter
 
 OutfitPanel < Panel
   Panel
@@ -252,8 +282,8 @@ OutfitPanel < Panel
         @bind self: e_toggleFavorites
         @slot onClick: Outfit.toggleFilter(self)
 
-      ExpBonusFilterButton
-        @bind self: e_expBonusFilter
+      OutfitBonusFilterButton
+        @bind self: e_outfitBonusFilter
         @slot onClick: Outfit.toggleFilter(self)
 
     SelectorGrid
@@ -298,6 +328,46 @@ OutfitPanel < Panel
         anchors.left: parent.left
         margin-left: 5sp
 
+    OutfitPaletteWidthPanel
+      @bind self: e_outfitBonusPanel
+      id: bonusPanel
+      anchors.top: currentOutfitPanel.bottom
+      minimum-height: 26sp
+      layout: verticalBox
+        fit-children: true
+      @custom-state hasBonus false
+      @forward-state hasBonus
+
+      Panel
+        @bind self: e_outfitBonusList
+        id: list
+        margin-top: 6sp
+        visible: false
+        layout: flow
+          align: topLeft
+          spacing: 6sp 4sp
+          fit-children: true
+        @field baseTextTooltip: tr('This outfit is temporarily granting %s due to an active event')
+        @custom-state hasBonus
+
+        $hasBonus:
+          visible: true
+
+        Label
+          @bind self: e_outfitBonusEvent
+          id: event
+          height: 20sp
+          text-horizontal-auto-resize: true
+          text-align: left
+          text-padding-left: 18sp
+          font-size: 0.9em
+          color: text-light-inactive
+          icon-source: @FontAwesome-flat-14sp-xf017
+          icon-color: text-light-inactive
+          icon-align: left
+          phantom: false
+          @field baseTextTooltip: tr('These bonuses are temporary and end with the event in %s')
+
     Panel
       @bind self: e_addonsContentPanel
       id: addonsPanel
@@ -334,12 +404,10 @@ OutfitPanel < Panel
         pixels-scroll: true
         step: 4em
 
-    Panel
+    OutfitPaletteWidthPanel
       @bind self: e_colorBoxPanel
       id: colorBoxPanel
-      !width: 23 * math.ceil(dpunittopixels('14sp')) + 1
-      anchors.top: currentOutfitPanel.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.top: bonusPanel.bottom
       margin-top: 45sp
       layout: flow
         align: top

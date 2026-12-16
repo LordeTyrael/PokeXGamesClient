@@ -40,12 +40,16 @@ local loadStages = {
 			"gameui",
 			"uikit",
 			{
-				startupOption = "-terminal",
-				name = "terminal"
+				name = "terminal",
+				startupOption = "-terminal"
 			},
 			{
-				startupOption = "-test-server",
-				name = "translation"
+				name = "translation",
+				startupOption = "-test-server"
+			},
+			{
+				name = "tableview",
+				startupOption = "-test-server"
 			},
 			{
 				name = "diagnostic",

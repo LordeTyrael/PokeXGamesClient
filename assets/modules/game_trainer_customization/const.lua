@@ -7,6 +7,19 @@ CollectionType = {
 	Outfits = "outfits",
 	Effects = "effects"
 }
+ConfigByOutfitBonusType = {
+	experience = {
+		valueText = "+%s%%",
+		itemId = 45377,
+		text = tr("+%s%% bonus experience")
+	},
+	criticalCollect = {
+		valueText = "+%s%%",
+		itemId = 44974,
+		text = tr("+%s%% profession critical collect chance")
+	}
+}
+MULTIPLE_OUTFIT_BONUSES_ITEM_ID = 45376
 UNLOCK_BONUS_ICONS = {
 	fly_speed = "xf72e",
 	move_speed = "xf70c"

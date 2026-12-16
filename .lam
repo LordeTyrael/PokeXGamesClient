@@ -1,9 +1,9 @@
-date: 0
+indexname: pxgmeclient
 assets:
   -
     path: /assets/appbuild.krev
-    hash: 79008fad7cb34370b6c2cdb48b022d247cfb7b1d
-    time: 1797343570
+    hash: bdda6b5eef04ae66534f3686b52636ce80667e95
+    time: 1797422422
   -
     path: /assets/appicon.kpng
     hash: 1c32be9955d3f73f14f687796fbe635688d677ad
@@ -1144,6 +1144,34 @@ assets:
     path: /assets/images/avatars/c9.kpng
     hash: af85bbcb47b88a31a931a36c0a13dd014525ab9a
     time: 1796473298
+  -
+    path: /assets/images/avatars/christmas2026_01.kpng
+    hash: 2f241f7ee725afdb84867a843eca2badf8533a4a
+    time: 1797422422
+  -
+    path: /assets/images/avatars/christmas2026_02.kpng
+    hash: cd3ddeb48b49959e33aedec7349cb3fe65873723
+    time: 1797422422
+  -
+    path: /assets/images/avatars/christmas2026_03.kpng
+    hash: 441343af9c5145586f8b6c6b56a2ed52ef224551
+    time: 1797422422
+  -
+    path: /assets/images/avatars/christmas2026_04.kpng
+    hash: efed75daa452c34c27068b48a02c9f3da6d71b2a
+    time: 1797422422
+  -
+    path: /assets/images/avatars/christmas2026_05.kpng
+    hash: c4c0c0a630299cabf19e085b1353cbe9a4a6cba2
+    time: 1797422422
+  -
+    path: /assets/images/avatars/christmas2026_06.kpng
+    hash: 32dfa853e9bef847b49b736cbf99b58e22d9855c
+    time: 1797422422
+  -
+    path: /assets/images/avatars/christmas2026_07.kpng
+    hash: 1430299721085b6b851838e21ec6be8fa78e8717
+    time: 1797422422
   -
     path: /assets/images/avatars/common0.kpng
     hash: f01169c328112042b388c23e76fbbece8360b740
@@ -3520,6 +3548,34 @@ assets:
     path: /assets/images/avatars/rounded/c9.kpng
     hash: 97510ec28982cf0775b7424e3b2d2347970eb5ef
     time: 1796473300
+  -
+    path: /assets/images/avatars/rounded/christmas2026_01.kpng
+    hash: 083540b0b376397947764c8ef48611bd416db4ed
+    time: 1797422422
+  -
+    path: /assets/images/avatars/rounded/christmas2026_02.kpng
+    hash: 411674de799f4b51c6a67b7dcbd22c0a7722555b
+    time: 1797422422
+  -
+    path: /assets/images/avatars/rounded/christmas2026_03.kpng
+    hash: f7fb0079fb1731a04271699afb668514ca9daf9e
+    time: 1797422422
+  -
+    path: /assets/images/avatars/rounded/christmas2026_04.kpng
+    hash: 458de1f40544a67ad9c574b12a1d6b0e5459a058
+    time: 1797422422
+  -
+    path: /assets/images/avatars/rounded/christmas2026_05.kpng
+    hash: 87ecd903756e77bbcde9b4c38d6f23a4da48449e
+    time: 1797422422
+  -
+    path: /assets/images/avatars/rounded/christmas2026_06.kpng
+    hash: 92291eac06bf0115eb86003b89ed670db5607431
+    time: 1797422422
+  -
+    path: /assets/images/avatars/rounded/christmas2026_07.kpng
+    hash: 62a54c9508a954b1477f59357f6cb989bee08c34
+    time: 1797422422
   -
     path: /assets/images/avatars/rounded/common0.kpng
     hash: 45d65468fac3017934b14c1a6911ee66d1bbd28e
@@ -7225,6 +7281,10 @@ assets:
     hash: ac4ceba8fc487ba7d5d182f0ef0458c38ea73a9e
     time: 1675258264
   -
+    path: /assets/images/icons/christmas_jessie_james.kpng
+    hash: 393aa8293da79bcddc0c34770722b23457a608d7
+    time: 1797422422
+  -
     path: /assets/images/icons/diamond.kpng
     hash: d8a7273e1344986028a93246beb4b09573426dc0
     time: 1666891896
@@ -7272,6 +7332,10 @@ assets:
     path: /assets/images/icons/pix.kpng
     hash: b28141a775fea01e6ed395ebda720bd2c89b0c54
     time: 1666891896
+  -
+    path: /assets/images/icons/rocket_invasion.kpng
+    hash: 0165a9849c15637434893cbb3d8d366c284a921e
+    time: 1797422422
   -
     path: /assets/images/icons/twitter.kpng
     hash: e8a31ccc1c30fce1ac1f4f9bedfed9b4beceacad
@@ -15849,6 +15913,10 @@ assets:
     hash: 68593c0031d036ed5361ee398893b52171c6c2a9
     time: 1796473311
   -
+    path: /assets/images/portrait_images/jessie_james.kpng
+    hash: 5b0f6e8528c2e7692cfc678b51e9880fc8929d0c
+    time: 1797422422
+  -
     path: /assets/images/portrait_images/kleavor.kpng
     hash: 8bee0c9d8b46582575dfbc25010a28acf77bff78
     time: 1796473311
@@ -15876,6 +15944,10 @@ assets:
     path: /assets/images/portrait_images/mecha_shiny_raichu.kpng
     hash: ced8820dfe13e186f0af7ae489a9a5f88a282c79
     time: 1796473311
+  -
+    path: /assets/images/portrait_images/mecha_spider.kpng
+    hash: 0911af3dd0c504a22bfeb219de225de2af8ece87
+    time: 1797422422
   -
     path: /assets/images/portrait_images/megaCharizardHP.kpng
     hash: d6e5bde8c1694b41ca673036746998d8ffb21a6c
@@ -16021,6 +16093,10 @@ assets:
     hash: d3e82128aa8bf40ea16cae724bbf3d995032e852
     time: 1796473311
   -
+    path: /assets/images/portrait_images/police_granbull.kpng
+    hash: 8ec16dd4aedd0a777b16373fa83ea7e4f4e86148
+    time: 1797422422
+  -
     path: /assets/images/portrait_images/queen_altaria.kpng
     hash: 779846f8a1e75514f78d397f61a6de107577de3f
     time: 1796473311
@@ -16040,6 +16116,10 @@ assets:
     path: /assets/images/portrait_images/rocket_airship.kpng
     hash: 66ef460925eac17d8e9626cbf5599b1e9122c36d
     time: 1796473311
+  -
+    path: /assets/images/portrait_images/santa_rocket_bot.kpng
+    hash: 8737a65245de46039a6fc677bd84bef64ffe83c1
+    time: 1797422423
   -
     path: /assets/images/portrait_images/slowbro.kpng
     hash: 4fd51ea7cd946ed032f0b2437898a4b61710bbcb
@@ -18958,12 +19038,12 @@ assets:
     time: 1796473314
   -
     path: /assets/init.klua
-    hash: 8065383a1196cb023db482e1e77fae2e6a60a2cf
-    time: 1796473314
+    hash: 0039fa7caabef630c6cb58c9c327ca46517c3c53
+    time: 1797422423
   -
     path: /assets/init.klua32
-    hash: 5c60cbc3f05cdf2d677184feae4d7a296403dbaa
-    time: 1796473314
+    hash: cacc53174f4aa0f15d1a4b95f2044ba69e9615d2
+    time: 1797422423
   -
     path: /assets/initlib.klua
     hash: 162690c7af9faea01f148b2b65ee8889ebb4b8f4
@@ -18974,12 +19054,12 @@ assets:
     time: 1796473314
   -
     path: /assets/locales/context.klua
-    hash: 45ef4eda5e11bebdcd359faf47eff8571c3e9489
-    time: 1797343571
+    hash: 61ca5856d7ee0e5cb4612bec8e43d8d657a5ac22
+    time: 1797422423
   -
     path: /assets/locales/context.klua32
-    hash: 4c4a4588cf312e9bcd9b3eb80ba40fcfda1192c6
-    time: 1797343571
+    hash: 3b9c11e386d15165ca8140cdc665e7686d4198d6
+    time: 1797422423
   -
     path: /assets/locales/en-us.klua
     hash: 8db124f23889cfac9a36e6da2d61d8d069010460
@@ -18990,28 +19070,28 @@ assets:
     time: 1796473315
   -
     path: /assets/locales/es-419.klua
-    hash: f05e737da2145afd2de3d946c1a8a7c385279eca
-    time: 1797343571
+    hash: 4afa99a996b1e3734c5e0edfafb1e6a54cfd5716
+    time: 1797422423
   -
     path: /assets/locales/es-419.klua32
-    hash: 669f033706d35d8ead85509620cc1065ebb8edcb
-    time: 1797343571
+    hash: 46cb119cef638a0c75b51317e223610bee675913
+    time: 1797422423
   -
     path: /assets/locales/pl-pl.klua
-    hash: 8fe2b56b9fb06e8f0b227b8d106e61ed289d7707
-    time: 1797343571
+    hash: 58295b42e8a7ce6da306e600ef15a07f6c8982f7
+    time: 1797422423
   -
     path: /assets/locales/pl-pl.klua32
-    hash: 0eba0fa3229bd3b5e9511c9779358ef4e38fcc35
-    time: 1797343571
+    hash: e6ce930e2db361bdd0b9d4fc7df33deda1a184e0
+    time: 1797422423
   -
     path: /assets/locales/pt-br.klua
-    hash: 18f4cd0e67582314435abf09b4af6b6b9980e127
-    time: 1797343571
+    hash: 4a03905f0582055a8542c9a6eeaf3f1733fa7e18
+    time: 1797422423
   -
     path: /assets/locales/pt-br.klua32
-    hash: 8465188b6b0e1dcbf6a8f4face3ddb9c14f3d604
-    time: 1797343571
+    hash: 65235b3ea6b9d733453ee6c5b4ef8a2abb93251b
+    time: 1797422423
   -
     path: /assets/modules/discord/discord.klmod
     hash: f0cae91812b1421456da86b313099be4ae6c7d1b
@@ -19418,20 +19498,20 @@ assets:
     time: 1796473315
   -
     path: /assets/modules/game_cinematics/cinematics.klmod
-    hash: 49ea5dd867dbed4390793d43aa97fb0a952f07ae
-    time: 1666892080
+    hash: 58227602d2fc8833c321556aef5b86ab08e23a38
+    time: 1797422423
   -
     path: /assets/modules/game_cinematics/cinematics.klua
-    hash: 7426e78de7049e1da89d7c422c9c57722b5b1c06
-    time: 1733511358
+    hash: 918e1eb818cd478cd9a0b96c1de924efb9f07ad8
+    time: 1797422423
   -
     path: /assets/modules/game_cinematics/cinematics.klua32
-    hash: ca767b6db43090ff914269b70d1fe54a5fbbbbcb
-    time: 1733511358
+    hash: 192abbda6751a79436ec13a917944255bfd0c5a0
+    time: 1797422423
   -
     path: /assets/modules/game_cinematics/cinematics.klui
-    hash: c0d6d42da88b2fb6d8c5d7ab4e12a1f6aad20e3b
-    time: 1666892080
+    hash: 136475e6c48dab1d2b20034662dfb0353d5910ee
+    time: 1797422423
   -
     path: /assets/modules/game_cinematics/images/covers/m2cl01.kpng
     hash: 8988b7c0479ab6de71f2db89d8b48ad8a07e48b8
@@ -19906,12 +19986,12 @@ assets:
     time: 1796473315
   -
     path: /assets/modules/game_crafting/const.klua
-    hash: 2e662362bfabedbfaff3a103f3575f6bd78933d4
-    time: 1796473315
+    hash: 414a8bab07b8c1b4e5d67db1c9b20168268fed02
+    time: 1797422423
   -
     path: /assets/modules/game_crafting/const.klua32
-    hash: 7eac1b5787987275dd1ba85c0c8664a7fdb28515
-    time: 1796473315
+    hash: 45e128f24546afe0c5b4cb6aa1c359b1946f6bf1
+    time: 1797422423
   -
     path: /assets/modules/game_crafting/craftanim.kpng
     hash: 6a3e4c70a10f9b2d3ddbdc7d47ffe63c7be06971
@@ -21225,6 +21305,10 @@ assets:
     hash: fdd6207a5128123c80ca31f5ba3ac12078db2d68
     time: 1796473317
   -
+    path: /assets/modules/game_gamepass/themes/images/christmas26.kpng
+    hash: 54e805eb64e70891f15993e32007924ef16e2270
+    time: 1797422423
+  -
     path: /assets/modules/game_gamepass/themes/images/easterblastoise/landing.kpng
     hash: c92b437c713a0fc3b9848a0164bc92d8a44a27d7
     time: 1796473317
@@ -21985,6 +22069,42 @@ assets:
     hash: 049d97779eea7b10c268506b39f2fe702dd887f3
     time: 1796473330
   -
+    path: /assets/modules/game_hints/images/granbull_alarm.kpng
+    hash: 8e23641af5cf650cf4d9ea760692a7e2599f3b31
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_electricity.kpng
+    hash: 8fb52fd624f9989458f319e984140e5477efe300
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_imprison.kpng
+    hash: 278060424200c275c32b059ba574bf6e96dca06a
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_intro.kpng
+    hash: 886456b6ddb0bdbe5b7af1d35496875fc484ec9f
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_netrelay.kpng
+    hash: 08c0562e24054501bff9fba43b3df3204fafce44
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_playrough.kpng
+    hash: b43a887ec71312f71596b4d2335c896839051dbe
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_rest.kpng
+    hash: de82d108a70acc2ee9c9608284be8273548e7a9e
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_smoke.kpng
+    hash: e69d9032abb96ba6b0387b1bb1c48c3214aea5e9
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/granbull_wardog.kpng
+    hash: 13355b7189bd0687382b32fec6fcaa2a5931d1e2
+    time: 1797422423
+  -
     path: /assets/modules/game_hints/images/healTatics.kpng
     hash: dcfc0732d6dd6ffaa6d3b239731a138aa86e0708
     time: 1796473330
@@ -22361,6 +22481,58 @@ assets:
     hash: 357df5d8eda12383e068c1647b61f8f70aabe28b
     time: 1796473336
   -
+    path: /assets/modules/game_hints/images/xmas_2026_amulet.kpng
+    hash: da5efbd3e881653eaec606b9d2925da649543bf7
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_cake.kpng
+    hash: f13373cb297e465fdef5779ba172ccc54cdf834d
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_cura.kpng
+    hash: 488baa107ed9d54bdd5a91e972f09772cb43463c
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_dz.kpng
+    hash: 68757120fa739dbecc8d6dc5156d4816e322cba8
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_gamePass.kpng
+    hash: 7801e98f4b6237c9aab07370a74a13b045a0530c
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_holly.kpng
+    hash: 08f39004581d0ec60c4fa3d6c9a44bc49b2b34d2
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_invaders.kpng
+    hash: fd02aced93257d0c50fa1f0dfc852606da17e377
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_keys.kpng
+    hash: 93c5a966193b5698450a794b6b3312946473559e
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_moomoo.kpng
+    hash: 1b1fe4db3a7ae94eb6624c23c1840360dee96969
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_outfits.kpng
+    hash: 250acb88ece9fd69b509fb2af29a4fa19265d7f0
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_portal.kpng
+    hash: 4c5be210c2b88b768efd691ceae5af5c26d6921c
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_rocket.kpng
+    hash: b8956c0678a9c14ec93259aee8aefd1477ff2e57
+    time: 1797422423
+  -
+    path: /assets/modules/game_hints/images/xmas_2026_workshop.kpng
+    hash: 80e08829273a02348f7202983e0fb5cd6551ca81
+    time: 1797422423
+  -
     path: /assets/modules/game_hints/tutorial.klua
     hash: 599dc59cf35ecc2900b2e301858aa77f2a483084
     time: 1796473336
@@ -22729,6 +22901,14 @@ assets:
     hash: 7b39ebe5f9ea8f82aba2015c74e03328ba37480e
     time: 1796473337
   -
+    path: /assets/modules/game_join_dungeon/images/buttons/christmas-glow.kpng
+    hash: 9a30ff05a8813bed380f4994b647501ffd2bf3a5
+    time: 1797422423
+  -
+    path: /assets/modules/game_join_dungeon/images/buttons/christmas-static.kpng
+    hash: 4b7f823bad251291e636898d877bc182d1bc148b
+    time: 1797422423
+  -
     path: /assets/modules/game_join_dungeon/images/buttons/default-glow.kpng
     hash: b7baf902a57ec5b3d91930a273e1dc5eded74781
     time: 1796473337
@@ -22820,6 +23000,10 @@ assets:
     path: /assets/modules/game_join_dungeon/images/charmander15th_entry.kpng
     hash: a87e6abe4325036a796c2d2b03d37c681aaebf8e
     time: 1796473337
+  -
+    path: /assets/modules/game_join_dungeon/images/christmas_granbull.kpng
+    hash: dfa1085a7f5a2b80fb439ad17b7be1349d4b91fb
+    time: 1797422423
   -
     path: /assets/modules/game_join_dungeon/images/corrupted_lunatone.kpng
     hash: d064e44019a59bac021a8be8241fbb8fc076ab94
@@ -23245,6 +23429,14 @@ assets:
     hash: d0bc86855972773101f8fdc04de7d89a07f945be
     time: 1796473338
   -
+    path: /assets/modules/game_join_dungeon/images/napolibark.kpng
+    hash: a88dacecb13c5436bd8052e0429d56bad539e518
+    time: 1797422423
+  -
+    path: /assets/modules/game_join_dungeon/images/olivinechristmas.kpng
+    hash: 0cab3cc210274ed324794c72fed39971a5b37851
+    time: 1797422423
+  -
     path: /assets/modules/game_join_dungeon/images/overqwil.kpng
     hash: 3d8b470c2e13e07d5831a4434cdeb666753db698
     time: 1796473338
@@ -23429,13 +23621,25 @@ assets:
     hash: f13f2f6914bbdd8063bd8c36cf458ae2c02b629d
     time: 1796473338
   -
+    path: /assets/modules/game_join_dungeon/images/santa_robot.kpng
+    hash: 3451bac50bad461ad27d0518b15b36575c08a777
+    time: 1797422423
+  -
     path: /assets/modules/game_join_dungeon/images/sneasler.kpng
     hash: 99526f8445a5f81071afb79f9584de55bc0f0398
     time: 1796473338
   -
+    path: /assets/modules/game_join_dungeon/images/snowball_showdown.kpng
+    hash: 767bfad14d16f53222286a987656bbad23bf432f
+    time: 1797422423
+  -
     path: /assets/modules/game_join_dungeon/images/spaceInvaderEaster.kpng
     hash: dc9339b0bd06a5483938a5384dae382d511e98c3
     time: 1796473338
+  -
+    path: /assets/modules/game_join_dungeon/images/spider_rocket_christmas.kpng
+    hash: 9f3976aacef72fff1153fcc745695f49a6ad1579
+    time: 1797422423
   -
     path: /assets/modules/game_join_dungeon/images/squirtle15th_entry.kpng
     hash: 5ef63d564469a167270d5ecf785ba2d18e9b6b13
@@ -27470,28 +27674,28 @@ assets:
     time: 1796473342
   -
     path: /assets/modules/game_trainer_customization/const.klua
-    hash: f00a79ae332a57dfd0e40e43ec31a48c2cfa7cf4
-    time: 1796473342
+    hash: 4b7e71edbe1bb4de3ea440503b58b21314a56995
+    time: 1797422423
   -
     path: /assets/modules/game_trainer_customization/const.klua32
-    hash: 80c68f3fd76b1199ad17ebd3a58edb0e77db66f3
-    time: 1796473342
+    hash: 48420d4b66ea1521ada261fd7a5415715a26e13e
+    time: 1797422423
   -
     path: /assets/modules/game_trainer_customization/images/colorbox.kpng
     hash: b879df88162193c7324ca86cf95b6cdd7e8ad696
     time: 1796473293
   -
     path: /assets/modules/game_trainer_customization/outfits.klua
-    hash: 3b5cfb44a492b3ec6e8e38816e4ddb205c226a2f
-    time: 1796473342
+    hash: 0b2ba0efe7f13688e66897ff00faa89404918549
+    time: 1797422423
   -
     path: /assets/modules/game_trainer_customization/outfits.klua32
-    hash: 09a39e2a8b248599d148cdd55a40266c312f4790
-    time: 1796473342
+    hash: b81c0cb1fbb20c8c5e2fded3ae1a4545d71c800a
+    time: 1797422423
   -
     path: /assets/modules/game_trainer_customization/outfits.klui
-    hash: dbed9e14077a0bee54eb660a3686e73f099f0edb
-    time: 1796473342
+    hash: ca35365c454e76bf632f102528f5ac816e857e96
+    time: 1797422423
   -
     path: /assets/modules/game_trainer_customization/trainer_customization.klmod
     hash: 9fb1a84808c592acb0c6cfab0610ae1904d18d0c
@@ -29078,12 +29282,12 @@ assets:
     time: 1751054338
   -
     path: /assets/modules/menu_characters/avatars.klua
-    hash: 7af047d12f4f59395abff52bee4b66f38f49a078
-    time: 1796473344
+    hash: e0ee9e3320f2391e1b2a83cf850147e50cdc4098
+    time: 1797422423
   -
     path: /assets/modules/menu_characters/avatars.klua32
-    hash: 36685f197a555739a494e2c3bd9d2d3297c2bd7f
-    time: 1796473344
+    hash: 98cc2d27dfc549ac90552b4b943b3dc2080c2000
+    time: 1797422423
   -
     path: /assets/modules/menu_characters/const.klua
     hash: a324eb4ef6195c57776ba4ea1c08cc008c65bf0f
@@ -29910,8 +30114,8 @@ assets:
     time: 1796473345
   -
     path: /assets/modules/uikit/theme.klui
-    hash: da2832e7937b5197b282cb5b2137ea708109a427
-    time: 1666892092
+    hash: 10fa687d71cd1acf5b896a6fef132eab5ac9d1ef
+    time: 1797422423
   -
     path: /assets/modules/uikit/uikit.klmod
     hash: 4a6d33c5ed7869537fbef883c038f5d3cddfaa2e
@@ -30210,12 +30414,12 @@ assets:
     time: 1777987874
   -
     path: /assets/modules/uilib/uitooltip.klua
-    hash: 05f107cde12143f686b4e23ae6bb817600ef31bc
-    time: 1796473345
+    hash: 6fb3b2716a46b1485ab3569d543db71173c8644e
+    time: 1797422423
   -
     path: /assets/modules/uilib/uitooltip.klua32
-    hash: 3ce9e6cf3272a3ab914d2219ae85f7c25f668c88
-    time: 1796473345
+    hash: fcdf31fc8d86d690fc8c85b85d90fc688695dd63
+    time: 1797422423
   -
     path: /assets/modules/uilib/uitree.klua
     hash: ff42edb934d775a0602d82cb121855507b1fc2bd
@@ -30242,12 +30446,12 @@ assets:
     time: 1796473345
   -
     path: /assets/modules/uilib/uiwidget.klua
-    hash: 89e81cb47c514daa7b2258c953709e4079b10508
-    time: 1796473345
+    hash: 3cfb3f5d20aab6ef88a32054f04efa11280085dc
+    time: 1797422423
   -
     path: /assets/modules/uilib/uiwidget.klua32
-    hash: 80db768f1647cbab4d8cd49bf55e72b114d37dc1
-    time: 1796473345
+    hash: 45c8739b045e0290baea793d5fb8ddd83e8be36e
+    time: 1797422423
   -
     path: /assets/modules/uilib/uiwindow.klua
     hash: a63fc013157ca258cf02aa8180bcfc4bf706be80
@@ -31201,6 +31405,10 @@ assets:
     hash: 9ea424840f8179eb10cc06bac25267ceb943839d
     time: 1796473391
   -
+    path: /assets/musics/music/jingle_battle.kogg
+    hash: 6e7329dc118a8df09ab22b1bb1699ee0b558d75c
+    time: 1797422423
+  -
     path: /assets/musics/music/johto_gym.kogg
     hash: d6d632b7bcee9e0fdd14c46824b1dd74a9e7feb6
     time: 1796473391
@@ -31580,6 +31788,10 @@ assets:
     path: /assets/musics/music/rocket_hideout_mahogany.kogg
     hash: 65482bfa8ef4527bb20801d029e98dac8b5b2f0a
     time: 1796473408
+  -
+    path: /assets/musics/music/rocket_invasion.kogg
+    hash: 15e1978e911ff207298af61fa785d0e844cf4d2b
+    time: 1797422423
   -
     path: /assets/musics/music/rocket_johto.kogg
     hash: 0cf3e7b29c65739ebb45f5f7386982ffe464f59d
@@ -32761,6 +32973,10 @@ assets:
     hash: ed68bae4495899389acedfe95d908d4e499af6de
     time: 1796473424
   -
+    path: /assets/sounds/christmas/ho-ho-ho.kogg
+    hash: 975f1e0dc0cb547f1f42acc8ef7f6e004d4bcb68
+    time: 1797422423
+  -
     path: /assets/sounds/christmas/rubber_duck.kogg
     hash: d5b09dab1a4653cb35bd660515cd653f0ff2fced
     time: 1796473424
@@ -32849,6 +33065,14 @@ assets:
     hash: caee637686512fde7cfb75b17e257004667e0cc5
     time: 1796473424
   -
+    path: /assets/sounds/cries/granbull.kogg
+    hash: a5ad2fb1cb21c192ba459870db2b7f23b32518cb
+    time: 1797422423
+  -
+    path: /assets/sounds/cries/granbull_anime.kogg
+    hash: c6e23e21e4c69455ccb690f5e0af8823c85b9fb2
+    time: 1797422423
+  -
     path: /assets/sounds/cries/gyarados.kogg
     hash: 73a64c7bab765c45b87349e22db5997925ed8e0c
     time: 1796473424
@@ -32860,6 +33084,22 @@ assets:
     path: /assets/sounds/cries/hooh_ritual.kogg
     hash: 2ae0fa228191ec1c4bf179c3422c512c0c2ab729
     time: 1796473424
+  -
+    path: /assets/sounds/cries/hoopa.kogg
+    hash: bd1775d1568fd9cf1f34686bd3d337015db8adb4
+    time: 1797422423
+  -
+    path: /assets/sounds/cries/jirachi.kogg
+    hash: 952a71d2251a0fc953bdb502c522d376ad097026
+    time: 1797422423
+  -
+    path: /assets/sounds/cries/latias.kogg
+    hash: c09dd0be7ec88a7d2ccccfa3496e8b43d8f545a7
+    time: 1797422423
+  -
+    path: /assets/sounds/cries/latios.kogg
+    hash: bcae9c479e58a0846d882e91753281f41f177adc
+    time: 1797422423
   -
     path: /assets/sounds/cries/machamp.kogg
     hash: 75f51da866273a673620151fcee1dd6bd507e9c8
@@ -32976,6 +33216,10 @@ assets:
     path: /assets/sounds/cries/venusaur.kogg
     hash: 8dfc23e3f7b1a0c1c04e0e8dfc6eb68c23a9b756
     time: 1796473424
+  -
+    path: /assets/sounds/cries/victini.kogg
+    hash: 339bc2fa9d8a19194c4d4e7639c0e6a2a06477df
+    time: 1797422423
   -
     path: /assets/sounds/cries/wailord.kogg
     hash: 438d815eceb9d1a708c495f6d747f16a006e6d3d
@@ -33153,6 +33397,14 @@ assets:
     hash: d736a484602e6fe295742bc2494f27154c44434c
     time: 1796473424
   -
+    path: /assets/sounds/effects/handcuffs.kogg
+    hash: 54c4d88902cbb5f2dc490e4b7798d96fc3a638cf
+    time: 1797422423
+  -
+    path: /assets/sounds/effects/hero_appears.kogg
+    hash: 6dd6fa18715c63faa3834a41f0cc620d48a5b3d2
+    time: 1797422423
+  -
     path: /assets/sounds/effects/hit_effect_shadow_ball.kogg
     hash: 77b3fff824346f9f6dc8a91c9d4f8d48f780e32c
     time: 1796473424
@@ -33193,6 +33445,10 @@ assets:
     hash: 4eec5e8eb5b35ec23b15c126db4f887b0a63d66c
     time: 1796473424
   -
+    path: /assets/sounds/effects/ominous_enemy_alert.kogg
+    hash: 763460c12b1984e8e5ddcfd9d115d990c5713f46
+    time: 1797422423
+  -
     path: /assets/sounds/effects/photography.kogg
     hash: 3b6dc584293380398fec34c8e745416e84f95658
     time: 1796473424
@@ -33228,6 +33484,10 @@ assets:
     path: /assets/sounds/effects/revive.kogg
     hash: fffce9c5eb91c2c689b4f291491d1ffbadf2e6fa
     time: 1796473424
+  -
+    path: /assets/sounds/effects/rocket_boss_arrival.kogg
+    hash: d1c7a45a99d955096aee0df824a0be879e9788e9
+    time: 1797422423
   -
     path: /assets/sounds/effects/rocket_machinegun.kogg
     hash: 45c9bf76935fd47aa9fcbd3da23b1d925985c518
@@ -33304,6 +33564,10 @@ assets:
     path: /assets/sounds/effects/transform.kogg
     hash: 86bcdf80ccafdc95bcd5562043de6efd946760e8
     time: 1796473424
+  -
+    path: /assets/sounds/effects/villainous_fanfare.kogg
+    hash: 89b1071f069c5a9be3563576d013e3a215b68ddf
+    time: 1797422423
   -
     path: /assets/sounds/effects/yoo.kogg
     hash: 5f9c29594cad4a97f1893d55e6819356e6711a2f
@@ -35198,12 +35462,12 @@ assets:
     time: 1718905732
   -
     path: /pxgme-linux
-    hash: 590c0f59ab044e527a35d98d804a3b10b87cd805
-    time: 1797343573
+    hash: 8d91bf34427ed54d15bc59d862beeb1a0f271fe3
+    time: 1797422426
   -
     path: /pxgme.exe
-    hash: 80d7dfea99010439e18d4337de53323d33e51017
-    time: 1797343573
+    hash: e523ae49c17761452513f66963aab4cdf8688628
+    time: 1797422428
   -
     path: /win32/d3dcompiler_47.dll
     hash: 76012f31db8618624bc8b563698b2669365e49cb
@@ -35218,7 +35482,7 @@ assets:
     time: 1669742896
   -
     path: /win32/pxgme32.exe
-    hash: 230da5173afd9b09320ec82e91de03535d1f44b6
-    time: 1797343575
-indexname: pxgmeclient
-hash: 42aef89bf6f731b37d7274bb3afa244084a4377e
+    hash: 2664666987b294fcd9ae406bb8f1730898c94455
+    time: 1797422431
+hash: 15fe4d4585300b6c82ea3c9d62fe0b79315e935a
+date: 1797417106

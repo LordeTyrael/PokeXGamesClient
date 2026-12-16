@@ -128,7 +128,7 @@ function UITooltip.displayTooltip(tooltip, widget)
 
 		if tooltipWidget then
 			if type(tooltip) == "string" then
-				tooltipWidget:setText(tooltip)
+				tooltipWidget:setText(tooltip, widget and widget.tooltipHtml)
 			elseif not tooltip then
 				tooltipWidget:clearText()
 			end
@@ -360,4 +360,46 @@ end
 
 function UITooltip:setShowDelay(delay)
 	self.m_showDelay = delay
+end
+
+local function resizeToHtml(tooltip, html)
+	tooltip:setSize({
+		width = html:getWidth() + tooltip:getPaddingLeft() + tooltip:getPaddingRight(),
+		height = html:getHeight() + tooltip:getPaddingTop() + tooltip:getPaddingBottom()
+	})
+end
+
+function UITooltip:setText(text, isHtml)
+	local html = self:getChildById("html")
+
+	if not html or not isHtml then
+		if html then
+			html:hide()
+			self:off()
+		end
+
+		UIWidget.setText(self, text)
+
+		return
+	end
+
+	self:on()
+	UIWidget.clearText(self)
+	html:setHTML(text)
+	html:show()
+	resizeToHtml(self, html)
+end
+
+function UITooltip:clearText()
+	self:setText("")
+end
+
+function UITooltip:getText()
+	local html = self:getChildById("html")
+
+	if html and self:isOn() then
+		return html:getHTML()
+	end
+
+	return UIWidget.getText(self)
 end

@@ -268,6 +268,12 @@ local context = {
 		"assets/modules/stdlib/message.lua:14",
 		"assets/modules/stdlib/message.lua:43"
 	},
+	["+%s%% bonus experience"] = {
+		"assets/modules/game_trainer_customization/const.lua:15"
+	},
+	["+%s%% profession critical collect chance"] = {
+		"assets/modules/game_trainer_customization/const.lua:21"
+	},
 	["- By default, all messages you receive in your mailbox are linked to your account and can be accessed by all your characters. However, if a message is specifically addressed to a particular character, it will be marked with an icon to indicate this.\n- You can only claim attachments once for each account."] = {
 		"assets/modules/game_mail/mail.lui:238"
 	},
@@ -869,7 +875,7 @@ local context = {
 		"assets/modules/game_console/console.lua:1543"
 	},
 	["Add this combination of outfit and colors to your favorites"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:124"
+		"assets/modules/game_trainer_customization/outfits.lui:123"
 	},
 	["Add to friends list"] = {
 		"assets/modules/gameui/gameactions.lua:298",
@@ -2254,7 +2260,7 @@ local context = {
 		"assets/modules/menu_updater/menu_updater.lua:450"
 	},
 	["Checking for updates..."] = {
-		"assets/init.lua:240"
+		"assets/init.lua:241"
 	},
 	["Checking updates..."] = {
 		"assets/modules/menu_updater/menu_updater.lua:228"
@@ -2509,7 +2515,7 @@ local context = {
 		"assets/modules/game_profile/profile_edit.lui:283",
 		"assets/modules/menu_streamstore/menu_streamstore.lui:298",
 		"assets/modules/game_trainer_customization/collections.lui:223",
-		"assets/modules/game_trainer_customization/outfits.lui:386",
+		"assets/modules/game_trainer_customization/outfits.lui:454",
 		"assets/modules/game_trainer_customization/trainer_customization.lua:175",
 		"assets/modules/game_tg/current_team.lui:515",
 		"assets/modules/menu_game/skins.lui:54",
@@ -2751,7 +2757,7 @@ local context = {
 	},
 	["Copy outfit table"] = {
 		"assets/modules/game_customization/customization.lui:277",
-		"assets/modules/game_trainer_customization/outfits.lui:97"
+		"assets/modules/game_trainer_customization/outfits.lui:96"
 	},
 	["Copy players"] = {
 		"assets/modules/game_management/management.lui:341"
@@ -5443,7 +5449,7 @@ local context = {
 		"assets/modules/menu_characters/menu_characters.lua:344"
 	},
 	["Loading complete!"] = {
-		"assets/init.lua:238"
+		"assets/init.lua:239"
 	},
 	["Loading data"] = {
 		"assets/modules/game_market/buyrequest_create.lui:79",
@@ -5461,7 +5467,7 @@ local context = {
 		"assets/modules/game_questlog/questlog.lua:970"
 	},
 	["Loading modules..."] = {
-		"assets/init.lua:47"
+		"assets/init.lua:48"
 	},
 	["Loading news"] = {
 		"assets/modules/menu_news/menu_news.lua:187"
@@ -7357,7 +7363,7 @@ local context = {
 		"assets/modules/game_party/party.lua:59"
 	},
 	["Randomize characters outfit"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:145"
+		"assets/modules/game_trainer_customization/outfits.lui:144"
 	},
 	Rank = {
 		"assets/modules/game_battlegrounds/battlegrounds.lui:138",
@@ -8017,7 +8023,7 @@ local context = {
 		"assets/modules/game_questlog/questlog.lui:870"
 	},
 	["See this outfit's taunt animation"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:131"
+		"assets/modules/game_trainer_customization/outfits.lui:130"
 	},
 	["See this outfit's walk animation"] = {
 		"assets/modules/game_customization/customization.lui:251",
@@ -8376,7 +8382,7 @@ local context = {
 		"assets/modules/game_party/widgets/teamFinder.lui:312"
 	},
 	["Show all outfits"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:221"
+		"assets/modules/game_trainer_customization/outfits.lui:220"
 	},
 	["Show all places"] = {
 		"assets/modules/game_minimap/fullmap.lua:387"
@@ -8423,7 +8429,7 @@ local context = {
 		"assets/modules/game_trainer_customization/trainer_customization.lui:215"
 	},
 	["Show female outfits"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:153"
+		"assets/modules/game_trainer_customization/outfits.lui:152"
 	},
 	["Show fishing bar"] = {
 		"assets/modules/game_actionbar/const.lua:271"
@@ -8474,7 +8480,7 @@ local context = {
 		"assets/modules/game_pokedex/pokedex.lui:720"
 	},
 	["Show male outfits"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:162"
+		"assets/modules/game_trainer_customization/outfits.lui:161"
 	},
 	["Show messages notification"] = {
 		"assets/modules/game_console/console.lua:768"
@@ -8507,8 +8513,8 @@ local context = {
 	["Show order button"] = {
 		"assets/modules/game_pokemoves/pokemoves.lua:1005"
 	},
-	["Show outfits with bonus experience"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:215"
+	["Show outfits with bonuses"] = {
+		"assets/modules/game_trainer_customization/outfits.lui:214"
 	},
 	["Show party members' Pokémon"] = {
 		"assets/modules/game_battle/battle.lui:86"
@@ -8621,6 +8627,7 @@ local context = {
 	},
 	Skip = {
 		"assets/modules/game_story/story.lui:8",
+		"assets/modules/game_cinematics/cinematics.lui:78",
 		"assets/modules/game_poll/vote_poll.lui:207"
 	},
 	["Skip Animation"] = {
@@ -8808,7 +8815,7 @@ local context = {
 		"assets/modules/game_mentoring/student.lui:110"
 	},
 	Styles = {
-		"assets/modules/game_trainer_customization/outfits.lui:311"
+		"assets/modules/game_trainer_customization/outfits.lui:381"
 	},
 	Stylist = {
 		"assets/modules/game_profile/const.lua:82",
@@ -9233,6 +9240,9 @@ local context = {
 	["There's not enough free memory space for the update."] = {
 		"assets/modules/menu_updater/menu_updater.lua:488"
 	},
+	["These bonuses are temporary and end with the event in %s"] = {
+		"assets/modules/game_trainer_customization/outfits.lui:369"
+	},
 	["They are small animations or memes you can do with commands.\n\nMemes:\n!troll\n!alone\n!face\n!yao\n\nEmoticons:\n!:)\n!:D\n!:(\n!:@\n!!\n!?\n!idea\n!$\n!...\n!lol\n!yes\n!no\n!go\n!:l\n!:S\n!damn\n!pikachu\n!pb\n!O.o\n!xD"] = {
 		"assets/modules/game_tutorial/const.lua:86"
 	},
@@ -9339,6 +9349,9 @@ local context = {
 	["This item can be crafted %s times per year."] = {
 		"assets/modules/game_crafting/const.lua:76"
 	},
+	["This item can be crafted %s times until the next edition of the event begins."] = {
+		"assets/modules/game_crafting/const.lua:77"
+	},
 	["This item grants less experience than other crafts from this rank"] = {
 		"assets/modules/game_crafting/crafting.lui:209"
 	},
@@ -9419,10 +9432,10 @@ local context = {
 		"assets/modules/game_customization/customization.lui:284"
 	},
 	["This outfit includes multiple taunts that are randomly selected during use"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:111"
+		"assets/modules/game_trainer_customization/outfits.lui:110"
 	},
-	["This outfit is temporarily granting %s%% bonus experience due to an active event"] = {
-		"assets/modules/game_trainer_customization/outfits.lui:64"
+	["This outfit is temporarily granting %s due to an active event"] = {
+		"assets/modules/game_trainer_customization/outfits.lui:350"
 	},
 	["This party needs a voice chat. Do you want to join our Discord server?"] = {
 		"assets/modules/game_party/teamFinder.lua:495"
@@ -9971,7 +9984,7 @@ local context = {
 	},
 	Unknown = {
 		"assets/modules/game_house/const.lua:60",
-		"assets/modules/game_trainer_customization/outfits.lui:91",
+		"assets/modules/game_trainer_customization/outfits.lui:90",
 		"assets/modules/menu_community/characters.lua:257"
 	},
 	["Unknown Category"] = {

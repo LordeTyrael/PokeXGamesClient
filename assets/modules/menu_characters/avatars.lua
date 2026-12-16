@@ -3,8 +3,8 @@
 DEFAULT_FEMALE_AVATAR = "common111"
 DEFAULT_MALE_AVATAR = "common112"
 AVATAR_IMAGE_SIZE = {
-	w = 512,
-	h = 256
+	h = 256,
+	w = 512
 }
 AVATAR_IMAGE_CLIPPED_SIZE = 256
 AVATARS = {
@@ -3621,281 +3621,327 @@ AVATARS = {
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "quest67",
+		hideInProfile = true,
 		offset = {
 			x = 10
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "quest66",
+		hideInProfile = true,
 		offset = {
 			x = 30
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "wintertime_01",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "wintertime_02",
+		hideInProfile = true,
 		offset = {
 			x = 50
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "amber_01",
+		hideInProfile = true,
 		offset = {
 			x = 0
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "amber_02",
+		hideInProfile = true,
 		offset = {
 			x = 0
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "anniversary2026_01",
+		hideInProfile = true,
 		offset = {
 			x = 60
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "anniversary2026_02",
+		hideInProfile = true,
 		offset = {
 			x = 60
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "anniversary2026_03",
+		hideInProfile = true,
 		offset = {
 			x = 60
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "anniversary2026_04",
+		hideInProfile = true,
 		offset = {
 			x = 80
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "anniversary2026_05",
+		hideInProfile = true,
 		offset = {
 			x = 80
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "anniversary2026_06",
+		hideInProfile = true,
 		offset = {
 			x = 80
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "arcade2026_01",
+		hideInProfile = true,
 		offset = {
 			x = 30
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "arcade2026_02",
+		hideInProfile = true,
 		offset = {
 			x = 30
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "valentines2026_01",
+		hideInProfile = true,
 		offset = {
 			x = 20
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "valentines2026_02",
+		hideInProfile = true,
 		offset = {
 			x = 30
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "halloween2026_01",
+		hideInProfile = true,
 		offset = {
 			x = 20
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "halloween2026_02",
+		hideInProfile = true,
 		offset = {
 			x = 0
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "gamepass_halloween2026_01",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "gamepass_halloween2026_02",
+		hideInProfile = true,
 		offset = {
 			x = 50
 		}
 	},
 	{
+		imagePath = "christmas2026_01",
 		hideInProfile = true,
+		offset = {
+			x = 10
+		}
+	},
+	{
+		imagePath = "christmas2026_02",
+		hideInProfile = true,
+		offset = {
+			x = 10
+		}
+	},
+	{
+		imagePath = "christmas2026_03",
+		hideInProfile = true,
+		offset = {
+			x = 0
+		}
+	},
+	{
+		imagePath = "christmas2026_04",
+		hideInProfile = true,
+		offset = {
+			x = 10
+		}
+	},
+	{
+		imagePath = "christmas2026_05",
+		offset = {
+			x = 10
+		}
+	},
+	{
+		imagePath = "christmas2026_06",
+		offset = {
+			x = -20
+		}
+	},
+	{
+		imagePath = "christmas2026_07",
+		offset = {
+			x = 0
+		}
+	},
+	{
 		imagePath = "bundle01",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "bundle02",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "bundle03",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "bundle04",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "bundle05",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "bundle06",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg26_01",
+		hideInProfile = true,
 		offset = {
 			x = 60
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg26_02",
+		hideInProfile = true,
 		offset = {
 			x = 45
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg26_03",
+		hideInProfile = true,
 		offset = {
 			x = 50
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg26_04",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg27_01",
+		hideInProfile = true,
 		offset = {
 			x = 0
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg27_02",
+		hideInProfile = true,
 		offset = {
 			x = 50
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg28_01",
+		hideInProfile = true,
 		offset = {
 			x = 20
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg28_02",
+		hideInProfile = true,
 		offset = {
 			x = 45
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg28_03",
+		hideInProfile = true,
 		offset = {
 			x = 25
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg28_04",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg29_01",
+		hideInProfile = true,
 		offset = {
 			x = 40
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg29_02",
+		hideInProfile = true,
 		offset = {
 			x = 10
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg29_03",
+		hideInProfile = true,
 		offset = {
 			x = 10
 		}
 	},
 	{
-		hideInProfile = true,
 		imagePath = "tg29_04",
+		hideInProfile = true,
 		offset = {
 			x = 30
 		}

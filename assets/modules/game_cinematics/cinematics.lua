@@ -1,6 +1,6 @@
 -- chunkname: @/assets/modules/game_cinematics/cinematics.klua
 
-local p_mainWindow, p_historySubtitle, p_synopsisText, p_coverImage, p_deniedImage, p_prevButton, p_nextButton, p_playButton
+local p_mainWindow, p_historySubtitle, p_synopsisText, p_coverImage, p_deniedImage, p_prevButton, p_nextButton, p_playButton, p_skipButton
 local p_opcode = AdditionalExtendedIds.Cinematics
 local p_currentCinematicList, p_currentCinematicIndex, p_currentCinematicPanelId
 
@@ -11,9 +11,10 @@ function init()
 	p_mainWindow:bindKeyDown("Left", prevPage)
 	p_mainWindow:bindKeyDown("Right", nextPage)
 
-	e_guarder = guarder.new(p_mainWindow)
+	p_skipButton = e_styler:createWidget("CinematicSkipButton", g_gameRootPanel)
+	e_guarder = guarder.new(p_mainWindow, p_skipButton)
 
-	e_guarder:connect(g_game, "onGameEnd", hide)
+	e_guarder:connect(g_game, "onGameEnd", offline)
 	g_game.handleExtended(p_opcode, onReceiveOpCode)
 
 	p_historySubtitle = p_mainWindow:getChildById("historySubtitle")
@@ -30,6 +31,11 @@ function terminate()
 	g_game.unhandleExtended(p_opcode, onReceiveOpCode)
 end
 
+function offline()
+	hide()
+	p_skipButton:hide()
+end
+
 function _parseCinematicsList(cinematicList, panelId, index)
 	p_currentCinematicList = cinematicList
 	p_currentCinematicPanelId = panelId
@@ -44,7 +50,22 @@ function onReceiveOpCode(params)
 
 	if action == "cinematics-list" then
 		_parseCinematicsList(params.cinematics, params.panelId, params.startIndex)
+	elseif action == "skip-state" then
+		_updateSkipButton(params.canSkip)
 	end
+end
+
+function _updateSkipButton(canSkip)
+	p_skipButton:setVisible(canSkip)
+
+	if canSkip then
+		p_skipButton:raise()
+	end
+end
+
+function onClickSkip()
+	g_game.sendExtended(p_opcode, "skip-cinematic")
+	p_skipButton:hide()
 end
 
 function onClickPlay()

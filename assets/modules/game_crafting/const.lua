@@ -63,16 +63,17 @@ RankNames = {
 	"S"
 }
 GenericRanks = {
-	D = "Rank D",
+	C = "Rank C",
 	S = "Rank S",
 	A = "Rank A",
 	B = "Rank B",
-	C = "Rank C",
+	D = "Rank D",
 	E = "Rank E"
 }
 TooltipByLimitType = {
 	daily = tr("This item can be crafted %s times per day."),
 	weekly = tr("This item can be crafted %s times per week."),
 	monthly = tr("This item can be crafted %s times per month."),
-	yearly = tr("This item can be crafted %s times per year.")
+	yearly = tr("This item can be crafted %s times per year."),
+	event = tr("This item can be crafted %s times until the next edition of the event begins.")
 }

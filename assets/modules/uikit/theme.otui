@@ -375,6 +375,7 @@ CombinedResizeBorder < UICombinedResizeBorder
     phantom: true
 
 TooltipLabelBordered < TooltipLabel
+  padding: 6 8
   text-padding: 6 8
   image-source: /assets/images_ui/square_border
   image-border: 2
@@ -384,3 +385,13 @@ TooltipLabelBordered < TooltipLabel
   font-style: normal
   text-wrap-width: 30em
   show-delay: 500
+
+  $on:
+    text-auto-resize: false
+
+  LabelHtml
+    id: html
+    anchors.top: parent.top
+    anchors.left: parent.left
+    maximum-width: 30em
+    page-auto-resize: true

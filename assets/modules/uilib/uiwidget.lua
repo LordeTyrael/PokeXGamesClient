@@ -562,8 +562,14 @@ function UIWidget:unbindMouseDown(button)
 end
 
 function UIWidget:onStyleApply(styleName, styleNode)
+	local hasFontResizeTag = false
+
 	for id, node in pairs(styleNode:children()) do
 		local parsed = true
+
+		if node:tag():starts("font-auto-resize") or node:tag():starts("font-resize-to-fit") then
+			hasFontResizeTag = true
+		end
 
 		if node:tag() == "tooltip" then
 			self:setTooltip(node:valueString())
@@ -571,6 +577,8 @@ function UIWidget:onStyleApply(styleName, styleNode)
 			self:setTooltipDelay(node:valueNumber())
 		elseif node:tag() == "tooltip-style" then
 			self:setTooltipStyle(node:valueString())
+		elseif node:tag() == "tooltip-html" then
+			self:setTooltipHtml(node:valueBoolean())
 		elseif node:tag() == "font-auto-resize" then
 			local resize = node:valueBoolean()
 
@@ -643,6 +651,15 @@ function UIWidget:onStyleApply(styleName, styleNode)
 			node:justParsed()
 		end
 	end
+
+	local values = self.resizeFontValues
+
+	if values and not hasFontResizeTag and styleNode:get("font-size") then
+		values.sourceFontSize = self:getFontSize()
+		values.ptpem = DPUnit.getGlobalPTPEM()
+
+		_resizeFontToFit(self)
+	end
 end
 
 function UIWidget:setTooltip(tooltip)
@@ -679,6 +696,16 @@ end
 
 function UIWidget:getTooltipStyle()
 	return self.tooltipStyle
+end
+
+function UIWidget:setTooltipHtml(isHtml)
+	if self.tooltipHtml == isHtml then
+		return
+	end
+
+	self.tooltipHtml = isHtml
+
+	UITooltip.refreshTooltip(self)
 end
 
 function UIWidget:getTooltip()
