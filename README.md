@@ -1,6 +1,6 @@
 # PokeXGames Client — 16/12/2026 build
 
-PokeXGames · OTClient-based PokeTibia · x64 + win32 + Linux · build 1797417007 (10.56 DatSpr format)
+PokeXGames · OTClient-based PokeTibia · x64 + win32 + Linux · build 1797417007
 
 Inventory of the decrypted client tree, counted as stored: the SPR is split into 45 parts and the LuaJIT modules were decompiled to `.lua`.
 
@@ -8,26 +8,26 @@ Inventory of the decrypted client tree, counted as stored: the SPR is split into
 
 | Ext | Files | Size | What it is |
 |---|---:|---:|---|
-| `.spr` | 45 | 985.4 MB | `things0.spr` … `things44.spr`, decrypted sprite archives (plain header + zlib RGBA), 294,571 records |
-| `.ogg` | 965 | 974.9 MB | 394 music tracks (`assets/musics`) + 571 sound effects (`assets/sounds`) |
-| `.png` | 6,521 | 593.2 MB | UI skins, icons, Pokémon/character art, maps, item images |
-| `.exe` | 3 | 46.4 MB | `pxgme.exe` (x64 client), `win32/pxgme32.exe` (32-bit client), `unins000.exe` (Inno Setup uninstaller) |
-| `.ttf` | 67 | 27.9 MB | TrueType fonts loaded via `.otfont` |
-| (none) | 2 | 24.3 MB | `.lam` launcher manifest (8,871 path+sha1 entries) and `pxgme-linux` (ELF64 x86-64 client) |
-| `.dll` | 6 | 22.3 MB | ANGLE (`libEGL`, `libGLESv2`) + `d3dcompiler_47`, x64 at root and 32-bit in `win32/` |
-| `.dat` | 2 | 6.7 MB | `things.dat` object definitions (89,033 records: 70,301 items, 11,420 outfits, 6,524 effects, 788 missiles) + `unins000.dat` uninstall log |
-| `.lua` | 356 | 5.7 MB | module scripts, decompiled from LuaJIT bytecode (347 in modules, 5 locales, 3 init, `things.lua`) |
-| `.otui` | 298 | 1.5 MB | OTML widget trees — every window and widget in the UI (264 in modules, 34 in styles) |
-| `.idx` | 1 | 1.2 MB | `things.idx`, sprite offset index for `things0.spr` … `things44.spr` |
-| `.frag` | 154 | 151.1 KB | GLSL fragment-shader sources (`assets/shaders`) |
-| `.otpe` | 19 | 24.6 KB | particle effect definitions (`assets/particles`) |
-| `.otmod` | 115 | 21.6 KB | module descriptors (115 modules under `assets/modules/`) |
-| `.otml` | 6 | 16.2 KB | OTML config trees (`programs.otml`, `cursors.otml`, `colorscheme*.otml`, `mydata/settings.otml`, …) |
-| `.otfont` | 8 | 10.3 KB | font descriptors (family, styles, outline; point at the `.ttf` files) |
-| `.log` | 1 | 6.1 KB | `mydata/logs/clientlog-2147483647.log`, client log |
-| `.md` | 1 | 1.6 KB | `assets/modules/uikit/post.md` (markdown demo text for the UI) |
-| `.otmm` | 1 | 485 B | `mydata/minimap.otmm` (OTClient minimap) |
-| `.rev` | 1 | 10 B | `assets/appbuild.rev` — build id `1797417007` |
+| `.spr` | 45 | 985.4 MB | sprite archives, `things0.spr` … `things44.spr` |
+| `.ogg` | 965 | 974.9 MB | music and sound effects |
+| `.png` | 6,521 | 593.2 MB | UI and game art |
+| `.exe` | 3 | 46.4 MB | x64 client, 32-bit client, uninstaller |
+| `.ttf` | 67 | 27.9 MB | fonts |
+| (none) | 2 | 24.3 MB | `.lam` manifest and `pxgme-linux` |
+| `.dll` | 6 | 22.3 MB | ANGLE and d3dcompiler_47 |
+| `.dat` | 2 | 6.7 MB | `things.dat` object definitions and `unins000.dat` |
+| `.lua` | 356 | 5.7 MB | decompiled Lua scripts |
+| `.otui` | 298 | 1.5 MB | UI widget trees |
+| `.idx` | 1 | 1.2 MB | `things.idx` sprite index |
+| `.frag` | 154 | 151.1 KB | GLSL shaders |
+| `.otpe` | 19 | 24.6 KB | particle effects |
+| `.otmod` | 115 | 21.6 KB | module descriptors |
+| `.otml` | 6 | 16.2 KB | config trees |
+| `.otfont` | 8 | 10.3 KB | font descriptors |
+| `.log` | 1 | 6.1 KB | client log |
+| `.md` | 1 | 1.6 KB | markdown demo text |
+| `.otmm` | 1 | 485 B | minimap |
+| `.rev` | 1 | 10 B | build id `1797417007` |
 | **Total** | **8,572** | **2,689.8 MB** | |
 
 ## By top level
