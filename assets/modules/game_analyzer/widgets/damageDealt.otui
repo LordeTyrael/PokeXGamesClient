@@ -1,0 +1,25 @@
+DamageDealtWindow < AnalyzerMDIWindow
+  id: damageDealtPanel
+  height: 96sp
+
+  AnalyzerMDIHeader
+    !text: tr('Damage Dealt')
+    icon-size: 18sp 18sp
+    icon-source: /assets/images_ui/game/analyzer/analyzer_damage
+
+  AnalyzerMDIWindowBody
+    @bind self: e_damageDealtBody
+
+    AnalyzerComboBox
+      id: creaturesComboBox
+
+    AnalyzerStatisticsPanel
+      id: totalDamagePanel
+
+    AnalyzerStatisticsPanel
+      id: totalDamagePerSecPanel
+
+    AnalyzerStatisticsPanel
+      id: elementalPanel
+
+    AnalyzerElementaGridPanel

@@ -1,0 +1,713 @@
+AnalyzerIconButton < IconButton
+  size: 18sp 18sp
+  $changed:
+    icon-color: pallet-disabled
+
+AnalyzerTopIconButton < IconButton
+  size: 24sp 24sp
+  visible: true
+  $changed:
+    visible: false
+
+AnalyzerComboBoxPopupMenuButton < ScrollComboBoxPopupMenuButton
+  color: text-dark-idle
+AnalyzerComboBoxPopupMenu < ScrollComboBoxPopupMenu
+AnalyzerComboBox < ScrollComboBox
+  height: 24sp
+  text-align: left
+  text-padding: 0 15sp 0 15sp
+  font-auto-resize: false
+  font-size: 1em
+  color: text-dark-idle
+  mouse-scroll: false
+
+StatisticsLabel < Label
+  color: pallet-idle
+  text-auto-resize: true
+  font-style: bold
+  @custom-state animated false
+  $on !changed:
+    color: success-lighter
+  $changed !on:
+    color: danger-lighter
+  $animated:
+    font-style: boldglowed
+
+AnalyzerStatisticsPanel < Panel
+  height: 24sp
+  margin-top: -2sp
+  visible: true
+  $checked:
+    visible: false
+
+  Label
+    id: title
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    color: pallet-idle
+
+  Panel
+    id: data
+    height: 24sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    layout: anchor
+      fit-children: true
+
+    @forward-state on
+    @forward-state changed
+
+    StatisticsLabel
+      id: value
+      anchors.centerIn: parent
+
+    StatisticsLabel
+      id: effect
+      anchors.centerIn: parent
+      margin-right: -2
+      opacity: 0.0
+
+AnalyzerPanelToggleButton < IconButton.hover-parent-on
+  size: 18sp 18sp
+  anchors.verticalCenter: parent.verticalCenter
+  anchors.left: prev.right
+  icon-source: @FontAwesome-rounded-12sp-xf0d7
+  icon-color: text-dark-idle
+  rotation: 0
+  draggable: true
+  !@transition rotation: MDIWINDOW_MINIMIZE_TIME .. 'ms'
+
+  $checked:
+    rotation: 90
+  $on:
+    icon-color: pallet-hover
+
+AnalyzerTitleLabel < ToggleHandButton.button-transition-color.button-transition-icon-color.hover-parent-on
+  id: title
+  anchors.verticalCenter: parent.verticalCenter
+  anchors.left: parent.left
+  margin-left: 6sp
+  font-size: 0.9em
+  font-style: bold
+  color: text-dark-idle
+  text-auto-resize: true
+  icon-align: left
+  icon-offset-y: -1sp
+  icon-size: 16sp 16sp
+  icon-color: text-dark-idle
+  draggable: true
+
+  $on:
+    color: pallet-hover
+    icon-color: pallet-hover
+
+AnalyzerHeader < Panel.hover-on
+  id: header
+  height: 24sp
+  @transition border-color: 0.4s cubic ease-out
+  @forward-state checked
+
+AnalyzerMDIWindow < MDIWindow
+  dock-parent: analyzer
+  savable: true
+  @slot onDock: onDockChange(self)
+  @slot onUndock: onUndockChange(self)
+
+  $on:
+    background-color: alpha
+    image-clip: 2 0 296 298
+
+AnalyzerMDIHeader < MDIWindowHeader
+  icon-offset-x: 4sp
+  icon-offset-y: -1sp
+  font-auto-resize: false
+
+AnalyzerMDIWindowBody < MDIWindowBody
+  margin-top: 2sp
+  margin-left: 0
+  margin-right: 0
+  padding: 0 6sp 0sp 6sp
+  phantom: false
+  layout: verticalBox
+    align: top
+
+  @slot onClick: openStatisticsMenu(self, ...)
+
+AnalyzerBody < UIWidget
+  id: body
+  padding: 0 6sp 0sp 6sp
+  visible: true
+
+  layout: verticalBox
+    align: left
+    fit-children: true
+
+  @slot onClick: openStatisticsMenu(self, ...)
+
+  $checked:
+    visible: false
+
+AnalyzerPanel < Panel
+  height: 24sp
+  margin-top: 4sp
+  layout: verticalBox
+    fit-children: true
+  @forward-state checked
+
+AnalyzerSeparator < UIWidget
+  height: 1sp
+  margin: 6 10 0 10
+  background-color: pallet-gray-idle
+  background-border-radius: 1sp
+
+AnalyzerPreviewItem < PlainItem
+  item-show-count: false
+  @field showDrag: false
+
+AnalyzerGraphLabel < ResizableLabel
+  text: 0
+  margin-left: 6sp
+  font-size: 0.75em
+  text-align: left
+  visible: false
+  $on:
+    visible: true
+
+AnalyzerGraphChart < ChartProgressBar
+  height: 6sp
+  percent: 0
+  opacity: 0.8
+  $hover:
+    opacity: 1
+  @transition opacity: 0.2s cubic ease-out
+
+AnalyzerPlayerGraph < Panel
+  height: 32sp
+  visible: true
+  $checked:
+    visible: false
+  @forward-state hover
+
+  UIOutfit
+    id: outfit
+    size: 32sp 32sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    phantom: true
+
+  AnalyzerGraphChart
+    id: damageDealtBar
+    anchors.top: parent.top
+    anchors.left: outfit.right
+    anchors.right: parent.right
+    margin-top: 3sp
+    margin-right: 68sp
+    image-color: pallet-blue-idle
+
+  AnalyzerGraphLabel
+    id: damageDealtLabel
+    anchors.verticalCenter: prev.verticalCenter
+    anchors.left: prev.right
+
+  AnalyzerGraphChart
+    id: damageTakenBar
+    anchors.top: damageDealtBar.bottom
+    anchors.left: damageDealtBar.left
+    anchors.right: damageDealtBar.right
+    margin-top: 6sp
+    margin-left: 1sp
+    image-color: danger
+
+  AnalyzerGraphLabel
+    id: damageTakenLabel
+    anchors.verticalCenter: prev.verticalCenter
+    anchors.left: prev.right
+
+  AnalyzerGraphChart
+    id: healthBar
+    anchors.top: damageTakenBar.bottom
+    anchors.left: damageDealtBar.left
+    anchors.right: damageDealtBar.right
+    margin-top: 6sp
+    margin-left: 1sp
+    image-color: success-lighter
+
+  AnalyzerGraphLabel
+    id: healthLabel
+    anchors.verticalCenter: prev.verticalCenter
+    anchors.left: prev.right
+
+AnalyzerPreviewCreature < UIOutfit
+  size: 48sp 48sp
+
+AnalyzerPokemonWindowButtonsPanel < InputBoxButtonsPanel
+AnalyzerPokemonWindowButton < InputBoxButton
+AnalyzerPokemonWindow < MainWindow
+  width: 436sp
+  __class: UIInputBox
+  layout: verticalBox
+    align: top
+    fit-children: true
+
+  Panel
+    height: 48sp
+
+    AnalyzerPreviewCreature
+      id: previewCreature
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 8sp
+
+    CheckBox
+      id: check
+      !text: tr('Ignore this enemy')
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: prev.right
+      anchors.right: parent.right
+      margin-left: 10sp
+
+AnalyzerPriceWindowButtonsPanel < InputBoxButtonsPanel
+AnalyzerPriceWindowButton < InputBoxButton
+AnalyzerPriceWindow < MainWindow
+  width: 460sp
+  __class: UIInputBox
+  layout: verticalBox
+    align: top
+    fit-children: true
+
+  Panel
+    height: 140sp
+
+    AnalyzerPreviewItem
+      id: previewItem
+      anchors.verticalCenter: lineEdit.verticalCenter
+      anchors.left: parent.left
+      margin-left: 8sp
+
+    LineEdit
+      id: lineEdit
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 24sp
+      margin-left: 62sp
+      max-length: 12
+      valid-characters: 0123456789Kk.,
+
+    InputBoxLabel
+      id: priceLabel
+      !text: tr('Item Price')
+      anchors.top: parent.top
+      anchors.left: prev.left
+      anchors.right: parent.right
+      margin-left: 8sp
+
+    InputBoxLabel
+      id: marketLabel
+      anchors.top: lineEdit.bottom
+      anchors.left: priceLabel.left
+      anchors.right: parent.right
+      margin-top: 4sp
+      maximum-height: -1
+
+      $hidden:
+        maximum-height: 0
+        margin-top: 0
+
+    InputBoxCheckBox
+      id: check
+      !text: tr('Ignore this item')
+      anchors.top: marketLabel.bottom
+      anchors.left: priceLabel.left
+      margin-top: 5sp
+      margin-left: -1sp
+      @slot onCheckedChange: function(self, checked) self:getParent():child('lineEdit'):setEnabled(not checked) end
+
+AnalyzerItem < PlainItem.hover-on
+  item-show-count: false
+  opacity: 1.0
+  @field showDrag: false
+  @field supply: false
+  $changed:
+    opacity: 0.5
+
+  IconButton.hover-parent-on
+    size: 12sp 12sp
+    anchors.top: parent.top
+    anchors.right: parent.right
+    icon-source: @FontAwesome-rounded-12sp-xf044
+    icon-align: topLeft
+    visible: false
+    $on:
+      visible: true
+    @slot onClick: editItemPrice(self:getParent())
+
+AnalyzerCreature < UIWidget.hover-on
+  size: 44sp 48sp
+  @forward-state changed
+
+  IconButton.hover-parent-on
+    id: button
+    size: 12sp 12sp
+    anchors.top: parent.top
+    anchors.right: parent.right
+    icon-align: topLeft
+    icon-source: @FontAwesome-rounded-12sp-xf070
+    visible: false
+    $on:
+      visible: true
+    $changed:
+      icon-source: @FontAwesome-rounded-12sp-xf06e
+    @slot onChangeChange: updateCreatureTooltip(self, self:getParent())
+    @slot onClick : toggleCreature(self, self:getParent())
+
+  UIOutfit
+    id: outfit
+    size: 32sp 48sp
+    anchors.centerIn: parent
+    fixed-creature-maximum-size: 32sp 40sp
+    fixed-creature-size: true
+    fixed-creature-size-ratio: 1
+    fixed-creature-center-horizontal: true
+    show-displacement: true
+    opacity: 1.0
+    phantom: true
+    $changed:
+      opacity: 0.5
+
+  Label
+    id: count
+    anchors.fill: parent
+    text-align: bottomRight
+
+AnalyzerFlowButton < IconButton.hover-on
+  id: toggleFlow
+  height: 24sp
+  visible: false
+
+  @slot onClick: self:setChecked(not self:isChecked())
+  @slot onCheckedChange: onFlowCheckedChange(self)
+  @forward-state checked
+
+  Label
+    id: text
+    !text: tr('Show more')
+    anchors.centerIn: parent
+    text-auto-resize: true
+    font-style: bold
+    font-size: 0.75em
+    color: pallet-idle
+    $on:
+      color: pallet-hover
+    $checked:
+      !text: tr('Show less')
+
+  UIWidget
+    id: icon
+    size: 24sp 24sp
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    icon-align: center
+    icon-source: @FontAwesome-flat-18sp-xf0d7
+    icon-color: pallet-idle
+    rotation: 0
+    phantom: true
+    $on:
+      icon-color: pallet-hover
+    $checked:
+      rotation: 180
+
+AnalyzerFlowPanel < Panel
+  id: flowPanel
+  height: 24sp
+  visible: true
+  $checked:
+    visible: false
+  @slot onOnState: onFlowStateChange(self)
+  @slot onChangeChange: onFlowStateChange(self)
+  @slot onCheckedChange: onFlowStateChange(self)
+
+AnalyzerItemFlowPanel < AnalyzerFlowPanel
+  padding-top: 8sp
+  layout: flow
+    align: left
+    fit-children: true
+    spacing: 1sp 4sp
+
+AnalyzerCreatureFlowPanel < AnalyzerFlowPanel
+  padding: 0sp 8sp 8sp 12sp
+  layout: flow
+    align: left
+    fit-children: true
+    spacing: 8sp 8sp
+
+AnalyzerElementalPanel < Panel
+  size: 49% 18sp
+  visible: false
+
+  PokemonIcon
+    id: icon
+    size: 18sp 12sp
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    icon-color: pallet-gray-idle
+    icon-align: left
+    image-size: 12sp 12sp
+    image-align: left
+
+  Label
+    id: value
+    anchors.left: prev.right
+    anchors.verticalCenter: parent.verticalCenter
+    text-auto-resize: true
+    font-size: 0.75em
+    phantom: true
+
+AnalyzerElementaGridPanel < Panel
+  id: gridPanel
+  height: 24sp
+  visible: true
+  $checked:
+    visible: false
+
+  layout: flow
+    align: left
+    fit-children: true
+
+AnalyzerWindow < MDIWindow
+  id: analyzerWindow
+  height: 200sp
+  savable: true
+
+  MDIWindowHeader
+    !text: tr('Analyzer')
+    icon-source: /assets/images_ui/game/topmenu/analyzer
+
+  ScrollablePanel
+    id: contentsPanel
+    anchors.fill: parent
+    anchors.top: header.bottom
+    margin: 0 -1sp 2sp 2sp
+    padding: 0
+    padding-bottom: 3sp
+
+    Panel
+      @bind self: e_analyzerOptions
+      id: analyzerOptions
+      height: 36sp
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      padding: 6sp 12sp
+      layout: horizontalBox
+        align: left
+        spacing: 6sp
+
+      $hidden:
+        height: 0
+
+      AnalyzerTopIconButton
+        id: toggleExpButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_exp
+        !tooltip: tr('Hide Experience')
+        @slot onClick: e_expPanel:toggle()
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Experience')
+
+      AnalyzerTopIconButton
+        id: toggleDropsButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_loot
+        !tooltip: tr('Hide Drops')
+        @slot onClick: e_dropsPanel:toggle()
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Drops')
+
+      AnalyzerTopIconButton
+        id: toggleSuppliesButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_supplies
+        !tooltip: tr('Hide Supplies')
+        @slot onClick: e_suppliesPanel:toggle()
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Supplies')
+
+      AnalyzerTopIconButton
+        id: toggleKillsButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_defeated
+        !tooltip: tr('Hide Enemies Defeated')
+        @slot onClick: e_killsPanel:toggle()
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Enemies Defeated')
+
+      AnalyzerTopIconButton
+        @bind self: e_hideDamageButton
+        id: toggleDamageButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_party_damage
+        !tooltip: tr('Hide Damage')
+        @slot onClick: e_damagePanel:toggle()
+        @slot onChangeChange: toggleAnalyzerButtonVisibility(self, e_damagePanel)
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Damage')
+
+      AnalyzerTopIconButton
+        @bind self: e_hideDamageDealtButton
+        id: toggleDamageDealtButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_damage
+        !tooltip: tr('Hide Damage Dealt')
+        @slot onClick: e_damageDealtPanel:toggle()
+        @slot onChangeChange: toggleAnalyzerButtonVisibility(self, e_damageDealtPanel)
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Damage Dealt')
+
+      AnalyzerTopIconButton
+        @bind self: e_hideDamageTakenButton
+        id: toggleDamageTakenButton
+        icon-source: /assets/images_ui/game/analyzer/analyzer_taken
+        !tooltip: tr('Hide Damage Taken')
+        @slot onClick: e_damageTakenPanel:toggle()
+        @slot onChangeChange: toggleAnalyzerButtonVisibility(self, e_damageTakenPanel)
+
+        $on:
+          icon-color: pallet-disabled
+          !tooltip: tr('Show Damage Taken')
+
+    MDIDock
+      @bind self: e_docks
+      id: analyzerDock
+      anchors.top: analyzerOptions.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: contentsScrollBar.left
+      vertical-scrollbar: contentsScrollBar
+      dock-family: analyzer
+      ensure-child-visible: false
+      layout: verticalBox
+        align: top
+
+      AnalyzerPanel
+        id: sessionPanel
+        layout: verticalBox
+          fit-children: true
+
+        AnalyzerHeader
+          @bind self: e_sessionHeader
+
+          AnalyzerTitleLabel
+            !text: tr('Session')
+            icon-source: @FontAwesome-rounded-14sp-xf2f2
+            icon-color: pallet-blue-idle
+            text-offset-x: 18sp
+
+            @slot onClick: swapSession()
+
+            $hover:
+              icon-color: pallet-blue-hover
+
+          AnalyzerPanelToggleButton
+            @bind self: e_swapButton
+            id: swapButton
+            size: 18sp 18sp
+            !tooltip: tr('Swap to party view')
+            icon-size: 16sp 16sp
+            icon-offset-x: 4sp
+            icon-offset-y: 1sp
+            icon-source: /assets/images_ui/game/analyzer/party
+
+            @slot onClick: swapSession()
+
+            $checked:
+              icon-size: 14sp 14sp
+              icon-source: /assets/images_ui/game/analyzer/solo
+              icon-offset-y: 0
+              rotation: 0
+
+        AnalyzerBody
+          @bind self: e_sessionBody
+          padding-top: 0
+
+          Panel
+            height: 32sp
+
+            Label
+              id: sessionTimerLabel
+              anchors.verticalCenter: parent.verticalCenter
+              anchors.left: parent.left
+              font-size: 1.45em
+              font-style: bold
+              text: 00:00:00
+              color: pallet-blue-idle
+              $on:
+                color: pallet-red-idle
+
+            Panel
+              id: buttons
+              height: 32sp
+              anchors.verticalCenter: parent.verticalCenter
+              anchors.left: prev.right
+              margin-left: 8sp
+              layout: horizontalBox
+                align: center
+                spacing: 6sp
+                fit-children: true
+
+              AnalyzerIconButton
+                @bind self: e_playButton
+                id: playButton
+                icon-source: @FontAwesome-rounded-18sp-xf04b
+                $on:
+                  icon-source: @FontAwesome-rounded-18sp-xf04c
+
+                @slot onClick: togglePlay()
+
+              AnalyzerIconButton
+                @bind self: e_resetButton
+                id: resetButton
+                icon-source: @FontAwesome-rounded-18sp-xf0e2
+                @slot onClick: resetSession()
+
+              AnalyzerIconButton
+                @bind self: e_copyOptionsButton
+                !tooltip: tr('Copy to clipboard')
+                icon-source: @FontAwesome-rounded-18sp-xf0ea
+                @slot onClick: toggleCopyOptions()
+
+          AnalyzerStatisticsPanel
+            id: expSessionPanel
+
+          AnalyzerStatisticsPanel
+            id: profitSessionPanel
+
+          AnalyzerStatisticsPanel
+            id: profitSessionHourPanel
+
+          AnalyzerStatisticsPanel
+            id: defeatedPanel
+
+          AnalyzerStatisticsPanel
+            id: damageDealtSessionPanel
+
+          AnalyzerStatisticsPanel
+            id: damageTakenSessionPanel
+
+    VerticalScrollBar
+      id: contentsScrollBar
+      anchors.top: analyzerOptions.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin: 1sp 4sp 0sp 4sp
+      step: 28sp
+      pixels-scroll: true
+
+      $!on:
+        width: 0sp

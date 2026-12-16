@@ -1,0 +1,7 @@
+Module
+  name: game_analyzer
+  sandboxed: true
+  dependencies: [ menu_game, uikit ]
+  scripts: [ const, analyzer ]
+  @onLoad: init()
+  @onUnload: terminate()

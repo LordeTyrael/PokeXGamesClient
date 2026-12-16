@@ -1,0 +1,39 @@
+AutoLootItemFade < PlainItem
+  size: 32sp 32sp
+  font-style: baserounded
+  free-position: true
+  phantom: true
+
+AutoLootItem < Panel
+  size: 44sp 44sp
+  margin-top: -30p
+  opacity: 0
+  phantom: true
+  phantom-children: true
+
+  PlainItem
+    id: item
+    anchors.centerIn: parent
+    font-auto-resize: true
+    font-size: 0.8em
+    font-style: baserounded
+    text-align: bottomRight
+    @field fontSize: '0.8em'
+
+  ImageFixed
+    id: image
+    anchors.fill: parent
+    image-source: images/loot_white
+    opacity: 0
+
+AutolootPanel < Panel
+  width: 50%
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 15sp
+  layout: flow
+    fit-children: true
+    spacing: 7sp 3sp
+
+  $on:
+    margin-top: 75sp

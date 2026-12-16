@@ -1,0 +1,26 @@
+SuppliesWindow < AnalyzerMDIWindow
+  id: suppliesPanel
+  height: 96sp
+
+  AnalyzerMDIHeader
+    !text: tr('Supplies')
+    icon-size: 20sp 20sp
+    icon-source: /assets/images_ui/game/analyzer/analyzer_supplies
+
+  AnalyzerMDIWindowBody
+    @bind self: e_suppliesBody
+
+    AnalyzerStatisticsPanel
+      id: balancePanel
+
+    AnalyzerStatisticsPanel
+      id: balanceHourPanel
+
+    AnalyzerStatisticsPanel
+      id: itemsPanel
+
+    AnalyzerBody
+      id: playersPanel
+      padding: 0
+      padding-bottom: 8sp
+      phantom: true

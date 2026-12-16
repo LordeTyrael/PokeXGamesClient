@@ -1,0 +1,265 @@
+RemoveDeviceButton < CloseButton
+  id: removeDevice
+  !tooltip: tr('Remove device')
+  height: 50sp
+  @slot onClick: removeDevice()
+
+HeldButton < UIButton.sound-drop-02-click.hover-hand
+  size: 45sp 45sp
+  icon-source: @FontAwesome-flat-45sp-xf0c8
+  icon-color: #4444
+  icon-align: center
+  phantom: false
+  focusable: true
+  @custom-state locked
+  @custom-state empty
+  @forward-state on
+  @forward-state checked
+  @forward-state changed
+  @forward-state locked
+  @forward-state empty
+
+  $checked:
+    icon-color: pallet-blue-focus
+  $changed !checked:
+    icon-color: #0008
+  $empty:
+    focusable: false
+  $locked:
+    focusable: false
+  $!locked !empty:
+    focusable: true
+
+  Panel
+    anchors.fill: parent
+    !icon-source: '@FontAwesome-flat-' .. (dpunittopixels('45sp') - 7) .. '-xf0c8'
+    icon-color: #0004
+    icon-align: center
+
+    $checked:
+      icon-color: #000
+    $changed:
+      icon-color: #0008
+
+  UIItem
+    id: heldItem
+    size: 32sp 32sp
+    anchors.centerIn: parent
+    icon-source:
+    icon-color: alpha
+    phantom: true
+    @custom-state locked
+    @custom-state empty
+
+    $locked:
+      icon-source: @FontAwesome-flat-22sp-xf30d
+      icon-color: #4444
+      item-id: 0
+    $empty:
+      icon-source: @FontAwesome-flat-22sp-xf656
+      icon-color: #4444
+      item-id: 0
+
+  UIWidget
+    id: heldLetter
+    size: 10sp 10sp
+    anchors.top: prev.bottom
+    anchors.horizontalCenter: prev.horizontalCenter
+    margin-top: -2sp
+    background-color: alpha
+    phantom: true
+    @forward-state on
+
+    $checked:
+      background-color: black
+
+    UIWidget
+      id: heldLetterIcon
+      size: 10sp 10sp
+      anchors.centerIn: parent
+      icon-source: @FontAwesome-flat-10sp-x58
+      phantom: true
+
+      $on:
+        icon-source: @FontAwesome-flat-10sp-x59
+
+DeviceHeldButton < UIButton
+  size: 45sp 45sp
+  icon-source: @FontAwesome-flat-45sp-xf0c8
+  icon-color: #4444
+  icon-align: center
+  phantom: false
+  @forward-state checked
+  @forward-state changed
+
+  $checked:
+    icon-color: pallet-blue-focus
+  $changed !checked:
+    icon-color: #0008
+
+  Panel
+    anchors.fill: parent
+    !icon-source: '@FontAwesome-flat-' .. (dpunittopixels('45sp') - 7) .. '-xf0c8'
+    icon-color: #0004
+    icon-align: center
+
+    $checked:
+      icon-color: #000
+    $changed:
+      icon-color: #0008
+
+  UIItem
+    id: heldItem
+    size: 32sp 32sp
+    anchors.centerIn: parent
+    phantom: true
+
+  UIWidget
+    id: deviceItem
+    size: 25sp 25sp
+    anchors.top: prev.bottom
+    anchors.horizontalCenter: prev.horizontalCenter
+    margin-top: -10sp
+    phantom: true
+
+    UIItem
+      id: deviceIcon
+      size: 25sp 25sp
+      anchors.centerIn: parent
+      phantom: true
+
+HeldsPanel < Panel
+  id: contentHolder
+  anchors.fill: parent
+
+  Panel
+    id: heldsContentPanel
+    anchors.fill: parent
+    margin-left: 20sp
+
+    Panel
+      id: heldsSection
+      height: 95sp
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+      Label
+        id: heldsLabel
+        !text: tr('Held Items')
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 10sp
+        font-size: 1.2em
+        text-align: center
+        text-auto-resize: true
+
+      Panel
+        @bind self: e_heldXPanel
+        id: heldXPanel
+        height: 55sp
+        anchors.top: prev.bottom
+        anchors.left: parent.left
+        margin-top: 10sp
+        margin-left: 10sp
+        auto-focus: none
+        layout: horizontalBox
+          fit-children: true
+          spacing: 4sp
+        @slot onChildFocusChange: function(...) _onChangeHeldFocus(...) end
+
+        HeldButton
+          id: heldXButton
+          @field baseText: tr("Active held X slot")
+
+        HeldButton
+          id: inactiveHeldXButton
+          @field baseText: tr("Inactive held X slot")
+
+      Panel
+        @bind self: e_heldYPanel
+        id: heldYPanel
+        height: 55sp
+        anchors.top: prev.top
+        anchors.left: prev.right
+        margin-left: 20sp
+        auto-focus: none
+        layout: horizontalBox
+          fit-children: true
+          spacing: 4sp
+        @slot onChildFocusChange: function(...) _onChangeHeldFocus(...) end
+
+        HeldButton
+          id: heldYButton
+          @field baseText: tr("Active held Y slot")
+          on: true
+
+        HeldButton
+          id: inactiveHeldYButton
+          @field baseText: tr("Inactive held Y slot")
+          on: true
+
+    Panel
+      id: tmsSection
+      height: 95sp
+      anchors.top: prev.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10sp
+
+      Label
+        id: tmsLabel
+        !text: tr('TM Collections')
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 10sp
+        font-size: 1.2em
+        text-align: center
+        text-auto-resize: true
+
+      Panel
+        @bind self: e_tmsPanel
+        id: tmsPanel
+        height: 55sp
+        anchors.top: prev.bottom
+        anchors.left: parent.left
+        margin-top: 10sp
+        margin-left: 10sp
+        auto-focus: none
+        layout: horizontalBox
+          fit-children: true
+          spacing: 4sp
+        @slot onChildFocusChange: function(...) _onChangeHeldFocus(...) end
+
+        HeldButton
+          id: tmButton
+          @field baseText: tr("Active TM slot")
+
+    Panel
+      id: devicesSection
+      height: 100sp
+      anchors.top: prev.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10sp
+
+      Label
+        id: devicesLabel
+        !text: tr('Device')
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 10sp
+        font-size: 1.2em
+        text-align: center
+        text-auto-resize: true
+
+      Panel
+        id: devicesPanel
+        height: 60sp
+        anchors.top: prev.bottom
+        anchors.left: parent.left
+        margin-top: 10sp
+        margin-left: 10sp
+        layout: horizontalBox
+          fit-children: true
+          spacing: 4sp

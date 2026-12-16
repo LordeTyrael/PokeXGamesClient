@@ -1,0 +1,30 @@
+KillsWindow < AnalyzerMDIWindow
+  id: killsPanel
+  height: 96sp
+
+  AnalyzerMDIHeader
+    !text: tr('Enemies Defeated')
+    icon-size: 20sp 20sp
+    icon-source: /assets/images_ui/game/analyzer/analyzer_defeated
+
+  AnalyzerMDIWindowBody
+    @bind self: e_killsBody
+
+    AnalyzerStatisticsPanel
+      id: totalPanel
+
+    AnalyzerStatisticsPanel
+      id: totalPerHourPanel
+
+    AnalyzerStatisticsPanel
+      id: totalRarePanel
+
+    AnalyzerStatisticsPanel
+      id: totalRarePerHourPanel
+
+    AnalyzerStatisticsPanel
+      id: enemiesPanel
+
+    AnalyzerCreatureFlowPanel
+
+    AnalyzerFlowButton

@@ -1,0 +1,26 @@
+DropsWindow < AnalyzerMDIWindow
+  id: dropsPanel
+  height: 96sp
+
+  AnalyzerMDIHeader
+    !text: tr('Drops')
+    icon-size: 18sp 18sp
+    icon-source: /assets/images_ui/game/analyzer/analyzer_loot
+
+  AnalyzerMDIWindowBody
+    @bind self: e_dropsBody
+
+    AnalyzerStatisticsPanel
+      id: rawGainsPanel
+
+    AnalyzerStatisticsPanel
+      id: rawGainsHourPanel
+
+    AnalyzerStatisticsPanel
+      id: itemsPanel
+
+    AnalyzerBody
+      id: playersPanel
+      padding: 0
+      padding-bottom: 8sp
+      phantom: true

@@ -1,0 +1,18 @@
+DamageWindow < AnalyzerMDIWindow
+  id: damagePanel
+  height: 96sp
+
+  AnalyzerMDIHeader
+    !text: tr('Damage')
+    icon-size: 18sp 18sp
+    icon-source: /assets/images_ui/game/analyzer/analyzer_party_damage
+
+  AnalyzerMDIWindowBody
+    @bind self: e_damageBody
+
+    AnalyzerComboBox
+      id: creaturesComboBox
+
+    AnalyzerBody
+      id: playersPanel
+      padding: 0

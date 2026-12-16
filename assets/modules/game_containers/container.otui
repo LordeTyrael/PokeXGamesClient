@@ -1,0 +1,154 @@
+ContainerWindow < MDIWindow
+  @custom-state pagination
+  @custom-state lootbag
+  @forward-state pagination
+  @forward-state lootbag
+  @field isContainer: true
+  @slot onMinimize: self:setCustomState('pagination', false)
+  @slot onMaximize: self.containerObj:setupPagination()
+  @slot onSetup: |
+    local scrollBar = self:child('contentsScrollBar')
+    scrollBar:setMarginTop(0)
+    scrollBar:registerCustomState('pagination')
+    scrollBar:registerCustomState('lootbag')
+    scrollBar:mergeStyle(OTMLNode.fromTable({
+      ['$pagination'] = { ['anchors.bottom'] = 'pageNavPanel.top' },
+      ['$lootbag'] = { ['anchors.top'] = 'lootbagOptions.bottom' },
+    }))
+
+  MDIWindowHeader
+    font-auto-resize: false
+    text-padding-left: 22sp
+
+    UIItem
+      id: containerItemWidget
+      virtual: true
+      size: 18sp 18sp
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 2sp
+      phantom: true
+
+    IconButton
+      id: up
+      anchors.top: lock.top
+      anchors.right: lock.left
+      margin-right: 2sp
+      size: 16sp 16sp
+      icon-source: @FontAwesome-blackrounded-16sp-xf062
+
+  Panel
+    id: lootbagOptions
+    height: 35sp
+    anchors.top: header.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 1sp
+    visible: false
+    @custom-state pagination
+    @custom-state lootbag
+
+    $lootbag:
+      visible: true
+    $hidden:
+      height: 0
+
+    Label
+      id: autoLootText
+      maximum-width: 105sp
+      !text: tr('Auto-Loot')
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8sp
+      font-size: 0.8em
+      font-style: bold
+      text-auto-resize: true
+      font-auto-resize: true
+
+    Switch
+      id: activateAutoLoot
+      !tooltip: tr('Auto-Loot is available exclusively to VIP accounts')
+      anchors.left: autoLootText.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8sp
+      @slot onCheckedChange: function(self, checked) onCheckAutoLoot(self, checked) end
+
+    IconButton
+      id: lootDestination
+      !tooltip: tr('When enabled, auto-looted items are sent to your PokéCase if there is no matching item in your inventory to group them with.')
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 21sp
+      icon-source: @FontAwesome-blackrounded-16sp-xf466
+      icon-color: pallet-disabled
+      border-width: 1sp
+      border-color: whiteAlpha
+      @slot onClick: onClickUseLootbag(self)
+
+      $hover:
+        icon-color: pallet-hover
+      $pressed:
+        icon-color: pallet-pressed
+      $checked:
+        icon-color: pallet-blue-idle
+        border-color: pallet-blue-idle
+      $checked hover:
+        icon-color: pallet-blue-hover
+        border-color: pallet-blue-hover
+      $checked pressed:
+        icon-color: pallet-blue-pressed
+        border-color: pallet-blue-pressed
+
+  MDIWindowBody
+    anchors.bottom: parent.bottom
+    margin-left: 4sp
+    clipping: true
+    layout: flow
+      align: topLeft
+    @custom-state pagination
+    @custom-state lootbag
+
+    $pagination:
+      anchors.bottom: pageNavPanel.top
+      margin-bottom: 4sp
+    $lootbag:
+      anchors.top: lootbagOptions.bottom
+
+  PageNavPanel
+    id: pageNavPanel
+    height: 22sp
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 8sp
+    focusable: false
+    visible: true
+    @custom-state pagination
+    @field onNavCallback: |
+      function(page, self)
+        if self and self.containerObj then
+          self.containerObj:onChangeWindowPage(page)
+        end
+      end
+
+    $!pagination:
+      visible: false
+  
+  UIWidget
+    id: pageWarning
+    !tooltip: tr('Page limit reached. Remove items or move them into other containers, such as bags, and reopen this container to view all items.')
+    size: 14sp 14sp
+    anchors.left: pageNavPanel.left
+    anchors.verticalCenter: pageNavPanel.verticalCenter
+    margin-left: 7sp
+    margin-bottom: 1sp
+    icon-source: @FontAwesome-flat-14sp-xf071
+    icon-color: pallet-red-idle
+    visible: true
+    @custom-state pagination
+
+    $hover:
+      icon-color: pallet-red-hover
+    $!pagination:
+      visible: false

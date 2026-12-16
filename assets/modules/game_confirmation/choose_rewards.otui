@@ -1,0 +1,225 @@
+FixedItemReward < PlainItem
+  size: 32sp 32sp
+  @field forceLook: true
+
+FixedImageReward < ImageFixed
+  size: 32sp 32sp
+  phantom: false
+
+RewardOption < HandButton
+  height: 40sp
+  @forward-state changed
+  @forward-state checked
+  @forward-state on
+  @slot onClick: chooseOption(self)
+
+  $on-in:
+    @animation padding-left: 0.1s 1 alternate 1ms 1 back
+      - 0sp
+      - 2sp
+      - 0sp
+      - 2sp
+      - 0sp
+  
+  PhantomWidget
+    id: border
+    width: 232sp
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    image-color: whiteAlpha
+    image-source: /assets/images_ui/panel-border
+    image-border: 9
+
+    $checked:
+      image-color: pallet-blue-idle
+    $on-in:
+      @animation image-color: 0.3s 1 normal
+        - pallet-red-pressed
+        - whiteAlpha
+        - pallet-red-pressed
+        - whiteAlpha
+        - pallet-blue-idle
+
+  ImageFixed
+    id: image
+    size: 32sp 32sp
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 5sp
+    visible: true
+
+    $changed:
+      visible: false
+
+  PlainItem.hover-hand.sound-click-01
+    id: item
+    size: 32sp 32sp
+    anchors.left: image.left
+    anchors.verticalCenter: parent.verticalCenter
+    visible: false
+    @field forceLook: true
+    @slot onClick: chooseOption(self:getParent())
+
+    $changed:
+      visible: true
+
+  UIWidget.hover-hand.sound-click-01
+    id: info
+    size: 14sp 14sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 212sp
+    icon-source: @FontAwesome-regular-14sp-xf05a
+    visible: false
+    @slot onClick: chooseOption(self:getParent())
+
+    $hidden:
+      size: 0 0
+      margin-right: 0
+
+  Label
+    id: name
+    anchors.top: image.top
+    anchors.bottom: image.bottom
+    anchors.left: image.right
+    anchors.right: info.left
+    margin-left: 10sp
+    margin-right: 5sp
+    text-wrap: true
+    text-align: left
+    font-auto-resize: true
+
+OptionsPanel < Panel
+  width: 262sp
+  image-color: pallet-gray-pressed
+  image-source: /assets/images_ui/panel-border
+  image-border: 9
+  padding: 8sp 6sp 8sp 3sp
+
+  Label
+    id: chooseAmount
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 5sp
+    margin-right: 5sp
+    text-vertical-auto-resize: true
+    text-wrap: true
+    text-align: center
+    font-size: 0.9em
+
+  ScrollablePanel
+    id: options
+    anchors.top: chooseAmount.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: optionsScroll.left
+    margin: 10sp 2sp 0 5sp
+    vertical-scrollbar: optionsScroll
+    layout: verticalBox
+      align: top
+      spacing: 4sp
+
+  VerticalScrollBar
+    id: optionsScroll
+    anchors.top: chooseAmount.bottom
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-top: 8sp
+    step: 40sp
+
+ChooseRewardsWindow < MainWindowHeadless
+  height: 400sp
+  text-padding-left: 10sp
+  text-padding-right: 10sp
+  font-auto-resize: true
+  text-wrap: false
+  visible: true
+  layout: anchor
+    fit-children: true
+  @slot onEscape: onChooseRewardsCancel(self)
+
+  ScrollablePanel
+    id: optionsReward
+    height: 280sp
+    maximum-width: 780sp
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    horizontal-scrollbar: optionsRewardScroll
+    layout: horizontalBox
+      fit-children: true
+      spacing: 12sp
+      align: left
+
+  HorizontalScrollBar
+    id: optionsRewardScroll
+    anchors.top: optionsReward.bottom
+    anchors.left: optionsReward.left
+    anchors.right: optionsReward.right
+    margin-top: 5sp
+    step: 100sp
+
+  HorizontalSeparator
+    id: separator
+    anchors.top: optionsRewardScroll.bottom
+    anchors.left: optionsReward.left
+    anchors.right: optionsReward.right
+    margin: 10sp 10sp 0 10sp
+
+  ResizableLabel
+    id: receiveLabel
+    !text: tr('You will receive:')
+    anchors.top: separator.bottom
+    anchors.horizontalCenter: separator.horizontalCenter
+    margin-top: 10sp
+    font-size: 1.1em
+
+  ItalicLabel
+    id: italicLabel
+    !text: tr('Choose an option to preview your rewards')
+    anchors.top: separator.bottom
+    anchors.left: optionsReward.left
+    anchors.right: optionsReward.right
+    margin-top: 32sp
+    font-auto-resize: true
+    text-align: center
+    visible: false
+
+  ScrollablePanel
+    id: fixedRewards
+    height: 32sp
+    anchors.top: receiveLabel.bottom
+    anchors.left: optionsReward.left
+    anchors.right: optionsReward.right
+    margin-top: 5sp
+    horizontal-scrollbar: rewardsScroll
+    layout: horizontalBox
+      align: center
+      spacing: 5sp
+
+  HorizontalScrollBar
+    id: rewardsScroll
+    anchors.top: fixedRewards.bottom
+    anchors.left: fixedRewards.left
+    anchors.right: fixedRewards.right
+    margin-top: 5sp
+    step: 15sp
+
+  BlueSmallButton
+    id: confirm
+    !text: tr('Confirm')
+    anchors.top: rewardsScroll.bottom
+    anchors.right: rewardsScroll.horizontalCenter
+    margin-top: 10sp
+    margin-right: 10sp
+    enabled: false
+    @slot onClick: onChooseRewardConfirm(self:getParent())
+  
+  SmallButton
+    id: cancel
+    !text: tr('Cancel')
+    anchors.top: confirm.top
+    anchors.left: rewardsScroll.horizontalCenter
+    margin-left: 10sp
+    @slot onClick: onChooseRewardsCancel(self:getParent())

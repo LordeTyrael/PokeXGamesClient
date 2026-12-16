@@ -1,0 +1,20 @@
+ExperienceWindow < AnalyzerMDIWindow
+  id: expPanel
+  height: 96sp
+
+  AnalyzerMDIHeader
+    !text: tr('Experience')
+    icon-size: 19sp 19sp
+    icon-source: /assets/images_ui/game/analyzer/analyzer_exp
+
+  AnalyzerMDIWindowBody
+    @bind self: e_expBody
+
+    AnalyzerStatisticsPanel
+      id: totalExpPanel
+
+    AnalyzerStatisticsPanel
+      id: expPerHourPanel
+
+    AnalyzerStatisticsPanel
+      id: nextLevelPanel
