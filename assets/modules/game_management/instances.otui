@@ -1,0 +1,157 @@
+InstancesList < UIScrollArea
+  padding: 2
+  image-source: /assets/images_ui/square_border
+  image-border: 2
+  image-repeated: true
+  background-color: #00000044
+  ensure-child-visible: false
+  layout: verticalBox
+    align: top
+
+InstancesTable < Table
+
+InstancesTableSpacer < UIWidget
+  focusable: false
+  phantom: true
+
+InstanceHeader < CategoryButton
+  mouse-buttons:
+    - Left
+    - Right
+
+InstanceDetailButton < IconButton
+  size: 16sp 16sp
+  icon-color: text-light-idle
+  $hover:
+    icon-color: text-light-hover
+
+InstanceRow < UITableRow
+  height: 30sp
+  background-color: alpha
+  phantom: false
+  @custom-state detail false
+  @custom-state odd false
+  $detail:
+    background-color: table-row-bg-primary
+  $detail odd:
+    background-color: table-row-bg-secondary
+  @slot onMouseUp: function(self, ...) return onMouseUpInstanceRow(self, ...) end
+
+  InstanceHeader
+    id: header
+    anchors.fill: parent
+    visible: false
+    @slot onClick: onClickInstanceRow(self:getParent(), ...)
+
+  Label
+    id: loadingLabel
+    !text: tr('Loading') .. '...'
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 60sp
+    text-auto-resize: true
+    font-size: 0.9em
+    color: text-light-idle
+    visible: false
+
+  Label
+    id: keyLabel
+    width: 90sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    text-align: right
+    font-size: 0.9em
+    color: table-header-text-idle
+    visible: false
+
+  InstanceDetailButton
+    id: copyButton
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 6sp
+    !tooltip: tr('Copy value')
+    icon-source: @FontAwesome-flat-12sp-xf0c5
+    visible: false
+    @slot onClick: onClickCopyInstanceDetail(self:getParent())
+
+  InstanceDetailButton
+    id: gotoButton
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: copyButton.left
+    margin-right: 4sp
+    !tooltip: tr('Go to instance')
+    icon-source: @FontAwesome-flat-12sp-xf2f6
+    visible: false
+    @slot onClick: onClickGotoInstance(self:getParent())
+
+  Label
+    id: valueLabel
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: keyLabel.right
+    anchors.right: copyButton.left
+    margin-left: 10sp
+    margin-right: 4sp
+    text-align: left
+    font-size: 0.9em
+    color: text-light-hover
+    visible: false
+
+InstancesTab < ManagementTabBarPanel
+  @bind self: e_instancesTab
+  id: instancesTabBarPanel
+  @slot onVisibilityChange: function(self, visible) onInstancesTabVisibilityChange(visible) end
+
+  InstancesList
+    @bind self: e_instancesList
+    id: instancesList
+    anchors.top: parent.top
+    anchors.bottom: instanceSearchEdit.top
+    anchors.left: parent.left
+    anchors.right: instancesScrollBar.left
+    margin-bottom: 10sp
+    vertical-scrollbar: instancesScrollBar
+
+  InstancesTable
+    @bind self: e_instancesTable
+    id: instancesTable
+    table-container: instancesList
+    visible: false
+
+  VerticalScrollBar
+    id: instancesScrollBar
+    anchors.top: parent.top
+    anchors.bottom: instanceSearchEdit.top
+    anchors.right: parent.right
+    margin-bottom: 10sp
+    margin-right: 10sp
+    step: 30sp
+    pixels-scroll: true
+
+  Label
+    @bind self: e_instancesLoadingLabel
+    id: instancesLoadingLabel
+    !text: tr('Loading') .. '...'
+    anchors.centerIn: instancesList
+    text-auto-resize: true
+    color: text-light-idle
+    visible: false
+    phantom: true
+
+  SearchEdit
+    @bind self: e_instanceSearchEdit
+    id: instanceSearchEdit
+    width: 300sp
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 10sp
+    !placeholder: tr('Search group, instance or player') .. '...'
+    @slot onTextChange: filterInstances()
+
+  BlueSmallButton
+    @bind self: e_refreshInstancesButton
+    id: refreshInstancesButton
+    !text: tr('Refresh')
+    anchors.verticalCenter: instanceSearchEdit.verticalCenter
+    anchors.right: parent.right
+    margin-right: 10sp
+    @slot onClick: requestInstanceGroups()

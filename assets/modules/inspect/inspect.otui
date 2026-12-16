@@ -1,0 +1,733 @@
+InspectMessageBox < LunaMessageBox
+  size: 560sp 1sp
+  font-size: 16sp
+  background-expanded: false
+  border-color: luna-yellow-idle
+
+InspectMessageBoxButtonBase < LunaMessageBoxButtonBase
+  font-size: 15sp
+  minimum-width: 120sp
+  height: 36sp
+  font-auto-resize: true
+  text-wrap: true
+
+InspectMessageBoxButtonMain < LunaMessageBoxButtonMain
+  font-size: 15sp
+  minimum-width: 120sp
+  height: 36sp
+  font-auto-resize: true
+  text-wrap: true
+
+InspectMessageBoxButton < LunaMessageBoxButton
+  font-size: 15sp
+  minimum-width: 120sp
+  height: 36sp
+  font-auto-resize: true
+  text-wrap: true
+
+InspectMessageBoxDim < UIWidget
+  background-color: #00000099
+
+InspectComboBoxIcon < LunaOutfitDisplay
+  show-displacement: true
+  margin: 5sp
+  z-index: 3
+
+InspectComboBoxItem < LunaItemDisplay
+  margin: 5sp
+  virtual: true
+  z-index: 2
+
+InspectBrowseObjectButton < LunaButton
+  height: 56sp
+  text-align: left
+  text-padding-left: 64sp
+  text-padding-right: 6sp
+  text-wrap: false
+  clipping: true
+  font-auto-resize: true
+  font-size: 12sp
+  auto-select: false
+  margin-bottom: 4sp
+  border-width: 1sp
+  border-color: #363342
+
+  $first:
+    auto-select: true
+
+  $selected:
+    border-width: 1sp
+    border-color: luna-yellow-idle
+
+  LunaBorderedContainer
+    id: icon
+    size: 48sp 48sp
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4sp
+    phantom: true
+
+    InspectComboBoxIcon
+      id: comboBoxCreatureIcon
+      anchors.fill: parent
+      margin: 2sp
+      phantom: true
+
+    InspectComboBoxItem
+      id: comboBoxItemIcon
+      anchors.fill: parent
+      margin: 2sp
+      phantom: true
+
+InspectDataCopyButton < UIButton.hover-hand.luna-tooltip
+  size: 16sp 16sp
+  icon-source: @FontAwesome-flat-12sp-xf0c5
+  icon-color: luna-text-muted
+
+  $hover:
+    icon-color: luna-yellow-idle
+
+InspectCategoryNavButton < UIButton.hover-hand
+  height: 22sp
+  font-size: 12sp
+  text-horizontal-auto-resize: true
+  text-padding-left: 8sp
+  text-padding-right: 8sp
+  margin-right: 4sp
+  background-color: luna-bg-block
+  border-width: 1sp
+  border-color: luna-border-idle
+  color: luna-text-input
+
+  $hover:
+    border-color: luna-yellow-idle
+    color: luna-yellow-idle
+
+InspectCategoryNav < UIWidget
+  height: 22sp
+  layout: horizontalBox
+    align: left
+
+InspectCategoryContent < UIWidget
+  layout: verticalBox
+    fit-children: true
+  padding: 10sp
+  margin-left: 5sp
+  margin-right: 5sp
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-border-idle
+
+InspectCategoryHeader < LunaToggleButton
+  height: 30sp
+  margin-top: 15sp
+  margin-bottom: 5sp
+  focusable: false
+  phantom: true
+  checked: true
+
+  LunaTitleLabel
+    id: title
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 10sp
+    font-size: 15sp
+    phantom: true
+
+InspectCategory < UIWidget
+  layout: verticalBox
+    fit-children: true
+  margin-bottom: 10sp
+
+  InspectCategoryHeader
+    id: header
+
+  InspectCategoryContent
+    id: content
+
+InspectBottomSpacer < UIWidget
+  height: 0
+  phantom: true
+
+InspectDataRow < UIWidget
+  margin-bottom: 4sp
+  background-color: alpha
+
+  $alternate:
+    background-color: #1e2124
+
+  LunaMutedLabel
+    id: keyLabel
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 200sp
+    margin-left: 10sp
+    text-auto-resize: false
+    text-wrap: true
+    text-vertical-auto-resize: true
+    clipping: true
+    text-align: right
+    font-size: 15sp
+    color: luna-text-label
+
+  InspectDataCopyButton
+    id: copyButton
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+
+  InspectValueText
+    id: valueLabel
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: keyLabel.right
+    anchors.right: copyButton.left
+    margin-left: 10sp
+    margin-right: 6sp
+    text-align: left
+
+InspectValueText < TextEdit
+  font-size: 14sp
+  color: luna-text-hover
+  background-color: alpha
+  image-source:
+  border-width: 0
+  height: 20sp
+  multiline: false
+  editable: false
+  cursor-visible: false
+  text-align: left
+  text-offset: 0sp 0sp
+  text-padding: 0sp
+  text-wrap: true
+  text-horizontal-auto-resize: false
+  selection-color: luna-bg-window
+  selection-background-color: luna-yellow-idle
+
+  $focus:
+    border-color: alpha
+    image-source:
+
+InspectProgressBarFill < UIWidget
+  anchors.top: parent.top
+  anchors.bottom: parent.bottom
+  anchors.left: parent.left
+  width: 0
+  background-color: luna-yellow-idle
+
+InspectProgressBarTrack < UIWidget
+  height: 18sp
+  background-color: luna-bg-block
+  border-width: 1sp
+  border-color: luna-border-idle
+
+  InspectProgressBarFill
+    id: fill
+
+  InspectValueText
+    id: valueText
+    anchors.fill: parent
+    text-align: center
+    text-wrap: false
+    font-size: 12sp
+    font-style: bold
+
+InspectDataBarRow < UIWidget
+  margin-bottom: 4sp
+  height: 28sp
+  background-color: alpha
+
+  $alternate:
+    background-color: #1e2124
+
+  LunaMutedLabel
+    id: keyLabel
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 200sp
+    margin-left: 10sp
+    text-auto-resize: false
+    clipping: true
+    text-align: right
+    font-size: 15sp
+    color: luna-text-label
+
+  InspectDataCopyButton
+    id: copyButton
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+
+  InspectProgressBarTrack
+    id: bar
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: keyLabel.right
+    anchors.right: copyButton.left
+    margin-left: 10sp
+    margin-right: 6sp
+
+InspectDataChip < InspectValueText
+  anchors.top: parent.top
+  anchors.left: parent.left
+  clipping: true
+  text-wrap: false
+  background-color: luna-bg-block
+  border-width: 1sp
+  border-color: luna-border-idle
+  color: luna-text-input
+  font-size: 12sp
+  text-padding: 3sp 6sp
+  text-align: center
+  height: 20sp
+  margin-right: 4sp
+
+  $focus:
+    border-color: luna-border-idle
+    image-source:
+
+InspectDataChipsContainer < UIWidget
+  height: 20sp
+  clipping: true
+  phantom: true
+
+InspectDataChipsRow < UIWidget
+  margin-bottom: 4sp
+  height: 30sp
+  background-color: alpha
+
+  $alternate:
+    background-color: #1e2124
+
+  LunaMutedLabel
+    id: keyLabel
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 200sp
+    margin-left: 10sp
+    text-auto-resize: false
+    clipping: true
+    text-align: right
+    font-size: 15sp
+    color: luna-text-label
+
+  InspectDataCopyButton
+    id: copyButton
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+
+  InspectDataChipsContainer
+    id: chips
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: keyLabel.right
+    anchors.right: copyButton.left
+    margin-left: 10sp
+    margin-right: 6sp
+
+StageWindow < LunaWindow
+  id: stageWindow
+  size: 280sp 170sp
+  anchors.centerIn: none
+  border-width: 1sp
+  border-color: luna-yellow-idle
+
+  LunaTopBar
+    id: topBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 1sp
+    margin-left: 1sp
+    margin-right: 1sp
+
+    LunaTitleLabel
+      id: titleLabel
+      !text: tr('Stage')
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 15sp
+
+  Panel
+    anchors.top: topBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 1sp
+    padding: 15sp
+    background-color: luna-bg-panel
+
+    LunaSpinBox
+      id: spinBox
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.top: parent.top
+      margin-top: 5sp
+      background-color: luna-bg-block
+      border-width: 1sp
+      border-color: luna-border-idle
+      visible: true
+      allow-rotation: true
+
+    LunaHorizontalDivider
+      anchors.bottom: okButton.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 15sp
+
+    LunaPrimaryButton
+      id: okButton
+      !text: tr('Ok')
+      width: 90sp
+      height: 32sp
+      anchors.bottom: parent.bottom
+      anchors.right: parent.horizontalCenter
+      margin-right: 5sp
+      @slot onClick: onConfirmStageWindow(self:getParent():getParent())
+
+    LunaDangerButton
+      id: cancelButton
+      !text: tr('Cancel')
+      width: 90sp
+      height: 32sp
+      anchors.bottom: parent.bottom
+      anchors.left: parent.horizontalCenter
+      margin-left: 5sp
+
+CreatureWindowLabel < LunaMutedLabel
+  height: 30sp
+  minimum-width: 1sp
+  width: 110sp
+  text-align: right
+  color: luna-text-label
+  font-size: 14sp
+  visible: true
+  text-wrap: false
+
+CreatureSpinBox < LunaSpinBox
+  minimum-width: 1sp
+  height: 30sp
+  width: 100sp
+  margin: 1sp
+  clipping: true
+  background-color: luna-bg-block
+  border-width: 1sp
+  border-color: luna-border-idle
+  visible: true
+  allow-rotation: true
+
+CreaturePanel < Panel
+  height: 36sp
+  margin-bottom: 6sp
+
+CreatureOutfitPreview < LunaBorderedContainer
+  size: 170sp 170sp
+  clipping: true
+
+  InspectComboBoxIcon
+    id: previewIcon
+    size: 150sp 150sp
+    anchors.centerIn: parent
+    phantom: true
+
+CreatureWindow < LunaWindow
+  id: creatureWindow
+  size: 470sp 330sp
+  anchors.centerIn: none
+  border-width: 1sp
+  border-color: luna-yellow-idle
+
+  LunaTopBar
+    id: topBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 1sp
+    margin-left: 1sp
+    margin-right: 1sp
+
+    LunaTitleLabel
+      id: titleLabel
+      !text: tr('Outfit')
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 15sp
+
+  Panel
+    anchors.top: topBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 1sp
+    padding: 15sp
+    background-color: luna-bg-panel
+
+    Panel
+      id: topArea
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 170sp
+
+      CreatureOutfitPreview
+        id: outfitPreview
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+
+      LunaVerticalDivider
+        id: separator
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: outfitPreview.right
+        margin-left: 15sp
+
+      Panel
+        id: fieldsPanel
+        anchors.top: parent.top
+        anchors.left: separator.right
+        anchors.right: parent.right
+        margin-left: 15sp
+        layout: verticalBox
+          fit-children: true
+          align: top
+
+        CreaturePanel
+          CreatureWindowLabel
+            id: directionLabel
+            !text: tr('Direction:')
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+
+          CreatureSpinBox
+            id: spinBoxDirection
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+
+        CreaturePanel
+          CreatureWindowLabel
+            id: frameLabel
+            !text: tr('Frame:')
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+
+          CreatureSpinBox
+            id: spinBoxFrame
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+
+        CreaturePanel
+          CreatureWindowLabel
+            id: displacementX
+            !text: tr('Displacement X:')
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+
+          CreatureSpinBox
+            id: spinBoxDispX
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+
+        CreaturePanel
+          CreatureWindowLabel
+            id: displacementY
+            !text: tr('Displacement Y:')
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+
+          CreatureSpinBox
+            id: spinBoxDispY
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+
+    LunaHorizontalDivider
+      anchors.bottom: okButton.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 15sp
+
+    LunaPrimaryButton
+      id: okButton
+      !text: tr('Ok')
+      width: 90sp
+      height: 32sp
+      anchors.bottom: parent.bottom
+      anchors.right: parent.horizontalCenter
+      margin-right: 5sp
+
+    LunaDangerButton
+      id: cancelButton
+      !text: tr('Cancel')
+      width: 90sp
+      height: 32sp
+      anchors.bottom: parent.bottom
+      anchors.left: parent.horizontalCenter
+      margin-left: 5sp
+
+      $hidden:
+        width: 0sp
+
+InspectWindow < LunaWindow
+  id: inspectWindow
+  size: 700sp 560sp
+  anchors.centerIn: none
+  border-width: 1sp
+  border-color: luna-yellow-idle
+  @slot onEscape: destroyWindows()
+
+  LunaTopBar
+    id: topBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 1sp
+    margin-right: 1sp
+    margin-left: 1sp
+
+    LunaTitleLabel
+      id: titleLabel
+      !text: tr('Inspect')
+      width: 80sp
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 15sp
+
+    LunaWarningIconButton
+      id: warnButton
+      size: 26sp 26sp
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: closeButtonTop.left
+      margin-right: 10sp
+      visible: false
+      icon-source: @FontAwesome-flat-14px-xf071
+
+      $hidden:
+        width: 0sp
+
+    LunaCloseButton
+      id: closeButtonTop
+      icon-source: @FontAwesome-flat-14px-xf00d
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 15sp
+      @slot onClick: destroyWindow(self, self:getParent():getParent())
+
+  LunaTableRow
+    id: objectsPanel
+    width: 220sp
+    anchors.top: topBar.bottom
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    margin-top: 15sp
+    margin-left: 15sp
+    margin-bottom: 15sp
+
+    LunaMutedLabel
+      id: countLabel
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8sp
+      height: 16sp
+      text-auto-resize: false
+      text-align: center
+      font-size: 12sp
+
+    LunaScrollArea
+      id: browseList
+      anchors.top: countLabel.bottom
+      margin-top: 4sp
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: browseListScroll.left
+      padding: 10sp
+      vertical-scrollbar: browseListScroll
+      layout: verticalBox
+        align: top
+
+    LunaVerticalScrollBar
+      id: browseListScroll
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 5sp
+      margin-bottom: 5sp
+      step: 100sp
+      pixels-scroll: true
+
+  LunaResizeBorder
+    id: objectsPanelResize
+    anchors.top: objectsPanel.top
+    anchors.left: objectsPanel.right
+    anchors.bottom: objectsPanel.bottom
+    margin-left: 6sp
+    minimum: 150sp
+    maximum: 300sp
+    bound-widget: objectsPanel
+    bound-edge: right
+
+  LunaTableRow
+    id: objectPanel
+    anchors.top: topBar.bottom
+    anchors.left: objectsPanel.right
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin-top: 15sp
+    margin-bottom: 15sp
+    margin-left: 15sp
+    margin-right: 15sp
+
+    InspectCategoryNav
+      id: categoryNav
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10sp
+      margin-left: 10sp
+      margin-right: 24sp
+
+    LunaScrollArea
+      id: dataList
+      anchors.top: categoryNav.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8sp
+      margin-bottom: 5sp
+      margin-left: 10sp
+      margin-right: 24sp
+      padding-bottom: 6sp
+      ensure-child-visible: false
+      vertical-scrollbar: dataScroll
+      layout: verticalBox
+        align: top
+      @slot onMouseUp: onClickInspectWindow(self, ...)
+
+    LunaVerticalScrollBar
+      id: dataScroll
+      anchors.top: dataList.top
+      anchors.bottom: dataList.bottom
+      anchors.right: parent.right
+      step: 100sp
+      pixels-scroll: true
+
+  LunaResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    minimum: 400sp
+    !maximum: math.max(dpunittopixelsrounded('95rh'), dpunittopixelsrounded('800sp'))
+    bound-widget: parent
+    bound-edge: bottom
+
+  LunaResizeBorder
+    id: rightResizeBorder
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    minimum: 700sp
+    !maximum: math.max(dpunittopixelsrounded('95rw'), dpunittopixelsrounded('1200sp'))
+    bound-widget: parent
+    bound-edge: right
+
+  LunaCombinedResizeBorder
+    id: bottomRightResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    bound-vertical-border: bottomResizeBorder
+    bound-horizontal-border: rightResizeBorder

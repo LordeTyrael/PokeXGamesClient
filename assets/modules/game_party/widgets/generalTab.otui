@@ -1,0 +1,135 @@
+GeneralTabPanel < Panel
+  anchors.fill: parent
+
+  ResizableLabel
+    id: partyModeLabel
+    !text: tr('Mode')
+    anchors.top: parent.top
+    anchors.left: parent.left
+
+  PartyComboBox
+    id: currentParty
+    width: 170sp
+    anchors.top: prev.bottom
+    anchors.left: prev.left
+    font-auto-resize: true
+
+  ResizableLabel
+    id: lootModeLabel
+    !text: tr('Loot')
+    anchors.left: prev.right
+    anchors.verticalCenter: partyModeLabel.verticalCenter
+    margin-left: 9sp
+    phantom: false
+    !tooltip: tr("Individual: Only the owner can open the loot and catch.\n\nShared: Any member can get the loot and catch. An auto-loot receiver can be configured by the leader by clicking the icon to the right of a member's name. If the receiver is not near the defeated enemy, the loot may go to the player who defeated it instead. The receiver's auto-loot setting will also be respected.\n\nRandom: Only one random member that was near the pokemon when defeated can open the loot and catch.")
+
+  LockButton
+    id: lockLootButton
+
+  PartyComboBox
+    id: optionsLoot
+    anchors.left: lootModeLabel.left
+    anchors.top: lootModeLabel.bottom
+
+  ResizableLabel
+    id: experienceModeLabel
+    !text: tr('Experience')
+    anchors.left: prev.right
+    anchors.verticalCenter: partyModeLabel.verticalCenter
+    margin-left: 9sp
+    phantom: false
+    !tooltip: tr('Individual: Don\'t share experience.\n\nShared: Share gained experience between elegible members. Elegible are only the nearest players that were hunting and that don\'t have a huge difference* of level.\n\n* The level difference can change according to the region.')
+
+  LockButton
+    id: lockExpButton
+
+  PartyComboBox
+    id: optionsExp
+    anchors.left: experienceModeLabel.left
+    anchors.top: experienceModeLabel.bottom
+
+  ResizableLabel
+    id: taskModeLabel
+    !text: tr('Task')
+    anchors.left: prev.right
+    anchors.verticalCenter: partyModeLabel.verticalCenter
+    margin-left: 4sp
+    phantom: false
+    !tooltip: tr('Individual: does not share tasks.\n\nRandom: randomly counts to an eligible member.\n\nSequential: counts to an eligible member sequentially.\n\nBalanced: counts for member with more monsters left.\n\nNote: Tasks can only be shared in Nightmare World.')
+
+  LockButton
+    id: lockTaskButton
+
+  PartyComboBox
+    id: optionsTask
+    anchors.left: taskModeLabel.left
+    anchors.top: taskModeLabel.bottom
+
+  TextList
+    id: memberList
+    anchors.top: currentParty.bottom
+    anchors.left: parent.left
+    anchors.right: next.left
+    anchors.bottom: next.bottom
+    margin-top: 10sp
+    vertical-scrollbar: memberListScrollBar
+    auto-focus: first
+
+  VerticalScrollBar
+    id: memberListScrollBar
+    height: 200sp
+    anchors.top: currentParty.bottom
+    anchors.right: parent.right
+    margin-right: 3sp
+    step: 34sp
+    pixels-scroll: true
+
+    $!on:
+      width: 0sp
+
+  CircleIconButton
+    id: cooldownsButton
+    !tooltip: tr('Cooldowns')
+    size: 40sp 40sp
+    anchors.verticalCenter: leaveOrDisbandButton.verticalCenter
+    anchors.left: parent.left
+    icon-source: @FontAwesome-flat-18sp-xf017
+    @slot onClick: modules.game_groupcooldown.open()
+
+  CircleIconButton
+    id: analyzerButton
+    !tooltip: tr('Analyzer')
+    size: 40sp 40sp
+    anchors.verticalCenter: leaveOrDisbandButton.verticalCenter
+    anchors.left: prev.right
+    margin-left: 15sp
+    icon-source: @FontAwesome-flat-18sp-xf1fe
+    @slot onClick: modules.game_analyzer.toggle()
+
+  CircleIconButton
+    id: newPartyButton
+    !tooltip: tr('New Party')
+    size: 40sp 40sp
+    anchors.verticalCenter: leaveOrDisbandButton.verticalCenter
+    anchors.left: prev.right
+    margin-left: 15sp
+    icon-source: @FontAwesome-flat-16sp-xf830
+    @slot onClick: _requestPartyWindow(true)
+
+  BlueSmallButton
+    id: addMemberButton
+    !text: tr('Invite')
+    width: 120sp
+    anchors.verticalCenter: leaveOrDisbandButton.verticalCenter
+    anchors.right: leaveOrDisbandButton.left
+    margin-right: 15sp
+    @slot onClick: onClickAddMemberButton(self)
+
+  SmallButton
+    id: leaveOrDisbandButton
+    width: 120sp
+    anchors.top: memberList.bottom
+    anchors.right: parent.right
+    margin-top: 15sp
+    @field disbandText: tr('Disband')
+    @field leaveText: tr('Leave')

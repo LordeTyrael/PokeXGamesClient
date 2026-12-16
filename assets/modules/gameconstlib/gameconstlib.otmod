@@ -1,0 +1,6 @@
+Module
+  name: gameconstlib
+  description: Game constants and enums mirrored from the C++ engine
+
+  @onLoad: |
+    dofile 'const'

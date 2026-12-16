@@ -1,0 +1,211 @@
+VotePollIcon < UIButton.hover-hand
+  image-source: images/icon
+  size: 62sp 62sp
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: 5sp
+  margin-right: 205sp
+  visible: false
+  @slot onClick: requestVote()
+  image-color: #dddddd
+  $hover:
+    image-color: white
+
+  @transition icon-color: 1s cubic ease-out
+
+VotePollLabel < Label
+  text-wrap: true
+  text-vertical-auto-resize: true
+
+VotePollTextListLabel < TextListLabel
+  text-wrap: true
+  text-vertical-auto-resize: true
+
+VoteSlider < ArrowHorizontalSlider
+  anchors.right: parent.right
+  anchors.verticalCenter: parent.verticalCenter
+  width: 140sp
+  show-value: %d
+
+VoteCheckBox < CheckBox
+  id: checkBoxVote
+  anchors.right: parent.right
+  anchors.verticalCenter: parent.verticalCenter
+  margin-right: 5sp
+  checked: false
+  text-horizontal-auto-resize: false
+  @slot onCheckedChange: function(self, checked) onVoteChange(self, checked) end
+
+VoteLineEdit < TextEdit
+  minimum-height: 3em
+  maximum-height: 100sp
+  text-vertical-auto-resize: true
+  max-length: 230
+
+OptionsLabel < Label
+  margin-left: 5sp
+  minimum-height: 34sp
+  phantom: false
+  font-size: 0.9em
+  text-align: left
+  text-wrap: true
+  text-vertical-auto-resize: true
+
+  $disabled:
+    color: pallet-disabled
+
+VotePollWindow < MainWindowHeadless
+  width: 500sp
+  padding-top: 15sp
+  visible: false
+  layout: anchor
+    fit-vertical-children: true
+  @forward-state changed
+  @slot onEnter: vote() return true
+  @slot onEscape: later()
+
+  Label
+    id: senderName
+    anchors.top: parent.top
+    anchors.right: parent.right
+    anchors.left: parent.left
+    margin: 0 40sp 0 40sp
+    font-size: 1.6em
+    font-auto-resize: true
+    font-style: bold
+    color: #5abbf3
+    visible: false
+
+    $changed:
+      visible: true
+
+  Panel
+    id: senderOutfit
+    size: 70sp 70sp
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: -30sp
+    margin-left: -40sp
+    image-source: /assets/images_ui/circle
+    image-color: #5abbf3
+    visible: false
+
+    $changed:
+      visible: true
+
+    Panel
+      id: background
+      size: 66sp 66sp
+      anchors.centerIn: parent
+      image-source: /assets/images_ui/background_gradient
+
+    UIOutfit
+      id: outfit
+      size: 40sp 40sp
+      anchors.centerIn: background
+      margin-right: 2sp
+
+    ImageFixed
+      id: balloon
+      size: 40sp 30sp
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin-right: -10sp
+      margin-top: -5sp
+      image-source: /assets/images_ui/game/balloon
+      image-aspect-ratio: keep
+      flip-x: true
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 0
+    text-vertical-auto-resize: true
+    text-wrap: true
+    text-align: center
+    font-size: 0.9em
+
+    $changed:
+      anchors.top: senderName.bottom
+      anchors.left: senderName.left
+      anchors.right: senderName.right
+      margin-top: 3sp
+      text-align: left
+
+  Panel
+    id: content
+    height: 240sp
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8sp
+    padding: 10sp
+    image-color: pallet-gray-pressed
+    image-source: /assets/images_ui/panel-border
+    image-border: 9
+    layout: anchor
+      fit-vertical-children: true
+    
+    $changed:
+      margin-top: 15sp
+
+    Html
+      id: question
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-left: 5sp
+      margin-right: 5sp
+      page-vertical-auto-resize: true
+      text-wrap: true
+      font-size: 0.9em
+
+    TextList
+      id: options
+      anchors.top: prev.bottom
+      anchors.left: parent.left
+      anchors.right: next.left
+      anchors.bottom: next.bottom
+      margin: 10sp 10sp 0 5sp
+      vertical-scrollbar: optionsScrollBar
+      layout: verticalBox
+        align: top
+        spacing: 5sp
+
+    VisibleVerticalScrollBar
+      id: optionsScrollBar
+      height: 170sp
+      anchors.top: question.bottom
+      anchors.right: parent.right
+      margin-top: 10sp
+      step: 14
+      pixels-scroll: true
+
+  BlueSmallButton
+    id: vote
+    !text: tr('Vote')
+    anchors.right: later.left
+    anchors.bottom: later.bottom
+    margin-right: 10sp
+    @slot onClick: vote()
+
+    $checked:
+      !text: tr('Next')
+
+  SmallButton
+    id: later
+    !text: tr('Later')
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.top: content.bottom
+    margin-top: 10sp
+    @slot onClick: later()
+
+  SmallButton
+    id: skip
+    !text: tr('Skip')
+    anchors.left: later.right
+    anchors.bottom: later.bottom
+    margin-left: 10sp
+    @slot onClick: skipVote()

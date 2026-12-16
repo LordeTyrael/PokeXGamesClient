@@ -1,0 +1,7 @@
+Module
+  name: game_trainer_customization
+  sandboxed: true
+  dependencies: [ menu_game, uikit ]
+  scripts: [ const, trainer_customization, outfits, collections ]
+  @onLoad: init()
+  @onUnload: terminate()

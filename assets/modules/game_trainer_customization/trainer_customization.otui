@@ -1,0 +1,424 @@
+TrainerPreview < Panel
+  size: 230sp 170sp
+  @custom-state effect false
+  @forward-state effect
+
+  Label.h3
+    id: name
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 33sp
+    margin-right: 33sp
+    text-align: center
+    text-wrap: true
+    font-auto-resize: true
+
+  UIOutfit
+    id: outfit
+    size: 96sp 96sp
+    anchors.centerIn: parent
+    margin-top: 20sp
+    image-color: white
+    visible: true
+    @custom-state effect
+
+    $checked:
+      image-color: black
+    $effect:
+      visible: false
+
+  UIEffect
+    id: effect
+    size: 128sp 128sp
+    anchors.centerIn: parent
+    margin-top: 20sp
+    image-color: white
+    fixed-effect-size: true
+    visible: false
+    @custom-state effect
+
+    $effect:
+      visible: true
+
+  Panel
+    id: buttons
+    size: 18sp 56sp
+    anchors.verticalCenter: outfit.verticalCenter
+    anchors.right: parent.right
+    margin-right: 10sp
+    visible: true
+    layout: verticalBox
+    @custom-state effect
+
+    $effect:
+      visible: false
+
+    IconButton
+      id: direction
+      size: 18sp 28sp
+      !tooltip: tr('Turn this outfit')
+      icon-size: 18sp 18sp
+      icon-source: @FontAwesome-flat-18sp-xf01e
+      @slot onClick: changeDirection(self:getParent():getSiblingWidget('outfit'))
+
+    IconButton
+      id: walk
+      size: 18sp 28sp
+      !tooltip: tr('See this outfit\'s walk animation')
+      icon-size: 18sp 18sp
+      icon-source: @FontAwesome-flat-18sp-xf54b
+      @slot onClick: toggleWalk(self:getParent():getSiblingWidget('outfit'))
+
+PreviewFavoriteButton < FavoriteButton
+  size: 28sp 28sp
+  !tooltip: tr('Add to your favorites')
+  anchors.verticalCenter: name.verticalCenter
+  anchors.right: parent.right
+  margin-right: 5sp
+  icon-size: 20sp 20sp
+  icon-source: @FontAwesome-regular-20sp-xf005
+
+  $hover:
+    icon-color: pallet-yellow-hover
+  $pressed:
+    icon-color: pallet-yellow-pressed
+  $checked:
+    !tooltip: tr('Remove from your favorites')
+    icon-source: @FontAwesome-flat-20sp-xf005
+  $checked-in hover:
+    @animation icon-size: 75ms 1 normal 0ms 1 cubic ease-out
+      - 20sp 20sp
+      - 24sp 24sp
+      - 20sp 20sp
+  $checked !hover !disabled:
+    icon-color: pallet-yellow-idle
+
+SelectorCard < UIButton.sound-drop-02-click.hover-hand
+  size: 85sp 85sp
+  icon-source: @FontAwesome-flat-97sp-xf0c8
+  icon-color: textlist-row-bg-hover
+  icon-align: center
+  @custom-state shop false
+  @forward-state checked
+  @forward-state on
+  @forward-state changed
+  @forward-state shop locked
+  @transition icon-color: 0.2s cubic ease-out
+
+  $checked:
+    icon-color: pallet-blue-focus
+
+  Panel
+    anchors.fill: parent
+    icon-source: @FontAwesome-flat-88sp-xf0c8
+    icon-color: pallet-a-4-light
+    icon-align: center
+    @transition icon-color: 0.2s cubic ease-out
+
+    $checked:
+      icon-color: black
+
+CardLockButton < IconButton
+  id: locked
+  z-index: 1
+  size: 16sp 16sp
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 8sp
+  margin-left: 8sp
+  icon-source: @FontAwesome-flat-16sp-xf023
+  icon-color: pallet-gray-idle
+  visible: false
+  @custom-state shop
+  @custom-state owned
+  @slot onClick: openShop(self:getParent().entry.shopInfo)
+
+  $on:
+    visible: true
+  $owned:
+    icon-color: pallet-yellow-pressed
+  $shop:
+    icon-source: @FontAwesome-flat-12sp-xf07a
+    icon-color: pallet-green-idle
+
+CardFavoriteButton < FavoriteButton
+  id: remove
+  z-index: 1
+  size: 16sp 16sp
+  !tooltip: tr('Remove from your favorites')
+  anchors.top: parent.top
+  anchors.right: parent.right
+  margin-top: 8sp
+  margin-right: 8sp
+  icon-source: @FontAwesome-flat-16sp-xf005
+  icon-color: pallet-yellow-idle
+  visible: false
+  @transition icon-color: 250ms
+
+  $changed:
+    visible: true
+  $hover changed:
+    icon-source: @FontAwesome-regular-16sp-xf005
+    icon-color: pallet-yellow-hover
+  $pressed:
+    icon-color: pallet-yellow-pressed
+
+GridToolbar < Panel
+  height: 41sp
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+
+  IconButton
+    id: back
+    size: 28sp 35sp
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 6sp
+    icon-source: @FontAwesome-flat-24sp-xf104
+    icon-align: center
+    @slot onClick: closeCollection()
+
+  SearchEdit
+    id: search
+    height: 35sp
+    anchors.top: parent.top
+    anchors.left: back.right
+    anchors.right: parent.right
+    margin-top: 6sp
+    margin-left: 5sp
+    margin-right: 8sp
+    max-length: 20
+    @slot onTextChange: onSearchTextChange(self:getParent())
+
+GridFilterBar < Panel
+  height: 28sp
+  anchors.top: toolbar.bottom
+  anchors.left: parent.left
+  anchors.right: parent.right
+  margin-top: 6sp
+  margin-left: 8sp
+  layout: horizontalBox
+    align: left
+    spacing: 5sp
+
+  $hidden:
+    height: 0
+    margin-top: 0
+
+GridFilterButton < IconButton
+  size: 28sp 28sp
+  on: false
+
+FavoritesFilterButton < GridFilterButton
+  !tooltip: tr('Show favorites')
+  icon-source: @FontAwesome-regularblackrounded-26sp-xf005
+  icon-color: pallet-yellow-idle
+
+  $pressed:
+    icon-source: @FontAwesome-blackrounded-26sp-xf005
+    icon-color: pallet-yellow-pressed
+  $hover !pressed:
+    icon-source: @FontAwesome-blackrounded-26sp-xf005
+    icon-color: pallet-yellow-hover
+  $on:
+    !tooltip: tr('Hide favorites')
+  $on !hover:
+    icon-source: @FontAwesome-blackglowed-26sp-xf005
+  $!on !hover:
+    icon-color: pallet-disabled
+
+SelectorGrid < Panel
+  layout: flow
+    spacing: 5sp 5sp
+    align: top
+  @field pageSize: 12
+
+FavoritesHint < Label
+  !text: tr('No favorites to show. Use the star next to the name to add one.')
+  anchors.verticalCenter: grid.verticalCenter
+  anchors.left: grid.left
+  anchors.right: grid.right
+  margin-left: 16sp
+  margin-right: 16sp
+  text-align: center
+  text-wrap: true
+  text-vertical-auto-resize: true
+  color: text-light-inactive
+  visible: false
+
+ShopLink < UIButton.sound-drop-02-click.hover-hand
+  border-width: 1
+  border-color: alpha
+  background-color: alpha
+  text-align: center
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-padding: 6sp 32sp
+  font-size: 1em
+  color: text-light-inactive
+  icon-source: @FontAwesome-flat-16sp-xf07a
+  icon-color: pallet-green-idle
+  icon-align: left
+  icon-offset-x: 8sp
+  visible: false
+  @transition border-color: 0.2s cubic ease-out
+  @transition background-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+
+  $hover:
+    border-color: pallet-blue-focus
+    background-color: textlist-row-bg-hover
+    color: text-light-hover
+
+CollectionSelector < UIButton.sound-drop-02-click.hover-hand
+  size: 158sp 158sp
+  border-width: 1
+  border-color: alpha
+  background-color: alpha
+  @forward-state on
+  @forward-state hover
+  @slot onHoverChange: function(self, hovered) onChangeHoveredCollection(self:rchild('effect'), self.collection, hovered) end
+  @slot onClick: openCollection(self.collection)
+  @transition border-color: 0.2s cubic ease-out
+  @transition background-color: 0.2s cubic ease-out
+
+  $hover:
+    border-color: pallet-blue-focus
+    background-color: textlist-row-bg-hover
+
+  UIOutfit.phantom
+    id: outfit
+    size: 80sp 80sp
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12sp
+    image-color: white
+
+    $on:
+      image-color: pallet-disabled
+
+  UIEffect.phantom
+    id: effect
+    size: 64sp 64sp
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12sp
+    image-color: white
+    fixed-effect-size: true
+
+    $on:
+      image-color: pallet-disabled
+
+  ImageFixed
+    id: countBorder
+    size: 60sp 19px
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 10sp
+    image-source: /assets/images_ui/rounded_border
+    image-align: left
+    image-repeated: true
+    image-border-left: 9
+    image-border-right: 9
+    opacity: 0.5
+    @transition opacity: 0.2s cubic ease-out
+
+    $hover:
+      opacity: 1
+
+  Label
+    id: count
+    anchors.centerIn: countBorder
+    text-align: center
+    text-horizontal-auto-resize: true
+    !font-size: math.min(15, dpunittopixels('0.7em'))
+    color: text-light-inactive
+    @field baseText: '%d | %d'
+    @transition color: 0.2s cubic ease-out
+
+    $hover:
+      color: text-light-hover
+
+  Label
+    id: name
+    height: 20sp
+    anchors.bottom: countBorder.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 7sp
+    text-align: center
+    font-auto-resize: true
+    font-size: 1em
+    color: text-light-inactive
+    @transition color: 0.2s cubic ease-out
+
+    $hover:
+      color: text-light-hover
+
+TrainerCustomizationWindow < MainWindow
+  id: trainerCustomizationWindow
+  size: 730sp 609sp
+  visible: false
+  @field pendingChangesText: tr('You have unconfirmed changes. Do you want to confirm them before leaving?')
+  @field shopAvailableText: tr('Available now in the Diamond Shop!')
+  @field shopEventText: tr('Available in the Diamond Shop during the %s event.')
+  @slot onEnter: confirmChanges() return true
+  @slot onEscape: onEscape()
+
+  WindowHeader
+    @bind self: e_windowHeader
+    id: windowHeader
+    @field baseText: tr('Customize Trainer')
+
+  WindowBody
+    @bind self: e_windowBody
+    id: windowBody
+
+    ImageFixed
+      @bind self: e_collectionsLoading
+      id: loadingCollections
+      size: 128sp 128sp
+      anchors.centerIn: parent
+      image-source: /assets/images_ui/loading
+
+    Panel
+      @bind self: e_collectionsList
+      id: list
+      anchors.fill: parent
+      @field outfitsName: tr('Outfits')
+
+      Panel
+        @bind self: e_collectionsListPanel
+        id: listPanel
+        anchors.fill: parent
+        layout: flow
+          spacing: 10sp 10sp
+          align: topLeft
+
+    Panel
+      @bind self: e_openedCollection
+      id: openedCollection
+      anchors.fill: parent
+      @custom-state outfits false
+      @forward-state outfits
+
+      CollectionSection
+        @bind self: e_collectionSection
+        id: collection
+        anchors.fill: parent
+        visible: true
+        @custom-state outfits
+
+        $outfits:
+          visible: false
+
+      OutfitPanel
+        id: outfits
+        anchors.fill: parent
+        visible: false
+        @custom-state outfits
+
+        $outfits:
+          visible: true

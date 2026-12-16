@@ -1,0 +1,389 @@
+OutfitLockButton < CardLockButton
+  @field baseText: tr('You need to unlock this outfit to use it')
+
+AddonSelectorWidget < UIButton.sound-drop-02-click.hover-hand
+  size: 65sp 65sp
+  icon-source: @FontAwesome-flat-74sp-xf0c8
+  icon-color: textlist-row-bg-hover
+  icon-align: center
+  @custom-state shop false
+  @forward-state checked
+  @forward-state on
+  @forward-state shop locked
+  @transition icon-color: 0.2s cubic ease-out
+
+  $checked:
+    icon-color: pallet-blue-focus
+
+  Panel
+    anchors.fill: parent
+    icon-source: @FontAwesome-flat-65sp-xf0c8
+    icon-color: pallet-a-4-light
+    icon-align: center
+    @transition icon-color: 0.2s cubic ease-out
+
+    $checked:
+      icon-color: black
+
+  UIOutfit.phantom
+    id: outfit
+    size: 52sp 52sp
+    anchors.centerIn: parent
+    image-color: white
+
+    $on:
+      image-color: pallet-disabled
+
+  OutfitLockButton
+
+OutfitSelectorPanel < SelectorCard
+  @field removeFavoriteText: tr('Are you sure you want to remove this outfit from your favorites?')
+
+  UIOutfit.phantom
+    id: outfit
+    size: 64sp 64sp
+    anchors.centerIn: parent
+    image-color: white
+
+    $on:
+      image-color: pallet-disabled
+
+  CardFavoriteButton
+    @slot onClick: function(self) Outfit.removeFavorite(self:getParent()) end
+
+  PlainItem
+    id: expBonus
+    size: 24sp 24sp
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8sp
+    margin-right: 4sp
+    item-id: 45377
+    fixed-item-size: true
+    visible: false
+    @field baseText: tr('This outfit is temporarily granting %s%% bonus experience due to an active event')
+    @field hideLook: true
+
+    $changed:
+      anchors.top: remove.bottom
+      margin-top: 4sp
+
+  OutfitLockButton
+
+OutfitColorCategorySelect < UICheckBox.sound-click-03
+  size: 32sp 32sp
+  text-align: center
+  font-style: rounded
+  font-size: 1.0em
+  icon-source: @FontAwesome-regular-24sp-xf111
+  icon-size: 24sp 24sp
+  $checked:
+    icon-source: @FontAwesome-flat-24sp-xf111
+
+OutfitColorBox < UICheckBox
+  size: 14sp 14sp
+  image-source: images/colorbox
+  image-color: #00000000
+  $checked:
+    image-color: white
+
+OutfitPreview < TrainerPreview
+  @field unknownNameText: tr('Unknown')
+
+  IconButton
+    @bind self: e_copyTableButton
+    id: copyTable
+    size: 20sp 20sp
+    !tooltip: tr('Copy outfit table')
+    anchors.top: name.bottom
+    anchors.left: parent.left
+    margin-top: 5sp
+    icon-source: @FontAwesome-flat-20sp-xf0c5
+    @slot onClick: Outfit.copyOutfitTable()
+
+    $hidden:
+      size: 0 0
+      margin-top: 0
+
+  UIWidget
+    @bind self: e_randomTauntInfo
+    id: randomTauntInfo
+    !tooltip: tr('This outfit includes multiple taunts that are randomly selected during use')
+    size: 20sp 20sp
+    anchors.top: copyTable.bottom
+    anchors.left: parent.left
+    margin-top: 5sp
+    icon-source: @FontAwesome-flat-18sp-xf05a
+    icon-color: pallet-idle
+
+    $hover:
+      icon-color: pallet-hover
+
+  PreviewFavoriteButton
+    @bind self: e_outfitFavoriteButton
+    !tooltip: tr('Add this combination of outfit and colors to your favorites')
+    @slot onClick: Outfit.toggleFavoriteOutfit()
+
+  IconButton
+    @bind self: e_tauntButton
+    id: tauntButton
+    size: 18sp 28sp
+    !tooltip: tr('See this outfit\'s taunt animation')
+    anchors.bottom: buttons.top
+    anchors.right: buttons.right
+    icon-size: 20sp 20sp
+    icon-source: @FontAwesome-flat-20sp-xf587
+    visible: false
+    @slot onClick: Outfit.doExecuteOutfitTaunt(self.lookType, self.frames)
+
+    $checked:
+      icon-color: pallet-inactive
+
+  ResetButton
+    id: randomizeButton
+    size: 18sp 28sp
+    !tooltip: tr('Randomize characters outfit')
+    anchors.top: buttons.bottom
+    anchors.right: buttons.right
+    icon-size: 18sp 18sp
+    icon-source: @FontAwesome-flat-18sp-xf074
+    @slot onClick: Outfit.randomizeMainOutfitClothColors()
+
+GenderFilterButton < GridFilterButton
+  !tooltip: tr('Show female outfits')
+  width: 56sp
+  background-color: pallet-disabled-light
+  background-border-radius: 14sp
+  @forward-state hover
+  @forward-state pressed
+  @forward-state on
+
+  $on:
+    !tooltip: tr('Show male outfits')
+
+  UIWidget.phantom
+    size: 24sp 24sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 2sp
+    icon-source: @FontAwesome-flat-24sp-xf111
+    icon-color: pallet-blue-idle
+    icon-align: center
+    @transition margin-left: 200ms cubic ease-out
+    @transition icon-color: 200ms cubic ease-out
+
+    $pressed:
+      icon-color: pallet-blue-pressed
+    $on:
+      margin-left: 30sp
+      icon-color: pallet-pink-idle
+    $on pressed:
+      icon-color: pallet-pink-pressed
+
+  UIWidget.phantom
+    size: 24sp 24sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    margin-left: 2sp
+    icon-source: @FontAwesome-flat-16sp-xf222
+    icon-color: white
+    icon-align: center
+    @transition icon-color: 0.2s cubic ease-out
+
+    $on hover:
+      icon-color: pallet-blue-idle
+    $on !hover:
+      icon-color: pallet-disabled
+
+  UIWidget.phantom
+    size: 24sp 24sp
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: prev.right
+    margin-left: 4sp
+    icon-source: @FontAwesome-flat-16sp-xf221
+    icon-color: white
+    icon-align: center
+    icon-offset-x: 1px
+    @transition icon-color: 0.2s cubic ease-out
+
+    $!on hover:
+      icon-color: pallet-pink-idle
+    $!on !hover:
+      icon-color: pallet-disabled
+
+ExpBonusFilterButton < GridFilterButton
+  !tooltip: tr('Show outfits with bonus experience')
+  @forward-state hover
+  @forward-state pressed
+  @forward-state on
+
+  $on:
+    !tooltip: tr('Show all outfits')
+
+  PlainItem.phantom.button-transition-item-color
+    size: 30sp 30sp
+    anchors.centerIn: parent
+    item-id: 45377
+    fixed-item-size: true
+
+    $!on !hover:
+      item-color: pallet-disabled
+
+OutfitPanel < Panel
+  Panel
+    id: outfitListPanel
+    width: 42%
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+
+    GridToolbar
+      @bind self: e_outfitToolbar
+      id: toolbar
+
+    GridFilterBar
+      id: filters
+
+      GenderFilterButton
+        @bind self: e_genderFilter
+        @slot onClick: Outfit.toggleGender(self)
+
+      FavoritesFilterButton
+        @bind self: e_toggleFavorites
+        @slot onClick: Outfit.toggleFilter(self)
+
+      ExpBonusFilterButton
+        @bind self: e_expBonusFilter
+        @slot onClick: Outfit.toggleFilter(self)
+
+    SelectorGrid
+      @bind self: e_outfitsGrid
+      id: grid
+      anchors.top: filters.bottom
+      anchors.bottom: gridPageNav.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10sp
+      margin-bottom: 8sp
+
+    FavoritesHint
+      @bind self: e_outfitsFavoritesHint
+
+    PageNavPanel
+      @bind self: e_outfitsPageNav
+      id: gridPageNav
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      layout: anchor
+        fit-horizontal-children: true
+      @field onNavCallback: function(changeTo) changeGridPage(e_outfitsGrid, changeTo) end
+
+  Panel
+    id: rightOutfitContent
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: outfitListPanel.right
+    anchors.right: parent.right
+
+    OutfitPreview
+      @bind self: e_currentOutfitPanel
+      id: currentOutfitPanel
+      anchors.top: parent.top
+      anchors.left: none
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-left: 0
+
+      $changed:
+        anchors.horizontalCenter: none
+        anchors.left: parent.left
+        margin-left: 5sp
+
+    Panel
+      @bind self: e_addonsContentPanel
+      id: addonsPanel
+      size: 150sp 175sp
+      anchors.top: parent.top
+      anchors.right: parent.right
+
+      Label.h3
+        @bind self: e_addonsLabel
+        id: addonsLabel
+        !text: tr('Styles')
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        text-align: center
+
+      ScrollablePanel
+        @bind self: e_addonsPanel
+        id: addonsContentPanel
+        anchors.top: addonsLabel.bottom
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 4sp
+        vertical-scrollbar: scrollBar
+        layout: flow
+          spacing: 4sp 4sp
+          align: topLeft
+
+      VerticalScrollBar
+        id: scrollBar
+        anchors.top: prev.top
+        anchors.bottom: prev.bottom
+        anchors.right: prev.right
+        pixels-scroll: true
+        step: 4em
+
+    Panel
+      @bind self: e_colorBoxPanel
+      id: colorBoxPanel
+      !width: 23 * math.ceil(dpunittopixels('14sp')) + 1
+      anchors.top: currentOutfitPanel.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 45sp
+      layout: flow
+        align: top
+        spacing: 3sp 3sp
+        fit-children: true
+
+    Panel
+      @bind self: e_categoriesPanel
+      id: categories
+      size: 128sp 32sp
+      anchors.bottom: colorBoxPanel.top
+      anchors.left: colorBoxPanel.left
+      margin-bottom: 5sp
+      layout: horizontalBox
+
+      OutfitColorCategorySelect
+        text: 1
+        @field categoryId: 1
+
+      OutfitColorCategorySelect
+        text: 2
+        @field categoryId: 2
+
+      OutfitColorCategorySelect
+        text: 3
+        @field categoryId: 3
+
+      OutfitColorCategorySelect
+        text: 4
+        @field categoryId: 4
+
+    ShopLink
+      @bind self: e_outfitShopLink
+      id: shopLink
+      anchors.bottom: outfitOkButton.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 8sp
+      @slot onClick: openShop(e_currentOutfit.info.shopInfo)
+
+    BlueButton
+      @bind self: e_confirmButton
+      id: outfitOkButton
+      !text: tr('Confirm')
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      @slot onClick: confirmChanges()

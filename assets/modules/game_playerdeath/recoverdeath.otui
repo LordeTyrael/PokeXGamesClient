@@ -1,0 +1,462 @@
+BlessIcon < Image
+  size: 52sp 52sp
+  anchors.top: parent.top
+  anchors.horizontalCenter: parent.horizontalCenter
+  margin-top: 12sp
+
+RecoverDeathButton < UIButton.hover-hand.sound-click-01
+  size: 142sp 98sp
+  padding: 4sp
+  image-source: /assets/images_ui/square_border
+  image-border: 2
+  image-repeated: true
+  border-width: 1sp
+  border-color: alpha
+  opacity: 1
+  focusable: true
+  enabled: false
+  $hover:
+    border-color: pallet-blue-hover
+  $focus:
+    border-color: pallet-blue-idle
+  $disabled:
+    opacity: 0.4
+
+  BlessIcon
+    id: icon
+
+  Panel
+    id: infoHolder
+    height: 18sp
+    anchors.top: icon.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6sp
+    layout: horizontalBox
+      align: center
+      spacing: 5sp
+
+    Image
+      id: diamondImage
+      size: 18sp 18sp
+      image-source: /assets/images_ui/game/shop/dim
+
+    Label
+      id: fullDiamondCost
+      color: pallet-red-idle
+      text-auto-resize: true
+      font-size: 0.9em
+      visible: false
+
+      UIWidget.phantom
+        id: strikethrough
+        height: 2sp
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        anchors.right: parent.right
+        border-width: 1sp
+        border-color: pallet-red-idle
+
+    Label
+      id: diamondCost
+      color: pallet-blue-hover
+      text-auto-resize: true
+      font-size: 0.9em
+
+    PlainItem.phantom
+      id: dollarImage
+      size: 16sp 16sp
+      item-id: 9290
+      item-count: 25
+      item-show-count: false
+      visible: false
+
+    Label
+      id: fullDollarCost
+      color: pallet-red-idle
+      text-auto-resize: true
+      font-size: 0.9em
+      visible: false
+
+      UIWidget.phantom
+        id: strikethrough
+        height: 2sp
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        anchors.right: parent.right
+        border-width: 1sp
+        border-color: pallet-red-idle
+
+    Label
+      id: dollarCost
+      color: pallet-blue-hover
+      text-auto-resize: true
+      font-size: 0.9em
+      visible: false
+
+RecoverDeathWindow < MainWindow
+  id: recoverDeathWindow
+  width: 660sp
+  visible: false
+  @slot onEscape: closeRecoverDeathWindow()
+  layout: anchor
+    fit-vertical-children: true
+
+  WindowHeader
+    id: windowHeader
+    !text: tr('Recover Experience')
+
+    UIWidget
+      id: infoIcon
+      size: 24sp 24sp
+      !tooltip: tr('Recover Experience does not necessarily use your most recent faint. It recommends the eligible faint that gives back the most experience. If two are tied, it picks the cheaper one. The experience and price shown are calculated for that faint and the blessing you choose, including the fee that grows with the time since the faint.')
+      anchors.verticalCenter: closeButton.verticalCenter
+      anchors.right: closeButton.left
+      margin-right: 5sp
+      icon-source: @FontAwesome-regularblackrounded-24sp-xf05a
+      icon-color: pallet-idle
+      focusable: false
+      opacity: 0.8
+
+      $hover:
+        opacity: 1
+
+  WindowBody
+    id: windowBody
+    anchors.bottom: none
+    layout: anchor
+      fit-vertical-children: true
+
+    Panel
+      id: deathPanel
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      layout: anchor
+        fit-vertical-children: true
+
+      ImageFixed
+        id: sticker
+        size: 160sp 160sp
+        anchors.top: parent.top
+        anchors.right: parent.right
+        image-source: /assets/images/characters/sticker-male-2
+        image-aspect-ratio: keep
+
+      ResizableLabel
+        id: title
+        !text: tr('Knocked Out!')
+        anchors.top: parent.top
+        anchors.left: parent.left
+        font-size: 1.4em
+
+      Html
+        id: topText
+        anchors.top: title.bottom
+        anchors.left: parent.left
+        anchors.right: sticker.left
+        margin-top: 5sp
+        text-align: left
+        text-wrap: true
+        page-vertical-auto-resize: true
+        @field baseText: tr('Seems that you\'ve been knocked out at <highlight>level %s</highlight> without bless and lost %s.')
+        @field baseTextBless: tr('Seems that you\'ve been knocked out at <highlight>level %s</highlight> with <highlight>%s</highlight> and lost %s.')
+        @field baseTextKiller: tr('Seems that you\'ve been knocked out at <highlight>level %s</highlight> by a <highlight>%s</highlight> without bless and lost %s.')
+        @field baseTextKillerBless: tr('Seems that you\'ve been knocked out at <highlight>level %s</highlight> by a <highlight>%s</highlight> with <highlight>%s</highlight> and lost %s.')
+        @field baseTextRegion: tr('This experience will be recovered in the <highlight>%s</highlight> region.')
+        @field baseTextChooseBless : tr('But not all is lost! <highlight>Choose a blessing</highlight> below to recover you lost experience.')
+        @field baseTextExpire: tr('You have <highlight>%d days</highlight> left to recover it.')
+        @field baseTextExpireSingular: tr('You have <highlight>%d day</highlight> left to recover it.')
+        @field baseTextRecoverableDeaths: tr('You can still recover %d other faints.')
+        @field baseTextRecoverableDeathsSingular: tr('You can still recover %d other faint.')
+
+    Panel
+      id: blessPanel
+      minimum-height: 98sp
+      anchors.top: deathPanel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8sp
+      auto-focus: none
+      @slot onChildFocusChange: function(...) onChangeSelectedBless(...) end
+      layout: flow
+        spacing: 8sp 8sp
+        align: center
+        fit-children: true
+
+    Panel
+      id: infoPanel
+      minimum-height: 127sp
+      anchors.top: blessPanel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8sp
+      padding: 12sp
+      image-source: /assets/images_ui/square_border
+      image-border: 2
+      image-repeated: true
+      background-color: table-row-bg-hover
+      layout: anchor
+        fit-vertical-children: true
+
+      Panel
+        id: infoLeft
+        width: 35%
+        anchors.top: parent.top
+        anchors.left: parent.left
+        layout: anchor
+          fit-vertical-children: true
+
+        Label
+          id: dailyRateTitle
+          !text: tr('Daily rate:')
+          anchors.top: parent.top
+          anchors.left: parent.left
+          color: pallet-inactive
+          font-size: 0.7em
+
+        PlainItem.phantom
+          id: dailyRateIcon
+          size: 24sp 24sp
+          anchors.top: dailyRateTitle.bottom
+          anchors.left: parent.left
+          margin-top: -5sp
+          item-id: 9290
+          item-count: 3
+          item-show-count: false
+
+        Label
+          id: dailyRate
+          anchors.verticalCenter: dailyRateIcon.verticalCenter
+          anchors.left: dailyRateIcon.right
+          margin-left: 6sp
+          color: pallet-inactive
+          text-auto-resize: true
+          font-size: 0.9em
+          visible: false
+
+        Panel
+          id: taxPaidHolder
+          margin-left: 8sp
+          anchors.top: parent.top
+          anchors.bottom: dailyRateIcon.bottom
+          anchors.left: dailyRateTitle.right
+          anchors.right: parent.right
+          visible: false
+
+          VerticalSeparator
+            id: rateDivider
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+
+          Label
+            id: taxPaidTitle
+            !text: tr('Fee already paid:')
+            anchors.top: parent.top
+            anchors.left: rateDivider.right
+            anchors.right: parent.right
+            margin-left: 8sp
+            font-size: 0.7em
+            font-auto-resize: true
+            color: pallet-inactive
+
+          PlainItem.phantom
+            id: taxPaidIcon
+            size: 24sp 24sp
+            anchors.top: taxPaidTitle.bottom
+            anchors.left: taxPaidTitle.left
+            margin-top: -5sp
+            item-id: 9290
+            item-count: 3
+            item-show-count: false
+
+          Label
+            id: taxPaid
+            anchors.verticalCenter: taxPaidIcon.verticalCenter
+            anchors.left: taxPaidIcon.right
+            margin-left: 6sp
+            color: pallet-inactive
+            text-auto-resize: true
+            font-size: 0.9em
+
+        Label
+          id: daysTitle
+          !text: tr('Days since faint:')
+          anchors.top: dailyRateIcon.bottom
+          anchors.left: parent.left
+          margin-top: 8sp
+          color: pallet-inactive
+          font-size: 0.7em
+
+        UIWidget
+          id: calendarDaysSinceIcon
+          size: 16sp 16sp
+          anchors.top: daysTitle.bottom
+          anchors.left: parent.left
+          icon-source: @FontAwesome-regular-16sp-xf133
+          icon-color: pallet-inactive
+
+        Label
+          id: daysSinceDeath
+          anchors.verticalCenter: calendarDaysSinceIcon.verticalCenter
+          anchors.left: calendarDaysSinceIcon.right
+          margin-left: 6sp
+          font-size: 0.9em
+          text-auto-resize: true
+          color: pallet-inactive
+          @field baseText: tr('%d days')
+          @field baseTextSingular: tr('%d day')
+
+        UIWidget
+          id: feeNoteIcon
+          size: 12sp 12sp
+          anchors.top: daysSinceDeath.bottom
+          anchors.left: parent.left
+          margin-top: 8sp
+          icon-source: @FontAwesome-regular-12sp-xf05a
+          icon-color: pallet-idle
+          visible: false
+
+        ItalicLabel
+          id: feeNote
+          anchors.verticalCenter: feeNoteIcon.verticalCenter
+          anchors.left: feeNoteIcon.right
+          anchors.right: parent.right
+          margin-left: 8sp
+          text-wrap: true
+          text-vertical-auto-resize: true
+          font-size: 0.7em
+          color: pallet-idle
+          visible: false
+          @field baseText: tr('Maximum accumulated fee: %s')
+
+      VerticalSeparator
+        id: infoDivider
+        width: 4sp
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: infoLeft.right
+
+      Panel
+        id: infoRight
+        anchors.top: parent.top
+        anchors.left: infoDivider.right
+        anchors.right: parent.right
+        margin-left: 20sp
+        layout: anchor
+          fit-vertical-children: true
+
+        Panel
+          id: totalHolder
+          anchors.top: parent.top
+          anchors.left: parent.left
+          layout: anchor
+            fit-children: true
+
+          Label
+            id: totalTitle
+            !text: tr('Total cost:')
+            anchors.top: parent.top
+            anchors.left: parent.left
+            color: pallet-inactive
+            font-size: 0.7em
+
+          Image
+            id: totalDiamondIcon
+            size: 18sp 18sp
+            anchors.top: totalTitle.bottom
+            anchors.left: parent.left
+            image-source: /assets/images_ui/game/shop/dim
+
+          Label
+            id: totalDiamond
+            anchors.verticalCenter: totalDiamondIcon.verticalCenter
+            anchors.left: prev.right
+            margin-left: 6sp
+            font-size: 0.9em
+            text-auto-resize: true
+            color: pallet-idle
+
+          PlainItem.phantom
+            id: totalDollarImage
+            size: 18sp 18sp
+            anchors.verticalCenter: totalDiamondIcon.verticalCenter
+            anchors.left: prev.right
+            margin-left: 12sp
+            item-id: 9290
+            item-count: 25
+            item-show-count: false
+            visible: false
+
+          Label
+            id: totalDollar
+            anchors.verticalCenter: totalDiamondIcon.verticalCenter
+            anchors.left: prev.right
+            margin-left: 6sp
+            font-size: 0.9em
+            text-auto-resize: true
+            color: pallet-idle
+            visible: false
+            @field baseText: '%s (%s)'
+
+        Label
+          id: receiveTitle
+          !text: tr('You will receive back:')
+          anchors.top: totalHolder.bottom
+          anchors.left: parent.left
+          margin-top: 5sp
+          color: pallet-inactive
+          font-size: 0.7em
+
+        Html
+          id: receiveExp
+          anchors.top: receiveTitle.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          font-size: 0.9em
+          page-vertical-auto-resize: true
+          visible: false
+          @field baseTextRegular: tr('%s experience points')
+          @field baseTextImproved: tr('%s improved experience points')
+          @field baseTextRegularRegion: tr('%s experience points <highlight>(%s)</highlight>')
+
+    Panel
+      id: recoverNoteHolder
+      anchors.top: infoPanel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8sp
+      layout: anchor
+        fit-vertical-children: true
+
+      UIWidget
+        id: recoverNoteIcon
+        size: 12sp 12sp
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        icon-source: @FontAwesome-regular-12sp-xf05a
+        icon-color: pallet-idle
+
+      ItalicLabel
+        id: recoverNote
+        !text: tr('This purchase only restores your lost experience. It will not bless you the next time you faint.')
+        anchors.top: parent.top
+        anchors.left: recoverNoteIcon.right
+        anchors.right: parent.right
+        margin-left: 8sp
+        text-wrap: true
+        text-vertical-auto-resize: true
+        font-size: 0.8em
+        color: pallet-idle
+
+    BlueSmallButton
+      id: recover
+      !text: tr('Recover Experience')
+      height: 48sp
+      width: 185sp
+      anchors.top: recoverNoteHolder.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 8sp
+      enabled: false
+      @slot onClick: purchaseRecover()

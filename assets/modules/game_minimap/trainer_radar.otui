@@ -1,0 +1,141 @@
+RadarPlayerMark < HandButton
+  size: 45sp 45sp
+  z-index: 5
+  image-source: /assets/images_ui/circle
+  image-color: pallet-blue-focus
+  @custom-state unidentified
+  @forward-state hover
+  @forward-state unidentified
+  @field baseTextMessage: tr('Message to %s')
+  @field baseTextMessageRemote: tr('Message to %s (%s)')
+  @field baseTextSpotted: tr('%s spotted on %s')
+  @slot onClick: onClickPlayerMark(self)
+
+  $hover:
+    size: 55sp 55sp
+
+  @transition size: 0.2s cubic
+
+  Panel
+    id: middleCircle
+    size: 41sp 41sp
+    anchors.centerIn: parent
+    image-source: /assets/images_ui/circle
+    image-color: black
+    @custom-state unidentified
+
+    $hover:
+      size: 51sp 51sp
+
+    $unidentified:
+      icon-source: @FontAwesome-flat-20sp-xf128
+
+    @transition size: 0.2s cubic
+
+  UIOutfit.phantom
+    id: outfit
+    size: 25sp 25sp
+    anchors.centerIn: parent
+    margin-right: 1sp
+    image-color: pallet-idle
+    show-displacement: true
+    @custom-state unidentified
+
+    $hover:
+      size: 35sp 35sp
+      image-color: pallet-hover
+
+    $unidentified:
+      visible: false
+
+    @transition size: 0.2s cubic
+
+  Panel
+    id: chatIcon
+    size: 18sp 18sp
+    anchors.top: parent.top
+    anchors.right: parent.right
+    image-source: /assets/images_ui/circle
+    image-color: black
+    icon-source: @FontAwesome-flat-18sp-xf4ad
+    icon-color: pallet-blue-focus
+    visible: false
+
+  Panel
+    id: serverIcon
+    size: 18sp 18sp
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    image-source: /assets/images_ui/circle
+    image-color: black
+    icon-source: @FontAwesome-flat-18sp-xf57d
+    icon-color: pallet-blue-focus
+    visible: false
+
+  Panel
+    id: countIcon
+    size: 18sp 18sp
+    anchors.top: parent.top
+    anchors.left: parent.left
+    background-color: pallet-blue-focus
+    background-border-radius: 9sp
+    text-align: center
+    font-size: 0.7em
+    color: black
+    visible: false
+
+RadarChargeBar < BoldProgressBar
+  width: 34sp
+
+  ThinProgressBarOverlay
+    color: alpha
+    image-color: pallet-blue-focus
+
+RadarButton < IconButton
+  size: 32sp 32sp
+  icon-source: @FontAwesome-flat-30sp-xf7c0
+  icon-color: pallet-gray-idle
+  margin-right: -7sp
+  @custom-state locked
+  @custom-state aiming
+  @custom-state depleted
+  @field baseTextTitle: tr('Trainer Radar')
+  @field baseTextDescription: tr('Detects nearby players around the chosen point.')
+  @field baseTextLevelRequired: tr('Requires level %d.')
+  @field baseTextLevelAndVipRequired: tr('Requires level %d and a VIP account.')
+  @field baseTextFullyCharged: tr('Fully charged.')
+  @field baseTextNextCharge: tr('%d/%d charges. Next charge in %s.')
+  @field baseTextNameHidden: tr('Your name is hidden from the radar, so other trainers appear unidentified to you as well.')
+  @field baseTextNameHiding: tr('Your name will be hidden from the radar in %s.')
+  @field baseTextNameShowing: tr('Your name will be visible in the radar again in %s.')
+  @slot onClick: onClickRadarButton()
+
+  $locked:
+    icon-color: pallet-disabled
+  $depleted:
+    icon-color: pallet-disabled
+  $aiming:
+    icon-source: @FontAwesome-flat-32sp-xf00d
+    margin-right: 0sp
+    icon-color: pallet-red-disabled
+
+  ProgressRect
+    id: progressRect
+    percent: 100
+    progress-shape: ellipse
+    font-size: 0.75em
+
+RadarSlot < UIWidget
+  id: radarSlot
+  width: 32sp
+  layout: verticalBox
+    align: center
+    spacing: 3sp
+    fit-children: true
+    fixed-children: true
+
+  RadarButton
+    id: radarButton
+
+  RadarChargeBar
+    id: chargeBar

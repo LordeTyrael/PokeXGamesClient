@@ -1,0 +1,32 @@
+ResourceItem < SmallBlueBorderButton
+  padding: 5sp
+  image-color: alpha
+  layout: anchor
+    fit-children: true
+  @forward-state hover
+  @slot onHoverChange: function(...) onHoverResourceItem(...) end
+  @slot onClick: selectPreferredResource(self)
+
+  $checked !hover:
+    image-color: pallet-idle
+
+  PlainItem.button-transition-item-color
+    id: item
+    anchors.centerIn: parent
+    phantom: true
+
+SelectResourceWindow < MainWindowHeadless
+  id: selectResourceWindow
+  !text: tr('Select the resource you want to gather')
+  layout: anchor
+    fit-children: true
+  @slot onEscape: closeResourceWindow()
+
+  Panel
+    id: resourceList
+    width: 300sp
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    layout: flow
+      spacing: 5sp 5sp
+      fit-children: true

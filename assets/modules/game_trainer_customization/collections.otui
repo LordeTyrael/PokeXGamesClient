@@ -1,0 +1,328 @@
+CollectionCard < SelectorCard
+  @custom-state owned false
+  @forward-state owned locked
+  @field removeFavoriteText: tr('Are you sure you want to remove this skin from your favorites?')
+
+  CardFavoriteButton
+    @slot onClick: Collections.removeFavorite(self:getParent())
+
+  CardLockButton
+    @field baseText: tr('You need to unlock this skin to use it')
+
+SkinSelector < CollectionCard
+  UIOutfit.phantom
+    id: outfit
+    size: 64sp 64sp
+    anchors.centerIn: parent
+    image-color: white
+
+    $on:
+      image-color: pallet-disabled
+
+EffectSelector < CollectionCard
+  @custom-state clean false
+  @forward-state clean cleanIcon
+  @slot onCheckedChange: function(self, checked) Collections.onChangeCheckedEffect(self, checked) end
+
+  UIEffect.phantom
+    id: effect
+    size: 64sp 64sp
+    anchors.centerIn: parent
+    image-color: white
+    fixed-effect-size: true
+
+    $on:
+      image-color: pallet-disabled
+
+  UIWidget.phantom
+    id: cleanIcon
+    size: 28sp 28sp
+    anchors.centerIn: parent
+    icon-source: @FontAwesome-flat-28sp-xf656
+    opacity: 0.3
+    visible: false
+    @custom-state shop false
+    @custom-state owned false
+    @custom-state clean false
+
+    $clean:
+      visible: true
+
+EffectBallSelector < UIButton.sound-drop-02-click.hover-hand
+  size: 40sp 40sp
+  image-source: /assets/images_ui/panel-border
+  image-color: alpha
+  image-border: 9
+  @forward-state checked
+  @transition image-color: 0.2s cubic ease-out
+
+  $checked:
+    image-color: pallet-blue-focus
+
+  UIItem.phantom
+    id: ball
+    size: 32sp 32sp
+    anchors.centerIn: parent
+
+PreviewSectionTitle < Label
+  margin-top: 6sp
+  text-align: left
+  text-vertical-auto-resize: true
+  color: text-light-hover
+
+PreviewSectionText < Label
+  text-align: left
+  text-wrap: true
+  text-vertical-auto-resize: true
+  color: text-light-inactive
+
+UnlockBonusRow < PreviewSectionText
+  text-padding-left: 0
+  icon-align: left
+  icon-color: pallet-yellow-idle
+  color: pallet-yellow-idle
+  @field iconStyle: 'flat'
+  @field iconSize: '16sp'
+
+  $on:
+    text-padding-left: 22sp
+
+CollectiblePreview < Panel
+  @field lockedText: tr('You have this skin, but it is locked.')
+  @field notUnlockedText: tr('You have not unlocked this skin yet.')
+
+  TrainerPreview
+    id: stage
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+
+    PreviewFavoriteButton
+      @bind self: e_skinFavoriteButton
+      @slot onClick: Collections.toggleFavoriteSkin()
+
+  ScrollablePanel
+    id: info
+    anchors.top: stage.bottom
+    anchors.bottom: shopLink.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 8sp
+    margin-left: 14sp
+    margin-right: 14sp
+    vertical-scrollbar: infoScrollBar
+    layout: verticalBox
+      align: topLeft
+      spacing: 4sp
+    @custom-state hasUnlockItem false
+    @custom-state hasUnlockBonus false
+    @custom-state hasDescription false
+    @forward-state hasUnlockItem
+    @forward-state hasUnlockBonus
+    @forward-state hasDescription
+
+    PreviewSectionTitle
+      id: unlockItemTitle
+      !text: tr('Item to Unlock')
+      visible: false
+      @custom-state hasUnlockItem
+
+      $hasUnlockItem:
+        visible: true
+
+    Panel
+      id: unlockItemRow
+      height: 36sp
+      visible: false
+      @custom-state hasUnlockItem
+
+      $hasUnlockItem:
+        visible: true
+
+      PlainItem
+        id: item
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        @field forceLook: true
+
+      UIWidget
+        id: obtained
+        size: 14sp 14sp
+        !tooltip: tr('You have already obtained this collectible.')
+        anchors.bottom: item.bottom
+        anchors.right: item.right
+        icon-source: @FontAwesome-blackrounded-14sp-xf058
+        icon-color: pallet-green-idle
+        visible: false
+
+      Label
+        id: name
+        anchors.verticalCenter: item.verticalCenter
+        anchors.left: item.right
+        anchors.right: parent.right
+        margin-left: 8sp
+        text-wrap: true
+        text-vertical-auto-resize: true
+        color: text-light-inactive
+
+    PreviewSectionTitle
+      id: unlockBonusTitle
+      !text: tr('Unlock Bonus')
+      visible: false
+      @custom-state hasUnlockItem
+      @custom-state hasUnlockBonus
+
+      $hasUnlockBonus:
+        visible: true
+
+    Panel
+      id: unlockBonusList
+      visible: false
+      layout: verticalBox
+        spacing: 2sp
+        fit-children: true
+      @custom-state hasUnlockItem
+      @custom-state hasUnlockBonus
+
+      $hasUnlockBonus:
+        visible: true
+
+    PreviewSectionTitle
+      id: descriptionTitle
+      !text: tr('Description')
+      visible: false
+      @custom-state hasUnlockItem
+      @custom-state hasUnlockBonus
+      @custom-state hasDescription
+
+      $hasDescription:
+        visible: true
+
+    PreviewSectionText
+      id: description
+
+  VerticalScrollBar
+    id: infoScrollBar
+    anchors.top: info.top
+    anchors.bottom: info.bottom
+    anchors.right: parent.right
+    step: 2em
+
+  ShopLink
+    id: shopLink
+    anchors.bottom: confirm.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-bottom: 8sp
+    @slot onClick: openShop(e_collectionsGrid.selectedEntry.shopInfo)
+
+    $hidden:
+      margin-bottom: 0
+
+  BlueButton
+    id: confirm
+    !text: tr('Confirm')
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    enabled: false
+    @slot onClick: confirmChanges()
+
+CollectionSection < Panel
+  Panel
+    id: detailContent
+    width: 42%
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+
+    GridToolbar
+      @bind self: e_collectionsToolbar
+      id: toolbar
+
+    GridFilterBar
+      @bind self: e_collectionsFilters
+      id: filters
+
+      FavoritesFilterButton
+        @bind self: e_collectionsFavorites
+        @slot onClick: Collections.toggleFavorites(self)
+
+    Panel
+      @bind self: e_ballPanel
+      id: ballPanel
+      height: 41sp
+      anchors.top: filters.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8sp
+      visible: false
+
+      $hidden:
+        height: 0
+        margin-top: 0
+
+      IconButton
+        id: prevBall
+        size: 20sp 40sp
+        anchors.top: parent.top
+        anchors.left: parent.left
+        icon-source: @FontAwesome-flat-20sp-xf104
+        icon-align: center
+        @slot onClick: Collections.selectPreviousBall()
+
+      IconButton
+        id: nextBall
+        size: 20sp 40sp
+        anchors.top: parent.top
+        anchors.right: parent.right
+        icon-source: @FontAwesome-flat-20sp-xf105
+        icon-align: center
+        @slot onClick: Collections.selectNextBall()
+
+      ScrollablePanel
+        @bind self: e_ballSelectionPanel
+        id: ballSelectionPanel
+        height: 40sp
+        anchors.top: parent.top
+        anchors.left: prevBall.right
+        anchors.right: nextBall.left
+        margin-left: 5sp
+        margin-right: 5sp
+        horizontal-scrollbar: ballScrollBar
+        layout: horizontalBox
+          spacing: 5sp
+
+      InvisibleHorizontalScrollBar
+        id: ballScrollBar
+        anchors.top: ballSelectionPanel.bottom
+        anchors.left: ballSelectionPanel.left
+        anchors.right: ballSelectionPanel.right
+
+    SelectorGrid
+      @bind self: e_collectionsGrid
+      id: grid
+      anchors.top: ballPanel.bottom
+      anchors.bottom: gridPageNav.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10sp
+      margin-bottom: 8sp
+
+    FavoritesHint
+      @bind self: e_collectionsFavoritesHint
+
+    PageNavPanel
+      @bind self: e_collectionsPageNav
+      id: gridPageNav
+      anchors.bottom: parent.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      layout: anchor
+        fit-horizontal-children: true
+      @field onNavCallback: function(changeTo) changeGridPage(e_collectionsGrid, changeTo) end
+
+  CollectiblePreview
+    @bind self: e_collectiblePreview
+    id: preview
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: detailContent.right
+    anchors.right: parent.right
