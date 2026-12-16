@@ -1,0 +1,7 @@
+Module
+  name: tableview
+  sandboxed: true
+  dependencies: [ uilib ]
+  scripts: [ const, tableview ]
+  @onLoad: init()
+  @onUnload: terminate()

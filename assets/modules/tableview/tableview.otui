@@ -1,0 +1,153 @@
+TableViewSearchEdit < LunaLineEdit
+  height: 30sp
+  text-align: left
+  text-padding: 0sp
+  text-offset-x: 30sp
+  font-size: 0.8em
+  border-color: #3a4048
+  border-width: 1sp
+  background-color: #0c0e10
+  $focus:
+    border-color: #3a4048
+  $active:
+    border-color: white
+
+TableViewButton < LunaButton
+  size: 110sp 30sp
+  font-size: 0.8em
+  text-horizontal-auto-resize: false
+  color: luna-text-hover
+  background-color: luna-bg-panel
+  image-source:
+  border-width: 1sp
+  border-color: luna-yellow-border
+  opacity: 1.0
+  $hover !pressed:
+    background-color: luna-yellow-bg-hover
+    border-color: luna-yellow-border-hover
+    color: luna-yellow-hover
+  $pressed:
+    background-color: luna-yellow-bg-pressed
+    border-color: luna-yellow-pressed
+    color: luna-text-pressed
+
+TableViewWindow < LunaWindow
+  size: 760sp 560sp
+  padding: 1sp
+  font-size: 0.8em
+  border-color: luna-yellow-border
+  opacity: 1
+  @slotRet onEscape true: close(self)
+
+  LunaTopBar
+    id: topBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    LunaTitleLabel
+      id: titleLabel
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 15sp
+      font-size: 0.9em
+
+    LunaCloseButton
+      id: closeButton
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 15sp
+      icon-source: @FontAwesome-flat-14px-xf00d
+      @slot onClick: close(self.tableWindow)
+
+  LunaPhantomPanel
+    id: content
+    anchors.top: topBar.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    padding: 10sp
+    background-color: luna-bg-panel
+
+    TableViewSearchEdit
+      id: searchEdit
+      !placeholder: tr('Search')
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: copyButton.left
+      margin-right: 10sp
+      @slot onTextChange: filterRows(self.tableWindow)
+
+      UIWidget
+        id: searchIcon
+        size: 16sp 16sp
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        margin-left: 8sp
+        icon-source: @FontAwesome-flat-12sp-xf002
+        icon-color: luna-text-muted
+        phantom: true
+
+    TableViewButton
+      id: copyButton
+      !text: tr('Copy table')
+      anchors.top: parent.top
+      anchors.right: parent.right
+      @slot onClick: copyRows(self.tableWindow)
+
+    LunaVirtualDataTable
+      id: table
+      anchors.top: searchEdit.bottom
+      anchors.bottom: countLabel.top
+      anchors.left: parent.left
+      anchors.right: tableScrollBar.left
+      margin-top: 10sp
+      margin-bottom: 6sp
+      margin-right: 8sp
+
+    LunaVerticalScrollBar
+      id: tableScrollBar
+      anchors.top: searchEdit.bottom
+      anchors.bottom: countLabel.top
+      anchors.right: parent.right
+      margin-top: 10sp
+      margin-bottom: 6sp
+      margin-right: 0
+      step: 20sp
+
+    LunaVirtualDataTableData
+      id: tableContainer
+      anchors.fill: table
+      vertical-scrollbar: tableScrollBar
+
+    LunaMutedLabel
+      id: countLabel
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+
+  LunaResizeBorder
+    id: bottomResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    minimum: 300sp
+    maximum: 3000sp
+    bound-widget: parent
+    bound-edge: bottom
+
+  LunaResizeBorder
+    id: rightResizeBorder
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    minimum: 420sp
+    maximum: 3000sp
+    bound-widget: parent
+    bound-edge: right
+
+  LunaCombinedResizeBorder
+    id: bottomRightResizeBorder
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    bound-vertical-border: bottomResizeBorder
+    bound-horizontal-border: rightResizeBorder

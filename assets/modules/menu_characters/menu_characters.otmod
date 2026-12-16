@@ -1,0 +1,7 @@
+Module
+  name: menu_characters
+  sandboxed: true
+  dependencies: [ menu_options ]
+  scripts: [ const, avatars, tg_menu, menu_characters, johto, account ]
+  @onLoad: init()
+  @onUnload: terminate()

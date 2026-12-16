@@ -1,0 +1,10 @@
+Module
+  name: netlib
+  description: Contains additional net utilities
+  dependencies: [ gameconstlib ]
+
+  @onLoad: |
+    dofile 'const'
+    dofile 'inputmessage'
+    dofile 'outputmessage'
+    dofile 'extended'
