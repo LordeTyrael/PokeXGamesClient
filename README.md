@@ -43,30 +43,8 @@ Inventory of the decrypted client tree, counted as stored: the SPR is split into
 | `mydata/` | 3 | 10.9 KB |
 | **Total** | **8,506** | **2,655.9 MB** |
 
-## Inside `assets/`
-
-| Path | Files | Size | What it is |
-|---|---:|---:|---|
-| `assets/things/` | 48 | 992.3 MB | 45 `.spr` + `things.dat` + `things.idx` + `things.lua` |
-| `assets/musics/` | 392 | 875.1 MB | music tracks (`.ogg`) |
-| `assets/modules/` | 2,514 | 335.6 MB | 115 modules: `.lua` scripts, `.otui` trees, `.otmod` descriptors, images, sounds |
-| `assets/images/` | 4,272 | 239.8 MB | game art: Pokémon, portraits, avatars, icons, maps, backgrounds, skins |
-| `assets/sounds/` | 558 | 83.3 MB | sound effects (`.ogg`) |
-| `assets/fonts/` | 75 | 27.9 MB | 67 `.ttf` + 8 `.otfont` |
-| `assets/images_ui/` | 387 | 5.7 MB | UI icons and skins (`.png`) |
-| `assets/locales/` | 5 | 1.6 MB | `context`, `en-us`, `es-419`, `pl-pl`, `pt-br` (`.lua`) |
-| `assets/particles/` | 42 | 279.5 KB | 19 `.otpe` + 23 `.png` |
-| `assets/shaders/` | 154 | 151.1 KB | GLSL `.frag` sources |
-| `assets/styles/` | 35 | 122.6 KB | 34 `.otui` + 1 `.otml` (theme) |
-| `assets/` (root files) | 7 | 62.2 KB | `init.lua`, `initlib.lua`, `init-repair.lua`, `programs.otml`, `appbuild.rev`, `appicon.png`, `pxgmeclient.png` |
-| `assets/cursors/` | 2 | 329 B | `cursors.otml` + `targetcursor.png` |
-
 ## Notes
 
-The SPR is rebuilt by concatenating `things0.spr` … `things44.spr` in numeric order (0, 1, …, 9, 10, … 44 — alphabetical would put `things10` right after `things1` and shift 91% of the sprite ids): 294,571 records, 985,428,031 B. The Salsa20/8 layer and the header XOR were removed; the zlib payload is the native layout.
+The SPR is rebuilt by concatenating `things0.spr` … `things44.spr` in numeric order. The Salsa20/8 layer and the header XOR were removed, the zlib payload is the native layout.
 
-`things.dat` / `things.idx` are the decrypted `things.kdat` / `things.kidx`: 89,033 object records (70,301 items, 11,420 outfits, 6,524 effects, 788 missiles) and the sprite offset table. `things.dat` matches `build1512/assets/things/things.dat` byte for byte.
-
-Lua is shipped as LuaJIT bytecode only (`init-repair` is plain text). All 356 scripts were decompiled to `.lua`; the `.klua32` 32-bit clones carried the same code and were dropped. 115 modules in `assets/modules/`, 105 with `.otui` trees.
-
-`pxgme.exe` and `win32/pxgme32.exe` have no version resource; `unins000.exe` is Inno Setup 51.1052; `pxgme-linux` is ELF64 x86-64.
+Lua is shipped as LuaJIT bytecode only (`init-repair` is plain text). All 356 scripts were decompiled to `.lua`; the `.klua32` 32-bit clones carried the same code and were dropped.
