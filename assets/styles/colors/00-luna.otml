@@ -1,0 +1,61 @@
+luna-yellow-idle: #dba109
+luna-yellow-hover: #edd084
+luna-yellow-pressed: #ffffff
+luna-yellow-disabled: #dba10980
+luna-yellow-active: #e9aa0a
+luna-yellow-border: #b88a07
+luna-yellow-border-hover: #dba109
+luna-yellow-bg: #8a660625
+luna-yellow-bg-hover: #644a0525
+luna-yellow-bg-pressed: #2e210325
+luna-yellow-bg-disabled: #2e210310
+
+luna-blue-bg: #0c0e1060
+
+luna-yellow-bg-selected: #8a660666
+
+luna-red-idle: #e74c3c
+luna-red-hover: #f5b7b1
+luna-red-pressed: #ffffff
+luna-red-disabled: #e74c3c80
+luna-red-border: #c0392b
+luna-red-bg: #641e16
+luna-red-bg-hover: #78281f
+luna-red-bg-pressed: #4a1c14
+luna-red-bg-disabled: #4a1c1480
+
+luna-text-idle: #9fa0a2
+luna-text-hover: #ffffff
+luna-text-pressed: #ffffff
+luna-text-muted: #6e7073
+luna-text-disabled: #4a4c4e
+luna-text-input: #d6d8d8
+luna-text-typed: #f2f4f4
+luna-text-active: #dba109
+
+luna-bg-window: #0e1012
+luna-bg-topbar: #0a0c0d
+luna-bg-panel: #151615
+luna-bg-container: #0c0e10
+luna-bg-block: #1b1d1f
+luna-bg-row: #181a1b
+luna-bg-row-alternate: #131516
+luna-bg-row-stripe: #2b2f34
+luna-bg-row-selected: #88888866
+luna-bg-hover: #232a31
+luna-bg-pressed: #0b0d0e
+luna-bg-active: #2b343f
+luna-bg-disabled: #0e101280
+luna-bg-input: #0c0e10
+luna-bg-overlay: #0a0c0d
+luna-bg-dimmed: #000000
+
+luna-border-idle: #2a2e33
+luna-border-hover: #444a52
+luna-border-pressed: #5c636b
+luna-border-focus: #b88a07
+luna-border-disabled: #1b1d1f
+
+luna-html-text: #c8caca
+
+luna-text-label: #c99a0b

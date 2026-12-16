@@ -1,0 +1,47 @@
+Window < UIWindow
+  size: 280sp 280sp
+  image-source: /assets/images_ui/mainwindow
+  image-border-top: 19
+  image-border-left: 5
+  image-border-right: 5
+  image-border-bottom: 5
+  text-offset: 0sp 29sp
+  text-align: top
+  opacity: 1
+  padding-top: 49sp
+  padding-left: 22sp
+  padding-right: 22sp
+  padding-bottom: 22sp
+  font-family: Lato
+  font-style: normal
+  font-size: 0.8em
+
+  $disabled:
+    color: #aaaaaa88
+
+  $dragging:
+    opacity: 0.8
+
+HeadlessWindow < UIWindow
+  padding: 5sp
+  image-source: /assets/images_ui/square_border
+  image-border: 2
+  image-repeated: true
+  background-color: pallet-a-4-heavy
+
+MainWindow < Window
+  anchors.centerIn: parent
+  font-size: 1em
+  @field onFocusBlurGameMap: true
+
+MainWindowThin < MainWindow
+  image-clip: 0 5 336 195
+  image-border-top: 14
+  text-offset: 0sp 21sp
+
+MainWindowHeadless < MainWindow
+  image-clip: 0 14 336 186
+  image-border-top: 5
+  text-offset: 0sp 14sp
+  text-wrap: true
+  padding-top: 49sp

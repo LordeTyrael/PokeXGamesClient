@@ -1,0 +1,1638 @@
+LunaWindow < MainWindow
+  background-color: luna-bg-window
+  border-width: 1sp
+  border-color: luna-border-idle
+  image-source:
+  font-size: 14sp
+  color: luna-text-idle
+  text-align: top
+  text-offset: 0sp 0sp
+  padding: 0sp
+  opacity: 0
+  @transition opacity: 0.4s cubic ease-out
+  $on:
+    opacity: 1
+  $dragging:
+    opacity: 1
+
+LunaTopBar < UIWidget.luna-tooltip
+  height: 45sp
+  background-color: luna-bg-topbar
+  phantom: true
+  @custom-state search false
+
+LunaPanel < UIWidget.luna-tooltip
+  background-color: luna-bg-panel
+  @custom-state search false
+
+LunaPhantomPanel < UIWidget
+  phantom: true
+  auto-focus: first
+
+LunaBorderedContainer < UIWidget.luna-tooltip
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-border-idle
+  @custom-state search false
+  $search:
+    border-color: luna-red-idle
+
+LunaBlockContainer < UIWidget.luna-tooltip
+  background-color: luna-bg-block
+  border-width: 1sp
+  border-color: luna-yellow-border
+  @custom-state search false
+  @custom-state collapsed false
+  $collapsed:
+    border-width: 0sp
+    border-color: alpha
+  $search:
+    border-width: 1sp
+    border-color: luna-red-idle
+
+LunaContainerHeader < UIWidget.luna-tooltip
+  background-color: luna-yellow-bg
+  @custom-state collapsed false
+  @custom-state search false
+  $collapsed:
+    background-color: luna-bg-container
+
+LunaTableRow < UIWidget.luna-tooltip
+  background-color: luna-bg-row
+  border-width: 1sp
+  border-color: luna-border-idle
+  @custom-state search false
+  $search:
+    border-color: luna-red-idle
+
+LunaPreviewFrame < UIWidget.luna-tooltip
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-yellow-border
+  @custom-state search false
+  $search:
+    border-color: luna-red-idle
+
+LunaLabel < Label.luna-tooltip
+  font-size: 14sp
+  color: luna-text-idle
+  text-auto-resize: true
+  @custom-state search false
+  @custom-state checked false
+  @custom-state loading false
+  @custom-state collapsed false
+  $search:
+    color: luna-red-idle
+  $checked:
+    color: luna-yellow-idle
+  $on:
+    color: luna-red-idle
+  $loading:
+    color: luna-yellow-idle
+  $collapsed:
+    color: luna-text-idle
+
+LunaTitleLabel < LunaLabel
+  font-size: 15sp
+  color: luna-yellow-idle
+
+LunaMutedLabel < LunaLabel
+  font-size: 12sp
+  color: luna-text-muted
+
+LunaWhiteLabel < LunaLabel
+  color: luna-text-hover
+
+LunaInfoLabel < LunaLabel
+  color: luna-yellow-idle
+
+LunaWarningLabel < LunaLabel
+  color: luna-red-idle
+
+LunaOverlayLabel < LunaWhiteLabel
+  background-color: luna-bg-overlay
+
+LunaIconButton < UIButton.luna-tooltip
+  icon-color: luna-text-idle
+  focusable: false
+  @transition icon-color: 0.2s cubic ease-out
+  @custom-state search false
+  @custom-state checked false
+  $hover:
+    icon-color: luna-text-pressed
+  $checked:
+    icon-color: luna-yellow-idle
+  $search:
+    icon-color: luna-red-idle
+
+LunaWarningIconButton < LunaIconButton
+  icon-color: luna-yellow-idle
+  color: luna-yellow-idle
+  @transition color: 0.2s cubic ease-out
+  $hover:
+    icon-color: luna-yellow-hover
+    color: luna-yellow-hover
+  $pressed:
+    icon-color: luna-yellow-pressed
+    color: luna-yellow-pressed
+  $search:
+    icon-color: luna-red-idle
+    color: luna-red-idle
+
+LunaDangerIconButton < LunaIconButton
+  icon-color: luna-red-idle
+  color: luna-red-idle
+  @transition color: 0.2s cubic ease-out
+  $hover:
+    icon-color: luna-red-hover
+    color: luna-red-hover
+  $pressed:
+    icon-color: luna-red-pressed
+    color: luna-red-pressed
+  $search:
+    icon-color: luna-red-idle
+    color: luna-red-idle
+
+LunaPrimaryIconButton < LunaIconButton
+  icon-color: luna-yellow-idle
+  color: luna-yellow-idle
+  @transition color: 0.2s cubic ease-out
+  $hover:
+    icon-color: luna-yellow-hover
+    color: luna-yellow-hover
+  $pressed:
+    icon-color: luna-yellow-pressed
+    color: luna-yellow-pressed
+  $search:
+    icon-color: luna-red-idle
+    color: luna-red-idle
+
+LunaButton < UIButton.luna-tooltip
+  font-size: 14sp
+  text-align: center
+  background-color: luna-bg-panel
+  color: luna-text-idle
+  icon-color: luna-text-idle
+  border-width: 0sp
+  border-color: alpha
+  opacity: 1
+  @custom-state search false
+  @transition background-color: 0.4s cubic ease-out
+  @transition color: 0.4s cubic ease-out
+  @transition icon-color: 0.4s cubic ease-out
+  @transition border-color: 0.4s cubic ease-out
+  $hover:
+    background-color: luna-bg-hover
+    color: luna-text-hover
+    icon-color: luna-text-hover
+  $pressed:
+    background-color: luna-bg-pressed
+    color: luna-text-hover
+    icon-color: luna-text-hover
+  $disabled:
+    opacity: 0.5
+    color: luna-text-muted
+    icon-color: luna-text-muted
+  $search:
+    color: luna-red-idle
+    icon-color: luna-red-idle
+  $on:
+    border-width: 1sp
+    border-color: luna-red-idle
+  $checked:
+    border-width: 1sp
+    border-color: luna-yellow-border
+    color: luna-yellow-idle
+    icon-color: luna-yellow-idle
+
+LunaTextButton < LunaButton
+  background-color: alpha
+  border-width: 0sp
+  color: luna-yellow-idle
+  icon-color: luna-yellow-idle
+  $hover:
+    background-color: alpha
+    color: luna-text-hover
+    icon-color: luna-text-hover
+
+LunaPrimaryButton < UIButton.luna-tooltip
+  font-size: 14sp
+  text-align: center
+  background-color: luna-yellow-bg
+  color: luna-yellow-idle
+  icon-color: luna-yellow-idle
+  border-width: 1sp
+  border-color: luna-yellow-border
+  opacity: 1
+  @transition background-color: 0.25s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  @transition border-color: 0.25s cubic ease-out
+  @transition opacity: 0.2s cubic ease-out
+  $hover:
+    background-color: luna-yellow-bg-hover
+    color: luna-yellow-hover
+    icon-color: luna-yellow-hover
+    border-color: luna-yellow-border
+  $pressed:
+    background-color: luna-yellow-bg-pressed
+  $disabled:
+    background-color: luna-bg-row
+    border-color: luna-border-idle
+    border-width: 1sp
+    color: luna-text-muted
+    icon-color: luna-text-muted
+    opacity: 0.8
+
+LunaDangerButton < UIButton.luna-tooltip
+  font-size: 14sp
+  text-align: center
+  background-color: luna-red-bg
+  color: luna-text-hover
+  icon-color: luna-text-hover
+  border-width: 0sp
+  opacity: 1
+  @transition background-color: 0.4s cubic ease-out
+  $hover:
+    background-color: luna-red-bg-hover
+    icon-color: luna-text-pressed
+  $pressed:
+    background-color: luna-red-bg-pressed
+    icon-color: luna-text-pressed
+  $disabled:
+    background-color: luna-bg-row
+    color: luna-text-muted
+    icon-color: luna-text-muted
+    opacity: 0.8
+
+LunaCloseButton < UIButton.luna-tooltip
+  size: 25sp 25sp
+  icon-align: center
+  icon-color: luna-text-idle
+  background-color: #00000000
+  border-width: 0sp
+  focusable: false
+  opacity: 1
+  @transition background-color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  $hover:
+    background-color: luna-red-bg-hover
+    icon-color: luna-text-hover
+  $pressed:
+    background-color: luna-red-bg-pressed
+    icon-color: luna-text-pressed
+  $disabled:
+    icon-color: luna-text-muted
+    opacity: 0.5
+
+LunaClearButton < UIButton.luna-tooltip
+  size: 20sp 20sp
+  icon-align: center
+  icon-color: luna-text-idle
+  background-color: #00000000
+  border-width: 0sp
+  focusable: false
+  @transition icon-color: 0.2s cubic ease-out
+  $hover:
+    icon-color: luna-text-hover
+  $pressed:
+    icon-color: luna-red-idle
+
+LunaToggleButton < LunaButton
+  background-color: luna-bg-window
+  border-width: 1sp
+  border-color: luna-border-idle
+  $checked:
+    border-color: luna-yellow-border
+    background-color: luna-yellow-bg
+    color: luna-yellow-idle
+  $hover checked:
+    border-color: luna-yellow-hover
+    background-color: luna-yellow-bg-hover
+    color: luna-yellow-hover
+  $!checked:
+    background-color: luna-bg-panel
+    color: luna-text-muted
+
+LunaTextEdit < TextEdit.luna-tooltip
+  font-size: 14sp
+  text-offset: 6sp 6sp
+  focusable: true
+  background-color: luna-bg-input
+  color: luna-text-typed
+  border-width: 1sp
+  border-color: luna-border-idle
+  image-source:
+  selection-color: luna-bg-window
+  selection-background-color: luna-yellow-idle
+  cursor-visible: true
+  opacity: 1
+  @custom-state search false
+  @transition border-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  $hover:
+    border-color: luna-border-hover
+  $focus:
+    border-color: luna-yellow-border
+    image-source:
+  $disabled:
+    opacity: 0.5
+    color: luna-text-muted
+    border-color: luna-border-disabled
+  $search:
+    color: luna-red-idle
+    border-color: luna-red-idle
+
+LunaLineEdit < LineEdit.luna-tooltip
+  font-size: 14sp
+  text-offset: 6sp 0sp
+  height: 24sp
+  focusable: true
+  background-color: luna-bg-input
+  color: luna-text-typed
+  border-width: 1sp
+  border-color: luna-border-idle
+  image-source:
+  selection-color: luna-bg-window
+  selection-background-color: luna-yellow-idle
+  cursor-visible: true
+  opacity: 1
+  @custom-state search false
+  @transition border-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  $hover:
+    border-color: luna-border-hover
+  $focus:
+    border-color: luna-yellow-border
+    image-source:
+  $disabled:
+    opacity: 0.5
+    color: luna-text-muted
+    border-color: luna-border-disabled
+  $search:
+    color: luna-red-idle
+    border-color: luna-red-idle
+
+LunaInput < TextEdit.luna-tooltip
+  font-family: Terminus
+  font-size: 14sp
+  text-offset: 5sp 3sp
+  focusable: true
+  background-color: luna-bg-input
+  color: luna-text-typed
+  border-width: 1sp
+  border-color: luna-border-idle
+  image-source:
+  selection-color: luna-bg-window
+  selection-background-color: luna-yellow-idle
+  cursor-visible: true
+  opacity: 1
+  @custom-state search false
+  @transition border-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  $hover:
+    border-color: luna-border-hover
+  $focus:
+    border-color: luna-yellow-border
+    image-source:
+  $disabled:
+    opacity: 0.5
+    color: luna-text-muted
+    border-color: luna-border-disabled
+  $search:
+    color: luna-red-idle
+    border-color: luna-red-idle
+  $on:
+    border-color: luna-red-idle
+  $checked:
+    border-color: luna-yellow-border
+
+LunaComboBox < ComboBox.luna-tooltip
+  mouse-scroll: false
+  cursor: none
+  font-style: normal
+  font-size: 14sp
+  font-auto-resize: false
+  color: luna-text-input
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-border-idle
+  text-offset: 5sp 0sp
+  text-padding-left: 5sp
+  text-padding-right: 20sp
+  padding: 0sp
+  image-source:
+  icon-source: @FontAwesome-flat-14px-xf0d7
+  icon-align: right
+  icon-color: luna-text-input
+  icon-offset: -5sp 0sp
+  @custom-state search false
+  @custom-state showed false
+  @slot onDisplayComboBoxMenu: function(self) self:setCustomState('showed', true) end
+  @slot onDestroyComboBoxMenu: function(self) self:setCustomState('showed', false) end
+  @transition border-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  $hover:
+    border-color: luna-yellow-border
+    icon-color: luna-yellow-idle
+  $on:
+    border-color: luna-yellow-border
+    icon-color: luna-yellow-idle
+    background-color: luna-bg-block
+  $showed:
+    border-color: luna-yellow-border
+    icon-color: luna-yellow-idle
+    background-color: luna-bg-block
+  $disabled:
+    color: luna-text-muted
+    background-color: luna-bg-row
+    border-color: luna-border-idle
+    icon-color: luna-text-muted
+  $search:
+    color: luna-red-idle
+    icon-color: luna-red-idle
+    border-color: luna-red-idle
+
+LunaHorizontalDivider < UIWidget
+  height: 1sp
+  background-color: luna-border-idle
+  @custom-state search false
+
+LunaVerticalDivider < UIWidget
+  width: 2sp
+  background-color: luna-border-idle
+  @custom-state search false
+
+LunaListRow < LunaButton
+  height: 30sp
+  text-align: left
+  $checked:
+    border-width: 1sp
+    border-color: luna-yellow-border
+    background-color: luna-yellow-bg
+  $!checked:
+    border-width: 1sp
+    border-color: #000000
+
+LunaPopupMenu < PopupMenu
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-yellow-border
+  image-source:
+  padding: 2sp
+  minimum-width: 208sp
+
+LunaPopupMenuButton < PopupMenuButton.luna-tooltip
+  height: 37sp
+  minimum-width: 208sp
+  font-style: normal
+  font-size: 16sp
+  text-align: left
+  text-horizontal-auto-resize: true
+  text-padding-left: 10sp
+  color: luna-text-input
+  image-source:
+  border-width: 0sp
+  border-color: alpha
+  selectable-navigation: true
+  background-color: luna-bg-container
+  $hover:
+    color: luna-yellow-idle
+    background-color: luna-bg-hover
+    image-source:
+  $selected:
+    color: luna-yellow-idle
+    background-color: luna-bg-hover
+    image-source:
+  $disabled:
+    color: luna-text-muted
+    image-source:
+
+LunaPopupMenuRightButton < LunaPopupMenuButton
+  icon-source: @FontAwesome-flat-14px-xf0da
+  icon-align: right
+  icon-color: luna-text-input
+  icon-offset: -10sp 0sp
+  $hover:
+    icon-color: luna-yellow-idle
+    color: luna-yellow-idle
+    background-color: luna-bg-hover
+    image-source:
+  $selected:
+    icon-color: luna-yellow-idle
+    color: luna-yellow-idle
+    background-color: luna-bg-hover
+    image-source:
+
+LunaPopupMenuSeparator < UIWidget
+  height: 2sp
+  margin-left: 2sp
+  margin-right: 2sp
+  background-color: luna-border-idle
+  phantom: true
+
+LunaPopupMenuShortcutLabel < LunaMutedLabel
+  anchors.fill: parent
+  margin-left: 5sp
+  margin-right: 10sp
+  text-align: right
+
+LunaTooltip < UITooltip
+  background-color: luna-bg-panel
+  border-width: 1sp
+  border-color: luna-yellow-border
+  color: luna-text-input
+  font-size: 13sp
+  text-auto-resize: true
+  text-wrap: true
+  text-wrap-width: 20em
+  text-padding: 4sp 6sp
+  follow-mouse: true
+  follow-mouse-offset: 0sp -6sp
+  show-delay: 250
+
+LunaItemFrame < UIItem.luna-tooltip
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-yellow-border
+  color: luna-text-idle
+  item-count-size: 1em
+  padding: 0sp
+  image-source:
+  image-border: 0
+  image-color: white
+  image-align: center
+  icon-source:
+  icon-color: alpha
+  icon-align: center
+  icon-offset: 0sp 0sp
+  item-smooth: false
+  cursor: none
+  @custom-state search false
+  @transition border-color: 0.2s cubic ease-out
+  @transition background-color: 0.2s cubic ease-out
+  $hover:
+    border-color: luna-yellow-border-hover
+    background-color: luna-yellow-bg-hover
+  $pressed:
+    background-color: luna-yellow-bg-pressed
+  $selected:
+    border-color: luna-yellow-border
+    background-color: luna-yellow-bg-selected
+  $focus:
+    border-color: luna-border-focus
+  $disabled:
+    background-color: luna-bg-disabled
+    border-color: luna-border-disabled
+    color: luna-text-disabled
+    icon-color: alpha
+  $search:
+    border-color: luna-red-idle
+
+LunaOutfitFrame < UIOutfit.luna-tooltip
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-yellow-border
+  padding: 0sp
+  image-source:
+  image-border: 0
+  image-color: white
+  image-align: center
+  icon-source:
+  icon-color: alpha
+  icon-align: center
+  icon-offset: 0sp 0sp
+  creature-smooth: false
+  fixed-creature-size: false
+  show-displacement: false
+  loop-animation: true
+  phantom: false
+  cursor: none
+  @custom-state search false
+  @transition border-color: 0.2s cubic ease-out
+  @transition background-color: 0.2s cubic ease-out
+  $hover:
+    border-color: luna-yellow-border-hover
+    background-color: luna-yellow-bg-hover
+  $pressed:
+    background-color: luna-yellow-bg-pressed
+  $selected:
+    border-color: luna-yellow-border
+    background-color: luna-yellow-bg-selected
+  $focus:
+    border-color: luna-border-focus
+  $disabled:
+    background-color: luna-bg-disabled
+    border-color: luna-border-disabled
+  $search:
+    border-color: luna-red-idle
+
+LunaItemDisplay < LunaItemFrame
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  $hover:
+    border-color: alpha
+    background-color: alpha
+  $pressed:
+    background-color: alpha
+  $selected:
+    border-color: alpha
+    background-color: alpha
+  $focus:
+    border-color: alpha
+  $disabled:
+    background-color: alpha
+    border-color: alpha
+  $search:
+    border-color: alpha
+
+LunaOutfitDisplay < LunaOutfitFrame
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  $hover:
+    border-color: alpha
+    background-color: alpha
+  $pressed:
+    background-color: alpha
+  $selected:
+    border-color: alpha
+    background-color: alpha
+  $focus:
+    border-color: alpha
+  $disabled:
+    background-color: alpha
+    border-color: alpha
+  $search:
+    border-color: alpha
+
+LunaScrollBarSlider < UIWidget
+  id: sliderButton
+  focusable: false
+  image-source:
+  background-color: luna-text-muted
+  background-border-radius: 4sp
+  border-width: 0sp
+  @transition background-color: 0.2s cubic ease-out
+  $hover:
+    background-color: luna-yellow-hover
+  $pressed:
+    background-color: luna-yellow-idle
+  $disabled:
+    background-color: luna-border-disabled
+
+LunaVerticalScrollBarSlider < LunaScrollBarSlider
+  size: 8sp 26sp
+  anchors.centerIn: parent
+
+LunaHorizontalScrollBarSlider < LunaScrollBarSlider
+  size: 26sp 8sp
+  anchors.centerIn: parent
+
+LunaVerticalScrollBar < UIScrollBar
+  orientation: vertical
+  width: 8sp
+  margin-left: 4sp
+  margin-right: 4sp
+  pixels-scroll: true
+  on-when-enabled: true
+  image-source:
+  background-color: luna-bg-container
+  border-width: 0sp
+  border-color: alpha
+  opacity: 1
+  @custom-state search false
+  $disabled:
+    opacity: 0.5
+  $search:
+    border-width: 1sp
+    border-color: luna-red-idle
+
+  LunaVerticalScrollBarSlider
+
+LunaHorizontalScrollBar < UIScrollBar
+  orientation: horizontal
+  height: 8sp
+  margin-top: 4sp
+  margin-bottom: 4sp
+  padding: 0sp
+  pixels-scroll: true
+  on-when-enabled: true
+  image-source:
+  background-color: luna-bg-container
+  border-width: 0sp
+  border-color: alpha
+  opacity: 1
+  @custom-state search false
+  $disabled:
+    opacity: 0.5
+  $search:
+    border-width: 1sp
+    border-color: luna-red-idle
+
+  LunaHorizontalScrollBarSlider
+
+LunaScrollArea < UIScrollArea
+  padding: 0sp
+  image-source:
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  @custom-state search false
+  $search:
+    border-color: luna-red-idle
+
+LunaResizeBorder < UIResizeBorder
+  size: 3sp 3sp
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  image-source:
+  @transition background-color: 0.2s cubic ease-out
+  $on:
+    background-color: luna-yellow-idle
+  $pressed:
+    background-color: luna-yellow-active
+  $disabled:
+    background-color: alpha
+
+LunaCombinedResizeBorder < UICombinedResizeBorder
+  size: 6sp 6sp
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  image-source:
+  @transition background-color: 0.2s cubic ease-out
+  $on:
+    background-color: luna-yellow-idle
+  $pressed:
+    background-color: luna-yellow-active
+  $disabled:
+    background-color: alpha
+
+LunaCheckBox < UICheckBox.hover-hand.luna-tooltip
+  size: 18sp 18sp
+  focusable: true
+  image-source:
+  background-color: luna-bg-block
+  border-width: 1sp
+  border-color: luna-border-idle
+  icon-source: @FontAwesome-flat-12px-xf00c
+  icon-align: center
+  icon-size: 12sp 12sp
+  icon-color: alpha
+  color: luna-text-idle
+  font-size: 14sp
+  text-align: left
+  @transition background-color: 0.2s cubic ease-out
+  @transition border-color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+
+  $hover:
+    border-color: luna-border-hover
+    background-color: luna-bg-hover
+
+  $pressed:
+    background-color: luna-bg-pressed
+    border-color: luna-yellow-border
+
+  $focus:
+    border-color: luna-border-focus
+
+  $checked:
+    border-color: luna-yellow-border
+    background-color: luna-yellow-bg
+    icon-color: luna-yellow-idle
+    color: luna-yellow-idle
+
+  $hover checked:
+    border-color: luna-yellow-hover
+    background-color: luna-yellow-bg-hover
+    icon-color: luna-yellow-hover
+    color: luna-yellow-hover
+
+  $disabled:
+    background-color: luna-bg-disabled
+    border-color: luna-border-disabled
+    icon-color: luna-text-disabled
+    color: luna-text-disabled
+
+  $disabled checked:
+    background-color: luna-yellow-bg
+    border-color: luna-yellow-disabled
+    icon-color: luna-yellow-disabled
+    color: luna-yellow-disabled
+
+LunaSpinBoxButton < UIButton.hover-hand.luna-tooltip
+  background-color: alpha
+  border-width: 0sp
+  icon-align: center
+  icon-color: luna-text-idle
+  focusable: false
+  @transition background-color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  $hover !disabled:
+    background-color: luna-bg-hover
+    icon-color: luna-yellow-hover
+  $pressed:
+    background-color: luna-bg-pressed
+    icon-color: luna-yellow-pressed
+  $disabled:
+    icon-color: luna-text-disabled
+
+LunaSpinBox < UISpinBox.luna-tooltip
+  font-size: 14sp
+  text-align: center
+  height: 30sp
+  text-padding-left: 22sp
+  text-padding-right: 22sp
+  padding: 0sp
+  background-color: luna-bg-container
+  color: luna-text-input
+  border-width: 1sp
+  border-color: luna-border-idle
+  step: 1
+  minimum: 0
+  maximum: 100
+  value: 0
+  cursor: none
+  @custom-state search false
+  @transition background-color: 0.2s cubic ease-out
+  @transition border-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  @slot onValueChange: function(self, value) self:setText(value) end
+  $hover !disabled:
+    border-color: luna-border-hover
+  $focus:
+    border-width: 1sp
+    border-color: luna-border-focus
+  $disabled:
+    color: luna-text-disabled
+    background-color: luna-bg-disabled
+    border-color: luna-border-disabled
+    cursor: none
+  $search:
+    color: luna-red-idle
+    border-color: luna-red-idle
+
+  LunaSpinBoxButton
+    id: down
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    width: 22sp
+    icon-source: @FontAwesome-flat-12px-xf068
+    @slot onClick: self:getParent():down()
+
+  LunaSpinBoxButton
+    id: up
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    width: 22sp
+    icon-source: @FontAwesome-flat-12px-xf067
+    @slot onClick: self:getParent():up()
+
+LunaTabBar < UITabBar
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  @custom-state search false
+
+LunaTabBarContent < UIWidget
+  phantom: true
+  auto-focus: first
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  image-source:
+  visible: false
+  @custom-state search false
+  $focus:
+    visible: true
+
+LunaTabBarButton < UIButton.hover-hand.luna-tooltip
+  height: 24sp
+  padding: 5sp 10sp 5sp 10sp
+  font-size: 14sp
+  text-align: center
+  text-offset: 0sp 0sp
+  text-padding-left: 0.75em
+  text-padding-right: 0.75em
+  text-horizontal-auto-resize: false
+  icon-offset: 0sp 0sp
+  image-source:
+  focusable: true
+  background-color: luna-blue-bg
+  color: luna-yellow-idle
+  icon-color: luna-yellow-idle
+  border-width: 1sp
+  border-color: luna-yellow-border
+  @custom-state search false
+  @transition background-color: 0.2s cubic ease-out
+  @transition border-color: 0.2s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  $hover !disabled !pressed:
+    background-color: luna-yellow-bg-hover
+    border-color: luna-yellow-border-hover
+    color: luna-yellow-hover
+    icon-color: luna-yellow-hover
+  $pressed:
+    background-color: luna-yellow-bg-pressed
+    border-color: luna-yellow-pressed
+    color: luna-text-pressed
+    icon-color: luna-yellow-pressed
+    text-offset: 0sp 0sp
+    icon-offset: 0sp 0sp
+  $disabled:
+    background-color: luna-bg-disabled
+    border-color: luna-border-disabled
+    color: luna-text-disabled
+    icon-color: luna-text-disabled
+  $focus:
+    border-color: luna-border-focus
+    color: luna-yellow-idle
+  $on:
+    background-color: luna-yellow-bg-selected
+    border-color: luna-yellow-active
+    color: luna-yellow-active
+    icon-color: luna-yellow-active
+  $search:
+    border-color: luna-red-idle
+    color: luna-red-idle
+
+LunaTableHeaderColumn < LunaTabBarButton
+  __class: UITableHeaderColumn
+  focusable: false
+  background-color: luna-blue-bg
+  color: luna-yellow-idle
+  border-color: luna-yellow-border
+  @custom-state sortasc false
+  @custom-state sortdesc false
+
+LunaDataTable < Panel
+  __class: UITable
+  padding: 1sp
+  background-color: luna-bg-container
+  border-width: 1sp
+  border-color: luna-border-idle
+  layout: verticalBox
+    align: top
+
+LunaDataTableData < LunaScrollArea
+  margin-top: 26sp
+  auto-focus: none
+  padding-left: 1sp
+  padding-right: 1sp
+  layout: verticalBox
+    align: top
+
+LunaDataTableRow < UITableRow.luna-tooltip
+  height: 20sp
+  text-wrap: true
+  focusable: true
+  background-color: luna-bg-container
+  color: luna-text-input
+  border-width-bottom: 1sp
+  border-color-bottom: #ffffff1a
+  layout: horizontalBox
+    align: left
+
+  $alternate:
+    background-color: luna-bg-row-stripe
+
+  $hover !focus:
+    background-color: luna-bg-hover
+
+  $focus:
+    background-color: luna-bg-row-selected
+    color: luna-yellow-idle
+
+LunaDataTableColumn < UIButton
+  text-padding-left: 10sp
+  text-padding-right: 4sp
+  font-size: 0.8em
+  focusable: false
+  text-align: left
+  background-color: alpha
+  border-width-left: 1sp
+  border-color-left: #ffffff33
+  color: luna-text-input
+
+LunaDataTableNumberColumn < LunaDataTableColumn
+  text-align: center
+
+LunaDataTableFirstColumn < LunaDataTableColumn
+  border-width-left: 0
+
+LunaDataTableHeaderRow < Label
+  height: 24sp
+  font-size: 0.8em
+  color: luna-text-idle
+  focusable: false
+  background-color: luna-blue-bg
+  layout: horizontalBox
+    align: left
+
+LunaDataTableHeaderLastColumn < LunaTableHeaderColumn
+  text-padding-right: 20sp
+  font-size: 0.8em
+  icon-source:
+  icon-align: right
+  icon-offset: -6sp 0sp
+  $pressed:
+    background-color: luna-blue-bg
+    border-color: luna-yellow-border
+    color: luna-yellow-idle
+    icon-color: luna-yellow-idle
+    icon-offset: -6sp 0sp
+  $sortasc:
+    icon-source: @FontAwesome-flat-14px-xf0d8
+  $sortdesc:
+    icon-source: @FontAwesome-flat-14px-xf0d7
+
+LunaDataTableHeaderColumn < LunaDataTableHeaderLastColumn
+  border-width-right: 0
+
+LunaVirtualDataTable < LunaDataTable
+
+LunaVirtualDataTableHeaderRow < LunaDataTableHeaderRow
+
+LunaVirtualDataTableHeaderColumn < LunaDataTableHeaderColumn
+
+LunaVirtualDataTableData < LunaDataTableData
+  ensure-child-visible: false
+  layout: verticalBox
+    spacing: 0
+
+LunaVirtualDataTableSpacer < UIWidget
+  height: 0
+  focusable: false
+  phantom: true
+
+LunaVirtualDataTableRow < LunaDataTableRow
+  @custom-state virtualeven false
+
+  $alternate !hover !focus:
+    background-color: luna-bg-container
+
+  $virtualeven !hover !focus:
+    background-color: luna-bg-row-stripe
+
+  $checked:
+    background-color: luna-bg-row-selected
+    color: luna-yellow-idle
+
+LunaVirtualDataTableColumn < LunaDataTableColumn
+  @custom-state numeric false
+
+  $numeric:
+    text-align: center
+
+LunaVirtualDataTableFirstColumn < LunaVirtualDataTableColumn
+  border-width-left: 0
+
+  $numeric:
+    text-align: left
+
+LunaInputBoxLabel < LunaWhiteLabel
+  text-wrap: true
+  text-vertical-auto-resize: true
+  text-align: left
+  font-size: 14sp
+  font-style: bold
+
+LunaInputBoxLineEdit < LunaLineEdit
+  text-offset: 8sp 0sp
+
+LunaInputBoxTextEdit < LunaTextEdit
+  multiline: true
+  text-wrap: true
+  text-offset: 8sp 6sp
+
+LunaInputBoxCheckBox < LunaCheckBox
+  height: 24sp
+  minimum-width: 24sp
+  text-horizontal-auto-resize: true
+
+LunaInputBoxComboBox < LunaComboBox
+
+LunaInputBoxComboBoxPopupMenu < LunaPopupMenu
+
+LunaInputBoxComboBoxPopupMenuButton < LunaPopupMenuButton
+
+LunaInputBoxButton < LunaButton
+  width: 90sp
+  height: 30sp
+  margin-left: 10sp
+  font-auto-resize: true
+
+LunaInputBoxButtonsPanel < UIWidget
+  height: 40sp
+  margin-top: 4sp
+  focusable: false
+  background-color: alpha
+  border-width: 0sp
+  layout: horizontalBox
+    align: bottom
+    spacing: 15sp
+
+LunaInputBox < LunaWindow
+  __class: UIInputBox
+  opacity: 1
+  width: 400sp
+  anchors.centerIn: parent
+  padding: 30sp 20sp 20sp 20sp
+  text-align: top
+  text-offset: 0sp 8sp
+  font-style: bold
+  font-size: 16sp
+  color: luna-yellow-idle
+  layout: verticalBox
+    fit-children: true
+    spacing: 10sp
+
+  LunaHorizontalDivider
+    margin-top: 10sp
+    margin-bottom: 5sp
+
+LunaMessageBox < UIWindow
+  __class: UIMessageBox
+  size: 475sp 1px
+  anchors.centerIn: parent
+  padding: 20sp
+  background-color: luna-bg-window
+  background-expanded: true
+  border-width: 1sp
+  border-color: luna-border-idle
+  image-source:
+  icon-color: luna-yellow-idle
+  icon-align: topLeft
+  icon-offset: 20sp 20sp
+  buttons-widget: buttonsPanel
+  description-widget: description
+  opacity: 1e-2
+  enabled: false
+  visible: true
+  phantom: false
+  @transition opacity: 0.4s cubic ease-out
+  $on:
+    enabled: true
+    opacity: 1
+  layout: anchor
+    fit-vertical-children: true
+
+  LunaTitleLabel
+    id: title
+    !text: tr('Confirmation')
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    font-size: 18sp
+    phantom: true
+
+  LunaWhiteLabel
+    id: description
+    anchors.top: title.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 12sp
+    font-size: 16sp
+    text-align: top
+    text-wrap: true
+    text-vertical-auto-resize: true
+    phantom: true
+
+  Panel
+    id: buttonsPanel
+    height: 36sp
+    anchors.top: description.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 20sp
+    layout: horizontalBox
+      align: center
+      spacing: 15sp
+
+LunaMessageBoxButtonBase < UIButton
+  font-size: 15sp
+  text-align: center
+  minimum-width: 140sp
+  height: 36sp
+  text-horizontal-auto-resize: true
+  border-width: 0sp
+  border-color: alpha
+  image-source:
+  opacity: 1
+
+LunaMessageBoxButtonMain < LunaMessageBoxButtonBase
+  id: yesButton
+  background-color: luna-yellow-bg
+  color: luna-yellow-idle
+  icon-color: luna-yellow-idle
+  border-width: 1sp
+  border-color: luna-yellow-border
+  @transition background-color: 0.25s cubic ease-out
+  @transition color: 0.2s cubic ease-out
+  @transition icon-color: 0.2s cubic ease-out
+  @transition border-color: 0.25s cubic ease-out
+  $hover:
+    background-color: luna-yellow-bg-hover
+    color: luna-yellow-hover
+    icon-color: luna-yellow-hover
+    border-color: luna-yellow-border
+  $pressed:
+    background-color: luna-yellow-bg-pressed
+  $disabled:
+    background-color: luna-bg-row
+    border-color: luna-border-idle
+    border-width: 1sp
+    color: luna-text-muted
+    icon-color: luna-text-muted
+    opacity: 0.8
+
+LunaMessageBoxButton < LunaMessageBoxButtonBase
+  id: noButton
+  background-color: luna-red-bg
+  color: luna-text-hover
+  icon-color: luna-text-hover
+  border-width: 0sp
+  @transition background-color: 0.4s cubic ease-out
+  $hover:
+    background-color: luna-red-bg-hover
+    icon-color: luna-text-pressed
+  $pressed:
+    background-color: luna-red-bg-pressed
+    icon-color: luna-text-pressed
+  $disabled:
+    background-color: luna-bg-row
+    color: luna-text-muted
+    icon-color: luna-text-muted
+    opacity: 0.8
+
+LunaHtml < UIHtml.luna-tooltip
+  font-size: 16sp
+  text-wrap: true
+  color: luna-html-text
+  background-color: alpha
+  border-width: 0sp
+  border-color: alpha
+  image-source:
+  css: |
+    html {
+      display: block;
+      height:100%;
+      width:100%;
+      position: relative;
+      color: #c8caca;
+    }
+
+    head {
+      display: none
+    }
+
+    meta {
+      display: none
+    }
+
+    title {
+      display: none
+    }
+
+    link {
+      display: none
+    }
+
+    style {
+      display: none
+    }
+
+    script {
+      display: none
+    }
+
+    body {
+      display:block;
+      margin:8px;
+      height:100%;
+      width:100%;
+    }
+
+    p {
+      display:block;
+      margin-top:1em;
+      margin-bottom:1em;
+    }
+
+    b, strong {
+      display:inline;
+    }
+
+    i, em {
+      display:inline;
+      font-style:italic;
+    }
+
+    center {
+      text-align:center;
+      display:block;
+    }
+
+    a:link {
+      text-decoration: underline;
+      color: #dba109;
+      cursor: hand;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6, div {
+      display:block;
+    }
+
+    h1 {
+      font-weight:bold;
+      margin-top:0.67em;
+      margin-bottom:0.67em;
+      font-size: 1.8em;
+    }
+
+    h2 {
+      font-weight:bold;
+      margin-top:0.83em;
+      font-size: 1.5em;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    h3 {
+      font-weight:bold;
+      margin-top:1em;
+      margin-bottom:1em;
+      font-size:1.17em;
+    }
+
+    h4 {
+      font-weight:bold;
+    }
+
+    h5 {
+      font-weight:bold;
+      margin-top:1.67em;
+      margin-bottom:1.67em;
+      font-size:.83em;
+    }
+
+    h6 {
+      font-weight:bold;
+      margin-top:2.33em;
+      margin-bottom:2.33em;
+      font-size:.67em;
+    }
+
+    br {
+      display:inline-block;
+    }
+
+    br[clear="all"]
+    {
+      clear:both;
+    }
+
+    br[clear="left"]
+    {
+      clear:left;
+    }
+
+    br[clear="right"]
+    {
+      clear:right;
+    }
+
+    span {
+      display:inline
+    }
+
+    img {
+      display: inline-block;
+    }
+
+    img[align="right"]
+    {
+      float: right;
+    }
+
+    img[align="left"]
+    {
+      float: left;
+    }
+
+    hr {
+        display: block;
+        margin-top: 0.5em;
+        margin-bottom: 0.5em;
+        margin-left: auto;
+        margin-right: auto;
+        border-style: inset;
+        border-width: 1px
+    }
+
+    table {
+      display: table;
+      border-collapse: separate;
+      border-spacing: 2px;
+      border-top-color:gray;
+      border-left-color:gray;
+      border-bottom-color:black;
+      border-right-color:black;
+    }
+
+    tbody, tfoot, thead {
+      display:table-row-group;
+      vertical-align:middle;
+    }
+
+    tr {
+      display: table-row;
+      vertical-align: inherit;
+      border-color: inherit;
+    }
+
+    td, th {
+      display: table-cell;
+      vertical-align: inherit;
+      border-width:1px;
+      padding:1px;
+    }
+
+    table[border] {
+      border-style:solid;
+    }
+
+    table[border|=0] {
+      border-style:none;
+    }
+
+    table[border] td, table[border] th {
+      border-style:solid;
+      border-top-color:black;
+      border-left-color:black;
+      border-bottom-color:gray;
+      border-right-color:gray;
+    }
+
+    table[border|=0] td, table[border|=0] th {
+      border-style:none;
+    }
+
+    caption {
+      display: table-caption;
+    }
+
+    td[nowrap], th[nowrap] {
+      white-space:nowrap;
+    }
+
+    tt, code, kbd, samp {
+      font-family: monospace
+    }
+
+    pre, xmp, plaintext, listing {
+      display: block;
+      font-style: mono;
+      white-space: pre;
+      margin: 1em 0
+    }
+
+    ul, menu, dir {
+      display: block;
+      list-style-type: disc;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 40px
+    }
+
+    ol {
+      display: block;
+      list-style-type: decimal;
+      margin-top: 1em;
+      margin-bottom: 1em;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 40px
+    }
+
+    li {
+      display: list-item;
+    }
+
+    ul ul, ol ul {
+      list-style-type: circle;
+    }
+
+    ol ol ul, ol ul ul, ul ol ul, ul ul ul {
+      list-style-type: square;
+    }
+
+    dd {
+      display: block;
+      margin-left: 40px;
+    }
+
+    dl {
+      display: block;
+      margin-top: 1em;
+      margin-bottom: 1em;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    dt {
+      display: block;
+    }
+
+    ol ul, ul ol, ul ul, ol ol {
+      margin-top: 0;
+      margin-bottom: 0
+    }
+
+    blockquote {
+      display: block;
+      margin-top: 1em;
+      margin-bottom: 1em;
+      padding-left: 40px;
+      font-style:italic;
+      border-left: 4px solid #2a2e33;
+      background-color: #1b1d1f;
+    }
+
+    code {
+      display: block;
+      padding: 0.2em;
+      margin: 0.3em 0;
+      font-style:mono;
+      background-color: #1b1d1f;
+      white-space: pre;
+    }
+
+    ins {
+      text-decoration: underline;
+      color: #dba109;
+    }
+
+    del {
+      text-decoration: line-through;
+      color: #e74c3c;
+    }
+
+    img {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    form {
+      display: block;
+      margin-top: 0em;
+    }
+
+    option {
+      display: none;
+    }
+
+    input, textarea, keygen, select, button, isindex {
+      margin: 0em;
+      color: initial;
+      line-height: normal;
+      text-transform: none;
+      text-indent: 0;
+      text-shadow: none;
+      display: inline-block;
+    }
+    input[type="hidden"] {
+      display: none;
+    }
+
+    article, aside, footer, header, hgroup, nav, section
+    {
+      display: block;
+    }
+
+LunaTableHtml < LunaHtml
+  css: |
+    html {
+      display: block;
+      height:100%;
+      width:100%;
+      position: relative;
+      color: #c8caca;
+    }
