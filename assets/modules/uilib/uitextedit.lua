@@ -215,10 +215,8 @@ function UITextEdit:setupPlaceholder(styleName, text)
 		self.placeholder = self:getStyler():createWidget(styleName, self)
 	else
 		self.placeholder = self:getStyler():createWidget("Placeholder", self)
+		self.placeholder.inheritsFont = true
 
-		self.placeholder:setFontFamily(self:getFontFamily())
-		self.placeholder:setFontStyle(self:getFontStyle())
-		self.placeholder:setFontSize(self:getFontSize())
 		self.placeholder:setColor(OTMLNode.toTable(self:getStyle()).color or "white")
 	end
 
@@ -228,12 +226,32 @@ function UITextEdit:setupPlaceholder(styleName, text)
 
 	self.placeholder:setText(text)
 	self.placeholder:setTextAlign(self:getTextAlign())
-	self.placeholder:setTextOffset(self:getTextOffset())
 	self.placeholder:setTextWrap(self:hasTextWrap())
-	self.placeholder:setTextPaddingTop(self:getTextPaddingTop())
-	self.placeholder:setTextPaddingLeft(self:getTextPaddingLeft())
+	self:updatePlaceholderStyle()
 	self.placeholder:setVisible(self:getText():len() == 0)
 	connect(self, "onTextChange", function(self, text)
 		self.placeholder:setVisible(text:len() == 0)
 	end)
+end
+
+function UITextEdit:updatePlaceholderStyle()
+	local placeholder = self.placeholder
+
+	if placeholder.inheritsFont then
+		placeholder:setFontFamily(self:getFontFamily())
+		placeholder:setFontStyle(self:getFontStyle())
+		placeholder:setFontSize(self:getFontSize())
+	end
+
+	placeholder:setTextOffset(self:getTextOffset())
+	placeholder:setTextPaddingTop(self:getTextPaddingTop())
+	placeholder:setTextPaddingLeft(self:getTextPaddingLeft())
+end
+
+function UITextEdit:onScaleChange()
+	UIWidget.onScaleChange(self)
+
+	if self.placeholder then
+		self:updatePlaceholderStyle()
+	end
 end

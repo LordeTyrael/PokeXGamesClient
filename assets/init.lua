@@ -278,6 +278,7 @@ local function load()
 
 	if modules.diagnostic and g_ui.showItemCollisionBox then
 		g_ui.showItemCollisionBox(1510, "#ffff00bb")
+		g_ui.showItemCollisionBox(68578, "#ffff00bb")
 	end
 
 	if g_resources.fileExists("/pokeconf") then
@@ -328,9 +329,9 @@ function globalInit()
 	g_init.loadSettings()
 
 	local initOptions = {
+		windowStarsMaximized = true,
 		windowProcessMouseFocusClick = true,
-		windowDynamicResolution = false,
-		windowStarsMaximized = true
+		windowDynamicResolution = false
 	}
 
 	g_init.init(load, run, initOptions)

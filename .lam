@@ -2,8 +2,8 @@ indexname: pxgmeclient
 assets:
   -
     path: /assets/appbuild.krev
-    hash: bdda6b5eef04ae66534f3686b52636ce80667e95
-    time: 1797422422
+    hash: 6e01680e95aafeaeff2be3cdd3d70784bee02058
+    time: 1797508820
   -
     path: /assets/appicon.kpng
     hash: 1c32be9955d3f73f14f687796fbe635688d677ad
@@ -19038,12 +19038,12 @@ assets:
     time: 1796473314
   -
     path: /assets/init.klua
-    hash: 0039fa7caabef630c6cb58c9c327ca46517c3c53
-    time: 1797422423
+    hash: 94b17398313f836b65ba97b61fe1f62d69d9f53e
+    time: 1797508820
   -
     path: /assets/init.klua32
-    hash: cacc53174f4aa0f15d1a4b95f2044ba69e9615d2
-    time: 1797422423
+    hash: 92ac5e02f2451846c48f5fb13375f9e797d9ee6c
+    time: 1797508820
   -
     path: /assets/initlib.klua
     hash: 162690c7af9faea01f148b2b65ee8889ebb4b8f4
@@ -19054,12 +19054,12 @@ assets:
     time: 1796473314
   -
     path: /assets/locales/context.klua
-    hash: 61ca5856d7ee0e5cb4612bec8e43d8d657a5ac22
-    time: 1797422423
+    hash: 875b0a7fe88d578141bada8b402069cbcc8d07d0
+    time: 1797508820
   -
     path: /assets/locales/context.klua32
-    hash: 3b9c11e386d15165ca8140cdc665e7686d4198d6
-    time: 1797422423
+    hash: 5293198aaf1f5d74d06ea4aa84917655104ccfe3
+    time: 1797508820
   -
     path: /assets/locales/en-us.klua
     hash: 8db124f23889cfac9a36e6da2d61d8d069010460
@@ -22485,6 +22485,10 @@ assets:
     hash: da5efbd3e881653eaec606b9d2925da649543bf7
     time: 1797422423
   -
+    path: /assets/modules/game_hints/images/xmas_2026_balloon.kpng
+    hash: 348861598d6836e3df77cad0bab2e8909e8efab1
+    time: 1797508820
+  -
     path: /assets/modules/game_hints/images/xmas_2026_cake.kpng
     hash: f13373cb297e465fdef5779ba172ccc54cdf834d
     time: 1797422423
@@ -23001,10 +23005,6 @@ assets:
     hash: a87e6abe4325036a796c2d2b03d37c681aaebf8e
     time: 1796473337
   -
-    path: /assets/modules/game_join_dungeon/images/christmas_granbull.kpng
-    hash: dfa1085a7f5a2b80fb439ad17b7be1349d4b91fb
-    time: 1797422423
-  -
     path: /assets/modules/game_join_dungeon/images/corrupted_lunatone.kpng
     hash: d064e44019a59bac021a8be8241fbb8fc076ab94
     time: 1796473337
@@ -23452,6 +23452,10 @@ assets:
     path: /assets/modules/game_join_dungeon/images/pokemon_band.kpng
     hash: a98b3eae32a00724b53bd36eb7f3706cbeafa955
     time: 1796473338
+  -
+    path: /assets/modules/game_join_dungeon/images/police_granbull.kpng
+    hash: 3a3b57c9f9aa157582d37f56d35b320d09b0a5bf
+    time: 1797508820
   -
     path: /assets/modules/game_join_dungeon/images/queen_altaria.kpng
     hash: 6fc7a810b629617d2d80bec36a4641edc4d35a8d
@@ -30406,12 +30410,12 @@ assets:
     time: 1796992268
   -
     path: /assets/modules/uilib/uitextedit.klua
-    hash: 24a044269e58338454200eaa6517497dedc03e24
-    time: 1777987872
+    hash: 70bde792993670fc0e304c778fea38fc6b30f9bf
+    time: 1797508820
   -
     path: /assets/modules/uilib/uitextedit.klua32
-    hash: a590bb6f2b123e0c70c0532727609c070b5d2fbe
-    time: 1777987874
+    hash: 6dbe6fe4c52d33dd8d4bdbc9ef2ae02f148c5f0b
+    time: 1797508820
   -
     path: /assets/modules/uilib/uitooltip.klua
     hash: 6fb3b2716a46b1485ab3569d543db71173c8644e
@@ -35462,12 +35466,12 @@ assets:
     time: 1718905732
   -
     path: /pxgme-linux
-    hash: 8d91bf34427ed54d15bc59d862beeb1a0f271fe3
-    time: 1797422426
+    hash: 06494de94fef65c6cf06e89d2f85ce0db6cace1e
+    time: 1797508821
   -
     path: /pxgme.exe
-    hash: e523ae49c17761452513f66963aab4cdf8688628
-    time: 1797422428
+    hash: a583d0bcf7728a466440bdec7685848057682342
+    time: 1797508822
   -
     path: /win32/d3dcompiler_47.dll
     hash: 76012f31db8618624bc8b563698b2669365e49cb
@@ -35482,7 +35486,7 @@ assets:
     time: 1669742896
   -
     path: /win32/pxgme32.exe
-    hash: 2664666987b294fcd9ae406bb8f1730898c94455
-    time: 1797422431
-hash: 15fe4d4585300b6c82ea3c9d62fe0b79315e935a
-date: 1797417106
+    hash: 220fd6e6cd7f3230d3242057c2f6f07acc7bdc94
+    time: 1797508823
+hash: 17ebf67caf7d9f4b8af85bfb24487b8cff20758d
+date: 1797503538
