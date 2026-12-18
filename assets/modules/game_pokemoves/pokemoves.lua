@@ -3,9 +3,10 @@
 local p_flipConditionsPosition, p_isTrackingMouse
 local p_legacy = false
 local p_hotkeyList = {}
-local p_lastActiveUseItem, p_lastClickedUseItem, p_lastDroppedPokeballSlotItem, s_horizontal, s_labelType, s_isLockedPosition, s_detailsDisplay, s_showOrder, s_showPassives, s_showTooltips, s_mergedWith
+local p_lastActiveUseItem, p_lastClickedUseItem, p_lastDroppedPokeballSlotItem, p_lastFightMode, s_horizontal, s_labelType, s_isLockedPosition, s_detailsDisplay, s_showOrder, s_showPassives, s_showTooltips, s_mergedWith
 local s_movesOrder = {}
 local s_lockedMoves = {}
+local s_disabledMoveNotifications = {}
 
 function init()
 	e_styler = g_styler:fork("pokemoves")
@@ -32,6 +33,7 @@ function init()
 	e_guarder:connect(g_game, "onGameStart", online)
 	e_guarder:connect(g_game, "onGameEnd", offline)
 	e_guarder:connect(g_game, "onGameOwnSummon", onGameOwnSummon)
+	e_guarder:connect(g_game, "onFightModeChange", onFightModeChange)
 	e_guarder:connect(g_game, "onPokemonMovesInfo", onPokemonMovesInfo)
 	e_guarder:connect(g_game, "onPokemonMovesCooldown", onPokemonMovesCooldown)
 	e_guarder:connect(g_game, "onPokemonMovesClear", onPokemonMovesClear)
@@ -70,6 +72,7 @@ function init()
 	if g_game.isOnline() and g_localPlayer.pokemonMoves then
 		loadMovesOrder()
 		loadLockedMoves()
+		loadDisabledMoveNotifications()
 		onPokemonMovesInfo(g_localPlayer.pokemonMoves, g_localPlayer.pokemonName)
 	end
 end
@@ -133,10 +136,13 @@ function online()
 	migratePokemoves()
 	loadMovesOrder()
 	loadLockedMoves()
+	loadDisabledMoveNotifications()
 	onPokemonMovesClear(true)
 end
 
 function offline()
+	p_lastFightMode = nil
+
 	if not table.empty(s_movesOrder) then
 		g_settings.set("moves-order-" .. g_account:getSettingsHash(), s_movesOrder)
 	else
@@ -149,6 +155,12 @@ function offline()
 		g_settings.remove("locked-moves-" .. g_account:getSettingsHash())
 	end
 
+	if not table.empty(s_disabledMoveNotifications) then
+		g_settings.set("disabled-move-notifications-" .. g_account:getSettingsHash(), s_disabledMoveNotifications)
+	else
+		g_settings.remove("disabled-move-notifications-" .. g_account:getSettingsHash())
+	end
+
 	e_guarderEvents:releaseAll()
 end
 
@@ -158,6 +170,23 @@ end
 
 function loadLockedMoves()
 	s_lockedMoves = g_settings.getTable("locked-moves-" .. g_account:getSettingsHash()) or {}
+end
+
+function loadDisabledMoveNotifications()
+	s_disabledMoveNotifications = g_settings.getTable("disabled-move-notifications-" .. g_account:getSettingsHash()) or {}
+end
+
+function isMoveNotificationDisabled(moveName)
+	local disabledMoves = s_disabledMoveNotifications[g_localPlayer.pokemonName]
+
+	return disabledMoves and disabledMoves[moveName]
+end
+
+function setMoveNotificationDisabled(pokemonName, moveName, disabled)
+	local disabledMoves = s_disabledMoveNotifications[pokemonName] or {}
+
+	disabledMoves[moveName] = disabled or nil
+	s_disabledMoveNotifications[pokemonName] = not table.empty(disabledMoves) and disabledMoves or nil
 end
 
 function loadMove(move, movesOrder, pushBack)
@@ -1254,29 +1283,37 @@ function onLegacyInterfaceChange(legacy)
 end
 
 function onClickMoveItem(self, mousePos, mouseButton)
-	if self:isPassive() then
-		return
-	end
-
 	if mouseButton == MouseButton.Right then
 		local menu = e_styler:createWidget("PopupMenu")
 		local isLocked = self:isLocked()
 		local moveName = self.name
 		local pokemonName = g_localPlayer.pokemonName
 
-		if isLocked then
-			menu:addOption(tr("Unlock the use of this move"), function()
-				self:setIsLocked(false)
+		if not self:isPassive() then
+			if isLocked then
+				menu:addOption(tr("Unlock the use of this move"), function()
+					self:setIsLocked(false)
 
-				s_lockedMoves[pokemonName] = s_lockedMoves[pokemonName] or {}
-				s_lockedMoves[pokemonName][moveName] = nil
+					s_lockedMoves[pokemonName] = s_lockedMoves[pokemonName] or {}
+					s_lockedMoves[pokemonName][moveName] = nil
+				end)
+			else
+				menu:addOption(tr("Lock the use of this move"), function()
+					self:setIsLocked(true)
+
+					s_lockedMoves[pokemonName] = s_lockedMoves[pokemonName] or {}
+					s_lockedMoves[pokemonName][moveName] = true
+				end)
+			end
+		end
+
+		if isMoveNotificationDisabled(moveName) then
+			menu:addOption(tr("Enable cooldown notification"), function()
+				setMoveNotificationDisabled(pokemonName, moveName, false)
 			end)
 		else
-			menu:addOption(tr("Lock the use of this move"), function()
-				self:setIsLocked(true)
-
-				s_lockedMoves[pokemonName] = s_lockedMoves[pokemonName] or {}
-				s_lockedMoves[pokemonName][moveName] = true
+			menu:addOption(tr("Disable cooldown notification"), function()
+				setMoveNotificationDisabled(pokemonName, moveName, true)
 			end)
 		end
 
@@ -1284,12 +1321,12 @@ function onClickMoveItem(self, mousePos, mouseButton)
 	end
 end
 
-function canDisplayMoveCooldownReady()
-	if s_movesCooldownNotificationType == CooldownDisplay.Always then
+function canDisplayNotification(displayType)
+	if displayType == CooldownDisplay.Always then
 		return true
 	end
 
-	if s_movesCooldownNotificationType == CooldownDisplay.Pokeview then
+	if displayType == CooldownDisplay.Pokeview then
 		local controllingCreature = g_game.getControllingCreature()
 
 		if controllingCreature and controllingCreature.isOwnSummon then
@@ -1300,13 +1337,31 @@ function canDisplayMoveCooldownReady()
 	return false
 end
 
+function onFightModeChange(fightMode)
+	local lastFightMode = p_lastFightMode
+
+	p_lastFightMode = fightMode
+
+	if not lastFightMode or lastFightMode == fightMode then
+		return
+	end
+
+	if not canDisplayNotification(s_fightModeNotificationType) then
+		return
+	end
+
+	local name = fightMode == FightModes.FightDefensive and tr("Defensive") or tr("Offensive")
+
+	modules.game_actionbar.addScreenCooldownReady(nil, name, "", modules.game_actionbar.CooldownReadySound.BattleMode, FightModeIcons[fightMode])
+end
+
 function onMoveCooldownReady(self, widget)
-	if not canDisplayMoveCooldownReady() then
+	if not canDisplayNotification(s_movesCooldownNotificationType) or isMoveNotificationDisabled(widget.move.name) then
 		return
 	end
 
 	local itemId = widget.move.activeItem
 	local name = widget.move.name
 
-	modules.game_actionbar.addScreenCooldownReady(itemId, name, widget:getHotkeyText())
+	modules.game_actionbar.addScreenCooldownReady(itemId, name, widget:getHotkeyText(), modules.game_actionbar.CooldownReadySound.Move)
 end

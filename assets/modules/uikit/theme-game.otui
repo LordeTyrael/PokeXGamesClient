@@ -531,11 +531,26 @@ CooldownReadyWidget < Panel
   anchors.horizontalCenter: parent.horizontalCenter
   layout: anchor
     fit-children: true
+  @forward-state checked
 
   PlainItem
     id: item
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
+    visible: true
+
+    $checked:
+      visible: false
+
+  UIWidget
+    id: icon
+    anchors.fill: item
+    icon-size: 20sp 20sp
+    icon-clip: 0 20 20 20
+    visible: false
+
+    $checked:
+      visible: true
 
   Label
     id: hotkey

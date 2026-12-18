@@ -11,18 +11,11 @@ CooldownReadyPanel < Panel
   layout: anchor
     fit-children: true
 
-  ResizableLabel
-    id: text
-    !text: tr('Cooldown Ready')
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    font-style: rounded
-
   Panel
     id: cooldowns
     height: 100sp
     minimum-width: 1
-    anchors.top: prev.bottom
+    anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     padding-top: 30sp
     layout: anchor

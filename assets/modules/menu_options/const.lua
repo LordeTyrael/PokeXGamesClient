@@ -128,10 +128,10 @@ e_settingsGraphics = {
 		end
 	},
 	{
-		key = "windowResolution",
-		hiddenOnMobile = true,
 		default = "Auto Detect",
 		type = "combobox",
+		hiddenOnMobile = true,
+		key = "windowResolution",
 		text = tr("Display size"),
 		tooltip = tr("The window display size"),
 		dependencies = {
@@ -245,11 +245,11 @@ e_settingsGraphics = {
 		end
 	},
 	{
+		maximum = 241,
 		minimum = 10,
-		key = "maxFps",
 		default = 241,
 		type = "slider",
-		maximum = 241,
+		key = "maxFps",
 		text = tr("Maximum frame rate"),
 		tooltip = tr("Limits the maximum FPS.\nRecommended: 60."),
 		showValue = function(v)
@@ -272,11 +272,11 @@ e_settingsGraphics = {
 		end
 	},
 	{
-		key = "graphicsDriver",
 		mustRestart = true,
-		hiddenOnMobile = true,
 		default = "Auto Detect",
 		type = "combobox",
+		hiddenOnMobile = true,
+		key = "graphicsDriver",
 		text = tr("Graphics driver"),
 		tooltip = tr("The graphical engine used to draw the game screen.\nRecommended: OpenGL 2"),
 		values = function()
@@ -366,15 +366,15 @@ e_settingsAudio = {
 		text = tr("General")
 	},
 	{
-		default = false,
 		hiddenOnMobile = true,
 		key = "muteAudioWhenMinimized",
+		default = false,
 		type = "checkbox",
 		text = tr("Mute audio when out of focus")
 	},
 	{
-		default = false,
 		key = "muteStartupMusic",
+		default = false,
 		type = "checkbox",
 		text = tr("Mute lobby music"),
 		callback = function(v)
@@ -384,15 +384,21 @@ e_settingsAudio = {
 		end
 	},
 	{
+		type = "checkbox",
+		key = "muteCooldownReady",
+		default = false,
+		text = tr("Mute on-screen notifications")
+	},
+	{
 		text = tr("Volume")
 	},
 	{
+		showValue = "%d%%",
+		maximum = 100,
 		minimum = 0,
 		default = 50,
-		showValue = "%d%%",
 		key = "masterVolume",
 		type = "slider",
-		maximum = 100,
 		text = tr("Master___volume"),
 		callback = function(v)
 			g_sounds.setAudioEnabled(v > 0)
@@ -401,12 +407,12 @@ e_settingsAudio = {
 		end
 	},
 	{
+		showValue = "%d%%",
+		maximum = 100,
 		minimum = 0,
 		default = 100,
-		showValue = "%d%%",
 		key = "musicVolume",
 		type = "slider",
-		maximum = 100,
 		text = tr("Music"),
 		callback = function(v)
 			g_sounds.setChannelVolume(0, v / 100)
@@ -414,24 +420,24 @@ e_settingsAudio = {
 		end
 	},
 	{
+		showValue = "%d%%",
+		maximum = 100,
 		minimum = 0,
 		default = 100,
-		showValue = "%d%%",
 		key = "environmentVolume",
 		type = "slider",
-		maximum = 100,
 		text = tr("Environment"),
 		callback = function(v)
 			g_sounds.setChannelVolume(1, v / 100)
 		end
 	},
 	{
+		showValue = "%d%%",
+		maximum = 100,
 		minimum = 0,
 		default = 100,
-		showValue = "%d%%",
 		key = "interfaceVolume",
 		type = "slider",
-		maximum = 100,
 		text = tr("Interface"),
 		callback = function(v)
 			g_sounds.setInterfaceVolume(v / 100)
@@ -440,9 +446,9 @@ e_settingsAudio = {
 }
 e_settingsInterface = {
 	{
-		default = "Auto Detect",
-		mustRestart = true,
 		key = "language",
+		mustRestart = true,
+		default = "Auto Detect",
 		type = "combobox",
 		text = tr("Language"),
 		values = {
@@ -486,9 +492,9 @@ e_settingsInterface = {
 		end
 	},
 	{
-		default = 3,
-		mustRestart = true,
 		key = "fontScale",
+		mustRestart = true,
+		default = 3,
 		type = "combobox",
 		text = tr("Font scale"),
 		values = {
@@ -515,9 +521,9 @@ e_settingsInterface = {
 		}
 	},
 	{
-		default = 3,
-		mustRestart = true,
 		key = "interfaceScale",
+		mustRestart = true,
+		default = 3,
 		type = "combobox",
 		text = tr("Interface scale"),
 		values = {

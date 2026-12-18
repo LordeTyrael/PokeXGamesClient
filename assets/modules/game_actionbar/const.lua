@@ -175,8 +175,8 @@ ConditionInfo = {
 		tooltip = tr("Dizzy")
 	},
 	{
-		parseInSeconds = true,
 		path = "hungry",
+		parseInSeconds = true,
 		tooltip = tr("Hungry")
 	},
 	{
@@ -248,8 +248,8 @@ ConditionInfo = {
 		tooltip = tr("Invulnerable")
 	},
 	[42] = {
-		showInQuestTracker = true,
 		path = "time",
+		showInQuestTracker = true,
 		stackById = true,
 		tooltip = tr("Time Remaining")
 	},
@@ -452,8 +452,8 @@ ConditionInfo = {
 		tooltip = tr("Paralyzed 2")
 	},
 	[30059549] = {
-		ignore = true,
 		path = "leech_seed_buff",
+		ignore = true,
 		tooltip = tr("Leechlife")
 	},
 	[33554432] = {
@@ -477,51 +477,56 @@ ConditionInfo = {
 		tooltip = tr("Strife")
 	},
 	[CONDITION_ITEM_CD] = {
-		parseInSeconds = true,
 		path = "condition_neutral",
+		parseInSeconds = true,
 		stackById = true
 	},
 	[CONDITION_ITEM_BUFF] = {
-		parseInSeconds = true,
 		path = "condition_buff",
+		parseInSeconds = true,
 		stackById = true
 	},
 	[CONDITION_ITEM_DEBUFF] = {
-		parseInSeconds = true,
 		path = "condition_debuff",
+		parseInSeconds = true,
 		stackById = true
 	}
 }
 HealthDisplay = {
+	Bar = 1,
 	Disabled = 0,
-	Icon = 2,
-	Bar = 1
+	Icon = 2
 }
 FishingDisplay = {
-	WhileFishing = 1,
+	Always = 2,
 	Disabled = 0,
-	Always = 2
+	WhileFishing = 1
 }
 StaminaDisplay = {
+	Bar = 1,
 	Disabled = 0,
-	Icon = 2,
-	Bar = 1
+	Icon = 2
 }
 EnergyDisplay = {
+	Bar = 1,
 	Disabled = 0,
-	Icon = 2,
-	Bar = 1
+	Icon = 2
 }
 CooldownReadyDisplayMode = {
-	Icon = 0,
-	IconAndName = 1
+	IconAndName = 1,
+	Icon = 0
+}
+CooldownReadySound = {
+	Move = "notification_07",
+	BattleMode = "notification_07",
+	Item = "notification_08"
 }
 COOLDOWN_END_TOLERANCE = 100
 e_settings = {
 	{
-		type = "slider",
-		key = "actions-visible",
 		showValue = "%d ",
+		key = "actions-visible",
+		type = "slider",
 		text = tr("Action slots per page"),
 		tooltip = tr("How many action slots should be displayed for each page.\nA new page is created when all action slots are being used."),
 		default = ACTION_SLOTS_DEFAULT,
@@ -532,8 +537,8 @@ e_settings = {
 		end
 	},
 	{
-		key = "actions-health-display",
 		type = "combobox",
+		key = "actions-health-display",
 		text = tr("Health display"),
 		default = HealthDisplay.Disabled,
 		values = {
@@ -555,8 +560,8 @@ e_settings = {
 		end
 	},
 	{
-		key = "actions-stamina-display",
 		type = "combobox",
+		key = "actions-stamina-display",
 		text = tr("Stamina display"),
 		default = StaminaDisplay.Disabled,
 		values = {
@@ -578,8 +583,8 @@ e_settings = {
 		end
 	},
 	{
-		key = "actions-blue-energy-display",
 		type = "combobox",
+		key = "actions-blue-energy-display",
 		text = tr("Blue Energy display"),
 		default = EnergyDisplay.Disabled,
 		values = {
@@ -601,8 +606,8 @@ e_settings = {
 		end
 	},
 	{
-		key = "actions-red-energy-display",
 		type = "combobox",
+		key = "actions-red-energy-display",
 		text = tr("Red Energy display"),
 		default = EnergyDisplay.Disabled,
 		values = {
@@ -624,8 +629,8 @@ e_settings = {
 		end
 	},
 	{
-		key = "actions-fishing-display",
 		type = "combobox",
+		key = "actions-fishing-display",
 		text = tr("Show fishing bar"),
 		tooltip = tr("When the fishing bar should be shown.\nIf the option \"While fishing\" is active, it'll hide automatically after %d seconds without fishing.", FISHING_BAR_DISPLAY_TIME / 1000),
 		default = FishingDisplay.WhileFishing,
@@ -648,18 +653,18 @@ e_settings = {
 		end
 	},
 	{
-		key = "actions-nw-display",
-		type = "checkbox",
 		default = false,
+		type = "checkbox",
+		key = "actions-nw-display",
 		text = tr("Show nightmare bar"),
 		callback = function(v)
 			onNightmareDisplayChange(toboolean(v))
 		end
 	},
 	{
-		key = "actions-show-bars-minimized",
-		type = "checkbox",
 		default = true,
+		type = "checkbox",
+		key = "actions-show-bars-minimized",
 		text = tr("Show the bars while minimized"),
 		tooltip = tr("Keeps bars visible while the action bar is minimized."),
 		callback = function(v)
@@ -667,8 +672,8 @@ e_settings = {
 		end
 	},
 	{
-		key = "cooldown-notification-mode",
 		type = "combobox",
+		key = "cooldown-notification-mode",
 		text = tr("Cooldown ready exhibition mode"),
 		default = CooldownReadyDisplayMode.IconAndName,
 		values = {

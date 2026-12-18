@@ -742,7 +742,7 @@ local context = {
 		"assets/modules/game_house/house_item_logs.lui:276"
 	},
 	["Action slots per page"] = {
-		"assets/modules/game_actionbar/const.lua:201"
+		"assets/modules/game_actionbar/const.lua:207"
 	},
 	Activate = {
 		"assets/modules/game_profile/bonus.lui:120",
@@ -1061,8 +1061,9 @@ local context = {
 		"assets/modules/menu_createaccount/menu_createaccount.lui:255"
 	},
 	Always = {
-		"assets/modules/game_actionbar/const.lua:278",
-		"assets/modules/game_pokemoves/const.lua:81"
+		"assets/modules/game_actionbar/const.lua:284",
+		"assets/modules/game_pokemoves/const.lua:86",
+		"assets/modules/game_pokemoves/const.lua:101"
 	},
 	["Always enabled"] = {
 		"assets/modules/game_minimap/mapconfs.lua:97"
@@ -1509,7 +1510,7 @@ local context = {
 		"assets/modules/menu_options/const.lua:112",
 		"assets/modules/menu_options/const.lua:232",
 		"assets/modules/menu_options/const.lua:242",
-		"assets/modules/menu_options/const.lua:352"
+		"assets/modules/menu_options/const.lua:358"
 	},
 	["Auto-Loot"] = {
 		"assets/modules/game_containers/container.lui:60"
@@ -1689,11 +1690,11 @@ local context = {
 		"assets/modules/game_actionbar/const.lua:121"
 	},
 	["Blue Energy"] = {
-		"assets/modules/game_actionbar/actionbar.lui:854",
+		"assets/modules/game_actionbar/actionbar.lui:847",
 		"assets/modules/game_join_dungeon/const.lua:68"
 	},
 	["Blue Energy display"] = {
-		"assets/modules/game_actionbar/const.lua:242"
+		"assets/modules/game_actionbar/const.lua:248"
 	},
 	["Blurs or darkens game screen to make the window more visible. Doesn't work with legacy interface."] = {
 		"assets/modules/menu_game/const.lua:233"
@@ -2126,7 +2127,7 @@ local context = {
 		"assets/modules/game_actionbar/actionbar.lua:1746"
 	},
 	["Change passives display"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:1008"
+		"assets/modules/game_pokemoves/pokemoves.lua:1036"
 	},
 	["Change password"] = {
 		"assets/modules/menu_characters/account.lua:78"
@@ -2643,9 +2644,6 @@ local context = {
 	Cooldown = {
 		"assets/modules/gameui/uimovepopup.lua:45"
 	},
-	["Cooldown Ready"] = {
-		"assets/modules/game_actionbar/actionbar.lui:16"
-	},
 	["Cooldown Reduction"] = {
 		"assets/modules/game_nightmare/widgets/nightmareStats.lui:152",
 		"assets/modules/game_actionbar/const.lua:138",
@@ -2653,7 +2651,7 @@ local context = {
 		"assets/modules/game_profile/general.lui:52"
 	},
 	["Cooldown ready exhibition mode"] = {
-		"assets/modules/game_actionbar/const.lua:305"
+		"assets/modules/game_actionbar/const.lua:311"
 	},
 	Cooldowns = {
 		"assets/modules/game_party/widgets/generalTab.lui:92"
@@ -3107,10 +3105,10 @@ local context = {
 		"assets/modules/game_hotkeys/profiles.lua:34",
 		"assets/modules/game_hotkeys/profiles.lua:75",
 		"assets/modules/game_customization/customization.lui:136",
-		"assets/modules/menu_options/const.lua:384",
-		"assets/modules/menu_options/const.lua:398",
+		"assets/modules/menu_options/const.lua:390",
+		"assets/modules/menu_options/const.lua:404",
 		"assets/modules/game_minimap/mapconfs.lua:96",
-		"assets/modules/game_pokemoves/const.lua:40",
+		"assets/modules/game_pokemoves/const.lua:45",
 		"assets/modules/game_pokemon/const.lua:125",
 		"assets/modules/game_look/const.lua:27",
 		"assets/modules/menu_game/const.lua:342",
@@ -3139,6 +3137,7 @@ local context = {
 	},
 	Defensive = {
 		"assets/modules/game_hotkeys/actions.lua:126",
+		"assets/modules/game_pokemoves/pokemoves.lua:1189",
 		"assets/modules/game_pokemon/pokemon.lui:101",
 		"assets/modules/game_pokemon/pokemon.lua:1016",
 		"assets/modules/game_pokemon_legacy/pokemon_legacy.lui:64"
@@ -3147,7 +3146,7 @@ local context = {
 		"assets/modules/gameui/gameactions.lua:32"
 	},
 	["Delay to display the moves details"] = {
-		"assets/modules/game_pokemoves/const.lua:33"
+		"assets/modules/game_pokemoves/const.lua:38"
 	},
 	["Delay to reduce the panel after a call"] = {
 		"assets/modules/game_pokemon/const.lua:119"
@@ -3224,7 +3223,7 @@ local context = {
 		"assets/modules/menu_streamstore/menu_streamstore.lui:796"
 	},
 	["Details display"] = {
-		"assets/modules/game_pokemoves/const.lua:32"
+		"assets/modules/game_pokemoves/const.lua:37"
 	},
 	["Detect when to use diagonal step based on the keys you are pressing"] = {
 		"assets/modules/gameui/gameactions.lua:22"
@@ -3271,18 +3270,20 @@ local context = {
 		"assets/modules/game_viplist/viplist.lui:164"
 	},
 	["Disable cooldown notification"] = {
-		"assets/modules/game_actionbar/actionbar.lua:1517"
+		"assets/modules/game_actionbar/actionbar.lua:1517",
+		"assets/modules/game_pokemoves/pokemoves.lua:1156"
 	},
 	Disabled = {
-		"assets/modules/game_actionbar/const.lua:218",
-		"assets/modules/game_actionbar/const.lua:232",
-		"assets/modules/game_actionbar/const.lua:246",
-		"assets/modules/game_actionbar/const.lua:260",
+		"assets/modules/game_actionbar/const.lua:224",
+		"assets/modules/game_actionbar/const.lua:238",
+		"assets/modules/game_actionbar/const.lua:252",
+		"assets/modules/game_actionbar/const.lua:266",
 		"assets/modules/game_console/const.lua:184",
 		"assets/modules/game_improvedduel/create_duel.lui:124",
-		"assets/modules/game_pokemoves/const.lua:37",
-		"assets/modules/game_pokemoves/const.lua:54",
-		"assets/modules/game_pokemoves/const.lua:79",
+		"assets/modules/game_pokemoves/const.lua:42",
+		"assets/modules/game_pokemoves/const.lua:59",
+		"assets/modules/game_pokemoves/const.lua:84",
+		"assets/modules/game_pokemoves/const.lua:99",
 		"assets/modules/game_look/const.lua:29"
 	},
 	Disabled___fade = {
@@ -3474,7 +3475,8 @@ local context = {
 		"assets/modules/game_profile/bonus.lui:39"
 	},
 	["During PokéView"] = {
-		"assets/modules/game_pokemoves/const.lua:80"
+		"assets/modules/game_pokemoves/const.lua:85",
+		"assets/modules/game_pokemoves/const.lua:100"
 	},
 	["During this season, you can use your Stream Points to open Stream Chests. These virtual containers include a range of in-game items, from common to legendary.<br/><br/>By opening %s chests, you will unlock an exclusive reward. This reward can also be obtained earlier through random chance. The system tracks your progress automatically throughout the period."] = {
 		"assets/modules/menu_streamstore/const.lua:5"
@@ -3631,7 +3633,8 @@ local context = {
 		"assets/modules/game_duel/duel.lui:1025"
 	},
 	["Enable cooldown notification"] = {
-		"assets/modules/game_actionbar/actionbar.lua:1519"
+		"assets/modules/game_actionbar/actionbar.lua:1519",
+		"assets/modules/game_pokemoves/pokemoves.lua:1154"
 	},
 	["Enable light"] = {
 		"assets/modules/menu_game/const.lua:457"
@@ -3719,7 +3722,7 @@ local context = {
 		"assets/modules/game_join_dungeon/join_dungeon.lua:435"
 	},
 	Environment = {
-		"assets/modules/menu_options/const.lua:320"
+		"assets/modules/menu_options/const.lua:326"
 	},
 	Epic = {
 		"assets/modules/gamelib/const.lua:741",
@@ -3882,7 +3885,7 @@ local context = {
 	Fast = {
 		"assets/modules/game_pokedex/pokedex.lui:691",
 		"assets/modules/gamelib/util.lua:515",
-		"assets/modules/game_pokemoves/const.lua:41",
+		"assets/modules/game_pokemoves/const.lua:46",
 		"assets/modules/game_pokemon/const.lua:126",
 		"assets/modules/game_look/const.lua:26",
 		"assets/modules/game_npcchat/const.lua:28"
@@ -3997,7 +4000,7 @@ local context = {
 		"assets/modules/menu_community/highscores.lua:53"
 	},
 	["Fishing Level"] = {
-		"assets/modules/game_actionbar/actionbar.lui:293"
+		"assets/modules/game_actionbar/actionbar.lui:286"
 	},
 	["Floating numbers"] = {
 		"assets/modules/menu_game/const.lua:295"
@@ -4042,7 +4045,7 @@ local context = {
 		"assets/modules/menu_streamstore/menu_streamstore.lui:633"
 	},
 	["Font scale"] = {
-		"assets/modules/menu_options/const.lua:378"
+		"assets/modules/menu_options/const.lua:384"
 	},
 	["For your safety, please stop attacking."] = {
 		"assets/modules/game_twitch/twitch.lua:63"
@@ -4378,7 +4381,7 @@ local context = {
 		"assets/modules/game_pokedex/pokedex.lua:577"
 	},
 	["Health display"] = {
-		"assets/modules/game_actionbar/const.lua:214"
+		"assets/modules/game_actionbar/const.lua:220"
 	},
 	Heavy = {
 		"assets/modules/game_pokedex/pokedex.lui:685",
@@ -4492,7 +4495,7 @@ local context = {
 		"assets/modules/game_market/offers.lui:106"
 	},
 	["Hide order button"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:1003"
+		"assets/modules/game_pokemoves/pokemoves.lua:1031"
 	},
 	["Hide party members' Pokémon"] = {
 		"assets/modules/game_battle/battle.lui:77"
@@ -4551,7 +4554,7 @@ local context = {
 		"assets/modules/game_hotkeys/profiles.lua:84",
 		"assets/modules/game_hotkeys/hotkeys.lui:144",
 		"assets/modules/game_hotkeys/actions.lua:194",
-		"assets/modules/game_pokemoves/const.lua:56"
+		"assets/modules/game_pokemoves/const.lua:61"
 	},
 	Hours = {
 		"assets/modules/game_chronometer/chronometer.lua:132"
@@ -4577,7 +4580,7 @@ local context = {
 		"assets/modules/game_report/eval.lui:34"
 	},
 	["How many action slots should be displayed for each page.\nA new page is created when all action slots are being used."] = {
-		"assets/modules/game_actionbar/const.lua:202"
+		"assets/modules/game_actionbar/const.lua:208"
 	},
 	["However, Mewtwo's life force was far stronger than the others, so he was the only one to survive."] = {
 		"assets/modules/game_story/stories/chapter02/chapter02.lua:15"
@@ -4615,21 +4618,21 @@ local context = {
 		"assets/modules/gamelib/const.lua:244"
 	},
 	Icon = {
-		"assets/modules/game_actionbar/const.lua:219",
-		"assets/modules/game_actionbar/const.lua:233",
-		"assets/modules/game_actionbar/const.lua:247",
-		"assets/modules/game_actionbar/const.lua:261",
-		"assets/modules/game_actionbar/const.lua:309",
+		"assets/modules/game_actionbar/const.lua:225",
+		"assets/modules/game_actionbar/const.lua:239",
+		"assets/modules/game_actionbar/const.lua:253",
+		"assets/modules/game_actionbar/const.lua:267",
+		"assets/modules/game_actionbar/const.lua:315",
 		"assets/modules/game_viplist/editwindow.lui:10"
 	},
 	["Icon and bar"] = {
-		"assets/modules/game_actionbar/const.lua:220",
-		"assets/modules/game_actionbar/const.lua:234",
-		"assets/modules/game_actionbar/const.lua:248",
-		"assets/modules/game_actionbar/const.lua:262"
+		"assets/modules/game_actionbar/const.lua:226",
+		"assets/modules/game_actionbar/const.lua:240",
+		"assets/modules/game_actionbar/const.lua:254",
+		"assets/modules/game_actionbar/const.lua:268"
 	},
 	["Icon and name"] = {
-		"assets/modules/game_actionbar/const.lua:310"
+		"assets/modules/game_actionbar/const.lua:316"
 	},
 	["If the container being searched on is closed, this window will be closed"] = {
 		"assets/modules/game_localplayer/searchcontainer.lui:163"
@@ -4829,7 +4832,7 @@ local context = {
 		"assets/modules/game_tutorial/const.lua:27"
 	},
 	Instant = {
-		"assets/modules/game_pokemoves/const.lua:42",
+		"assets/modules/game_pokemoves/const.lua:47",
 		"assets/modules/game_pokemon/const.lua:127",
 		"assets/modules/game_look/const.lua:25",
 		"assets/modules/game_npcchat/const.lua:29"
@@ -4847,14 +4850,14 @@ local context = {
 		"assets/modules/game_actionbar/actionbar.lua:111",
 		"assets/modules/game_actionbar/actionbar.lua:1454",
 		"assets/modules/game_hotkeys/actions.lua:167",
-		"assets/modules/menu_options/const.lua:332",
+		"assets/modules/menu_options/const.lua:338",
 		"assets/modules/menu_options/menu_options.lua:65",
 		"assets/modules/menu_options/menu_options.lua:101",
 		"assets/modules/game_minimap/minimap.lua:101",
 		"assets/modules/game_minimap/minimap.lua:117",
-		"assets/modules/game_pokemoves/pokemoves.lua:74",
-		"assets/modules/game_pokemoves/pokemoves.lua:96",
-		"assets/modules/game_pokemoves/pokemoves.lua:1012",
+		"assets/modules/game_pokemoves/pokemoves.lua:77",
+		"assets/modules/game_pokemoves/pokemoves.lua:100",
+		"assets/modules/game_pokemoves/pokemoves.lua:1040",
 		"assets/modules/game_pokemon/pokemon.lua:69",
 		"assets/modules/game_pokemon/pokemon.lua:97",
 		"assets/modules/game_management/management.lua:53",
@@ -4877,7 +4880,7 @@ local context = {
 		"assets/modules/game_pokemon/const.lua:138"
 	},
 	["Interface scale"] = {
-		"assets/modules/menu_options/const.lua:392"
+		"assets/modules/menu_options/const.lua:398"
 	},
 	Intermediate = {
 		"assets/modules/game_dungeon/dungeon.lua:844",
@@ -5136,7 +5139,7 @@ local context = {
 		"assets/modules/menu_options/const.lua:170"
 	},
 	["Keeps bars visible while the action bar is minimized."] = {
-		"assets/modules/game_actionbar/const.lua:296"
+		"assets/modules/game_actionbar/const.lua:302"
 	},
 	["Kick %s from party"] = {
 		"assets/modules/gameui/gameactions.lua:317"
@@ -5176,14 +5179,14 @@ local context = {
 		"assets/modules/gamelib/const.lua:809"
 	},
 	["Labels' display"] = {
-		"assets/modules/game_pokemoves/const.lua:50"
+		"assets/modules/game_pokemoves/const.lua:55"
 	},
 	Language = {
-		"assets/modules/menu_options/const.lua:348"
+		"assets/modules/menu_options/const.lua:354"
 	},
 	Large = {
-		"assets/modules/menu_options/const.lua:385",
-		"assets/modules/menu_options/const.lua:399",
+		"assets/modules/menu_options/const.lua:391",
+		"assets/modules/menu_options/const.lua:405",
 		"assets/modules/menu_game/const.lua:346"
 	},
 	["Last Update: %s"] = {
@@ -5489,7 +5492,7 @@ local context = {
 		"assets/modules/game_pokemoves/pokemoves.lui:32"
 	},
 	["Lock the use of this move"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:1118"
+		"assets/modules/game_pokemoves/pokemoves.lua:1145"
 	},
 	Locked = {
 		"assets/modules/game_mtsilver/mtsilver.lui:403",
@@ -5588,7 +5591,7 @@ local context = {
 		"assets/modules/game_mentoring/mentoring.lua:550"
 	},
 	["Lv. %s"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:207",
+		"assets/modules/game_pokemoves/pokemoves.lua:235",
 		"assets/modules/menu_gamewatch/menu_gamewatch.lui:192"
 	},
 	["Lv. %s (+%s)"] = {
@@ -5711,7 +5714,7 @@ local context = {
 		"assets/modules/game_dungeon/dungeon.lui:715"
 	},
 	Master___volume = {
-		"assets/modules/menu_options/const.lua:293"
+		"assets/modules/menu_options/const.lua:299"
 	},
 	["Materials price"] = {
 		"assets/modules/game_crafting/crafting.lui:95"
@@ -5735,10 +5738,10 @@ local context = {
 	},
 	Maximize = {
 		"assets/modules/game_actionbar/actionbar.lua:1428",
-		"assets/modules/game_actionbar/actionbar.lui:33",
-		"assets/modules/game_actionbar/actionbar.lui:46",
-		"assets/modules/game_actionbar/actionbar.lui:916",
-		"assets/modules/game_actionbar/actionbar.lui:924",
+		"assets/modules/game_actionbar/actionbar.lui:26",
+		"assets/modules/game_actionbar/actionbar.lui:39",
+		"assets/modules/game_actionbar/actionbar.lui:909",
+		"assets/modules/game_actionbar/actionbar.lui:917",
 		"assets/modules/game_hotkeys/actions.lua:235"
 	},
 	["Maximize queue"] = {
@@ -5870,8 +5873,8 @@ local context = {
 	},
 	Minimize = {
 		"assets/modules/game_actionbar/actionbar.lua:1428",
-		"assets/modules/game_actionbar/actionbar.lui:907",
-		"assets/modules/game_actionbar/actionbar.lui:915"
+		"assets/modules/game_actionbar/actionbar.lui:900",
+		"assets/modules/game_actionbar/actionbar.lui:908"
 	},
 	["Minimize queue"] = {
 		"assets/modules/game_dungeon/dungeon.lui:473"
@@ -5934,7 +5937,7 @@ local context = {
 	},
 	["More options..."] = {
 		"assets/modules/game_actionbar/actionbar.lua:1454",
-		"assets/modules/game_pokemoves/pokemoves.lua:1012"
+		"assets/modules/game_pokemoves/pokemoves.lua:1040"
 	},
 	Mount = {
 		"assets/modules/game_pokemon/const.lua:230"
@@ -5976,9 +5979,9 @@ local context = {
 	Moves = {
 		"assets/modules/game_hotkeys/actions.lua:23",
 		"assets/modules/game_pokedex/pokedex.lua:28",
-		"assets/modules/game_pokemoves/pokemoves.lua:74",
-		"assets/modules/game_pokemoves/pokemoves.lua:96",
-		"assets/modules/game_pokemoves/pokemoves.lua:1012"
+		"assets/modules/game_pokemoves/pokemoves.lua:77",
+		"assets/modules/game_pokemoves/pokemoves.lua:100",
+		"assets/modules/game_pokemoves/pokemoves.lua:1040"
 	},
 	["Moves PVE"] = {
 		"assets/modules/game_pokedex/pokedex.lua:621"
@@ -5994,7 +5997,7 @@ local context = {
 	},
 	Music = {
 		"assets/modules/game_hotkeys/actions.lua:158",
-		"assets/modules/menu_options/const.lua:307"
+		"assets/modules/menu_options/const.lua:313"
 	},
 	["Music Game Column %d"] = {
 		"assets/modules/game_confirmation/minigame_music.lua:619"
@@ -6010,6 +6013,9 @@ local context = {
 	},
 	["Mute music"] = {
 		"assets/modules/menu_background/menu_background.lui:158"
+	},
+	["Mute on-screen notifications"] = {
+		"assets/modules/menu_options/const.lua:290"
 	},
 	Muted = {
 		"assets/modules/game_actionbar/const.lua:148"
@@ -6101,7 +6107,7 @@ local context = {
 		"assets/modules/gamelib/const.lua:257"
 	},
 	Never = {
-		"assets/modules/game_actionbar/const.lua:276"
+		"assets/modules/game_actionbar/const.lua:282"
 	},
 	["Never logged in"] = {
 		"assets/modules/menu_community/characters.lua:249"
@@ -6193,16 +6199,16 @@ local context = {
 		"assets/modules/game_mtsilver/mtsilver.lui:336"
 	},
 	["Next page"] = {
-		"assets/modules/game_actionbar/actionbar.lui:593",
-		"assets/modules/game_actionbar/actionbar.lui:597",
+		"assets/modules/game_actionbar/actionbar.lui:586",
+		"assets/modules/game_actionbar/actionbar.lui:590",
 		"assets/modules/game_hotkeys/actions.lua:52"
 	},
 	["Next payment date"] = {
 		"assets/modules/game_house/house_info.lui:89"
 	},
 	["Next profile"] = {
-		"assets/modules/game_actionbar/actionbar.lui:521",
-		"assets/modules/game_actionbar/actionbar.lui:527",
+		"assets/modules/game_actionbar/actionbar.lui:514",
+		"assets/modules/game_actionbar/actionbar.lui:520",
 		"assets/modules/game_hotkeys/actions.lua:50"
 	},
 	["Next safe zone in: "] = {
@@ -6221,7 +6227,7 @@ local context = {
 	},
 	["Nightmare Level"] = {
 		"assets/modules/game_questlog/questlog.lua:641",
-		"assets/modules/game_actionbar/actionbar.lui:378",
+		"assets/modules/game_actionbar/actionbar.lui:371",
 		"assets/modules/game_profile/const.lua:67",
 		"assets/modules/menu_community/highscores.lua:49"
 	},
@@ -6447,7 +6453,7 @@ local context = {
 		"assets/modules/game_improvedduel/duel.lui:287"
 	},
 	Numbers = {
-		"assets/modules/game_pokemoves/const.lua:55"
+		"assets/modules/game_pokemoves/const.lua:60"
 	},
 	OFF = {
 		"assets/modules/game_duel/duel.lui:429"
@@ -6478,6 +6484,7 @@ local context = {
 	},
 	Offensive = {
 		"assets/modules/game_hotkeys/actions.lua:125",
+		"assets/modules/game_pokemoves/pokemoves.lua:1189",
 		"assets/modules/game_pokemon/pokemon.lui:94",
 		"assets/modules/game_pokemon/pokemon.lua:1014",
 		"assets/modules/game_pokemon_legacy/pokemon_legacy.lui:60"
@@ -6562,7 +6569,7 @@ local context = {
 		"assets/modules/game_pokemon/const.lua:120"
 	},
 	["Only by holding Ctrl"] = {
-		"assets/modules/game_pokemoves/const.lua:38"
+		"assets/modules/game_pokemoves/const.lua:43"
 	},
 	["Only members of %s clan can use this Pokémon in PvP matches"] = {
 		"assets/modules/game_pokedex/pokedex.lua:325"
@@ -7176,13 +7183,13 @@ local context = {
 		"assets/modules/game_mtsilver/mtsilver.lui:347"
 	},
 	["Previous page"] = {
-		"assets/modules/game_actionbar/actionbar.lui:616",
-		"assets/modules/game_actionbar/actionbar.lui:620",
+		"assets/modules/game_actionbar/actionbar.lui:609",
+		"assets/modules/game_actionbar/actionbar.lui:613",
 		"assets/modules/game_hotkeys/actions.lua:53"
 	},
 	["Previous profile"] = {
-		"assets/modules/game_actionbar/actionbar.lui:561",
-		"assets/modules/game_actionbar/actionbar.lui:567",
+		"assets/modules/game_actionbar/actionbar.lui:554",
+		"assets/modules/game_actionbar/actionbar.lui:560",
 		"assets/modules/game_hotkeys/actions.lua:51"
 	},
 	Price = {
@@ -7466,11 +7473,11 @@ local context = {
 		"assets/modules/game_mentoring/recruit.lui:2"
 	},
 	["Red Energy"] = {
-		"assets/modules/game_actionbar/actionbar.lui:845",
+		"assets/modules/game_actionbar/actionbar.lui:838",
 		"assets/modules/game_join_dungeon/const.lua:73"
 	},
 	["Red Energy display"] = {
-		"assets/modules/game_actionbar/const.lua:256"
+		"assets/modules/game_actionbar/const.lua:262"
 	},
 	["Reference Level"] = {
 		"assets/modules/game_calendar/calendar.lua:523",
@@ -7750,7 +7757,7 @@ local context = {
 		"assets/modules/game_talents/talents.lua:869"
 	},
 	["Reset moves order"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:1011"
+		"assets/modules/game_pokemoves/pokemoves.lua:1039"
 	},
 	["Reset name"] = {
 		"assets/modules/game_market/buy.lua:197"
@@ -8224,7 +8231,7 @@ local context = {
 		"assets/modules/game_mentoring/mentoring.lua:236"
 	},
 	["Set horizontal"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:999"
+		"assets/modules/game_pokemoves/pokemoves.lua:1027"
 	},
 	["Set to use on your Pokémon"] = {
 		"assets/modules/game_actionbar/actionbar.lua:1527",
@@ -8249,7 +8256,7 @@ local context = {
 		"assets/modules/game_actionbar/actionbar.lua:1753"
 	},
 	["Set vertical"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:997"
+		"assets/modules/game_pokemoves/pokemoves.lua:1025"
 	},
 	Settings = {
 		"assets/modules/game_resources/resources.lui:39"
@@ -8432,7 +8439,7 @@ local context = {
 		"assets/modules/game_trainer_customization/outfits.lui:152"
 	},
 	["Show fishing bar"] = {
-		"assets/modules/game_actionbar/const.lua:271"
+		"assets/modules/game_actionbar/const.lua:277"
 	},
 	["Show flags and marks"] = {
 		"assets/modules/game_minimap/mapconfs.lua:62"
@@ -8492,10 +8499,10 @@ local context = {
 		"assets/modules/game_analyzer/analyzer.lui:394"
 	},
 	["Show moves name"] = {
-		"assets/modules/game_pokemoves/const.lua:64"
+		"assets/modules/game_pokemoves/const.lua:69"
 	},
 	["Show nightmare bar"] = {
-		"assets/modules/game_actionbar/const.lua:286"
+		"assets/modules/game_actionbar/const.lua:292"
 	},
 	["Show offers"] = {
 		"assets/modules/game_market/buy.lua:185"
@@ -8511,7 +8518,7 @@ local context = {
 		"assets/modules/game_profile/pokelog.lui:134"
 	},
 	["Show order button"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:1005"
+		"assets/modules/game_pokemoves/pokemoves.lua:1033"
 	},
 	["Show outfits with bonuses"] = {
 		"assets/modules/game_trainer_customization/outfits.lui:214"
@@ -8544,7 +8551,7 @@ local context = {
 		"assets/modules/game_minimap/fullmap.lua:385"
 	},
 	["Show the bars while minimized"] = {
-		"assets/modules/game_actionbar/const.lua:295"
+		"assets/modules/game_actionbar/const.lua:301"
 	},
 	["Show timestamps in chat"] = {
 		"assets/modules/game_console/const.lua:138"
@@ -8559,17 +8566,23 @@ local context = {
 	["Show visual effects. Pokémon aura is an example of particle effect.\nRecommended: ON. If you have FPS lower than 30, this should be turned to OFF."] = {
 		"assets/modules/menu_options/const.lua:189"
 	},
+	["Show when battle mode changes"] = {
+		"assets/modules/game_pokemoves/const.lua:94"
+	},
 	["Show when cooldown ready"] = {
-		"assets/modules/game_pokemoves/const.lua:74"
+		"assets/modules/game_pokemoves/const.lua:79"
 	},
 	["Showing %d of %d rows"] = {
 		"assets/modules/tableview/tableview.lua:95"
 	},
 	["Shows on the center of the screen when move cooldowns are recovered."] = {
-		"assets/modules/game_pokemoves/const.lua:75"
+		"assets/modules/game_pokemoves/const.lua:80"
+	},
+	["Shows on the center of the screen when the battle mode changes."] = {
+		"assets/modules/game_pokemoves/const.lua:95"
 	},
 	["Shows the name of the moves while hovering"] = {
-		"assets/modules/game_pokemoves/const.lua:65"
+		"assets/modules/game_pokemoves/const.lua:70"
 	},
 	["Side Quests"] = {
 		"assets/modules/game_questlog/const.lua:32"
@@ -8643,8 +8656,8 @@ local context = {
 		"assets/modules/game_actionbar/const.lua:78"
 	},
 	Small = {
-		"assets/modules/menu_options/const.lua:383",
-		"assets/modules/menu_options/const.lua:397",
+		"assets/modules/menu_options/const.lua:389",
+		"assets/modules/menu_options/const.lua:403",
 		"assets/modules/menu_game/const.lua:344"
 	},
 	["Smart walk delay"] = {
@@ -8717,7 +8730,7 @@ local context = {
 		"assets/modules/game_profile/profile.lui:362"
 	},
 	["Stamina display"] = {
-		"assets/modules/game_actionbar/const.lua:228"
+		"assets/modules/game_actionbar/const.lua:234"
 	},
 	["Stand Still"] = {
 		"assets/modules/game_hotkeys/actions.lua:86"
@@ -9323,7 +9336,7 @@ local context = {
 		"assets/modules/menu_characters/johto.lui:298"
 	},
 	["This is the bonus power you receive due to your Nightmare level"] = {
-		"assets/modules/game_actionbar/actionbar.lui:134"
+		"assets/modules/game_actionbar/actionbar.lui:127"
 	},
 	["This is the maximum floor that you have reached this month. There's a total of 50 floors"] = {
 		"assets/modules/game_profile/nightmare.lui:51"
@@ -10011,7 +10024,7 @@ local context = {
 		"assets/modules/game_pokemoves/pokemoves.lui:45"
 	},
 	["Unlock the use of this move"] = {
-		"assets/modules/game_pokemoves/pokemoves.lua:1112"
+		"assets/modules/game_pokemoves/pokemoves.lua:1139"
 	},
 	["Unlockable with the following item(s)"] = {
 		"assets/modules/game_customization/colors.lui:104"
@@ -10215,16 +10228,16 @@ local context = {
 		"assets/modules/game_pokedex/pokedex.lui:298"
 	},
 	["Very large"] = {
-		"assets/modules/menu_options/const.lua:386",
-		"assets/modules/menu_options/const.lua:400",
+		"assets/modules/menu_options/const.lua:392",
+		"assets/modules/menu_options/const.lua:406",
 		"assets/modules/menu_game/const.lua:347"
 	},
 	["Very old"] = {
 		"assets/modules/menu_community/worlds.lua:25"
 	},
 	["Very small"] = {
-		"assets/modules/menu_options/const.lua:382",
-		"assets/modules/menu_options/const.lua:396",
+		"assets/modules/menu_options/const.lua:388",
+		"assets/modules/menu_options/const.lua:402",
 		"assets/modules/menu_game/const.lua:343"
 	},
 	View = {
@@ -10272,7 +10285,7 @@ local context = {
 	Volume = {
 		"assets/modules/game_sounds/sounds.lua:23",
 		"assets/modules/game_sounds/sounds.lua:27",
-		"assets/modules/menu_options/const.lua:289",
+		"assets/modules/menu_options/const.lua:295",
 		"assets/modules/game_confirmation/minigame_music.lua:712"
 	},
 	Vote = {
@@ -10417,7 +10430,7 @@ local context = {
 		"assets/modules/game_duel/duel.lui:412"
 	},
 	["When the fishing bar should be shown.\nIf the option \"While fishing\" is active, it'll hide automatically after %d seconds without fishing."] = {
-		"assets/modules/game_actionbar/const.lua:272"
+		"assets/modules/game_actionbar/const.lua:278"
 	},
 	["When the new server launches, it's a fresh start for everyone. Same map. Same goals. Same shot at leaving your mark. No matter your level or playstyle, Johto was designed to give everyone a fair chance at making history. So whether you're hunting secrets, perfecting your strategy, or diving into epic battles, you'll be doing it alongside the entire community right from day one."] = {
 		"assets/modules/menu_characters/johto.lui:157"
@@ -10429,7 +10442,7 @@ local context = {
 		"assets/modules/game_confirmation/pokemon_cards.lui:46"
 	},
 	["While fishing"] = {
-		"assets/modules/game_actionbar/const.lua:277"
+		"assets/modules/game_actionbar/const.lua:283"
 	},
 	["Wild Pokémon"] = {
 		"assets/modules/gameui/uimovepopup.lua:30"
@@ -11567,7 +11580,7 @@ local context = {
 		"assets/modules/stdlib/validator.lua:90"
 	},
 	slow = {
-		"assets/modules/game_pokemoves/const.lua:39",
+		"assets/modules/game_pokemoves/const.lua:44",
 		"assets/modules/game_pokemon/const.lua:124",
 		"assets/modules/game_look/const.lua:28",
 		"assets/modules/game_npcchat/const.lua:26"

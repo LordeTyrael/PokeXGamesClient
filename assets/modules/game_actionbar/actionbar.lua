@@ -1529,7 +1529,7 @@ function _onCooldownEnd(action, progressRect, silent)
 	progressRect:clearText()
 
 	if action.notifyCooldownReady and not silent then
-		addScreenCooldownReady(action:getItemId(), action.conditionName, action:child("actionKey"):getText())
+		addScreenCooldownReady(action:getItemId(), action.conditionName, action:child("actionKey"):getText(), CooldownReadySound.Item)
 	end
 end
 
@@ -2073,10 +2073,10 @@ function _onGameActionSlotMouseDown(action, mousePos, mouseButton)
 
 	local menu = e_styler:createWidget("PopupMenu", g_gameRootPanel)
 	local actionByButton = {
-		pokedexButton = "usepokedex",
 		mobilityButton = "usemobility",
-		fishingButton = "startfishing",
-		professionButton = "collectresource"
+		pokedexButton = "usepokedex",
+		professionButton = "collectresource",
+		fishingButton = "startfishing"
 	}
 
 	menu:addOption(tr("Change hotkey"), function()
@@ -2263,11 +2263,13 @@ function setupEnergyTooltip(panel, energyConfig)
 	panel:setTooltip(tooltip)
 end
 
-function addScreenCooldownReady(itemId, text, hotkeyText)
+function addScreenCooldownReady(itemId, text, hotkeyText, sound, icon)
 	_.push(p_displayCooldownsQueue, {
 		itemId = itemId,
 		text = text,
-		hotkeyText = hotkeyText
+		hotkeyText = hotkeyText,
+		sound = sound,
+		icon = icon
 	})
 
 	if #p_displayCooldownsQueue == 1 and not e_guarderEvents:isAcquired("screen-cooldown") then
@@ -2301,19 +2303,27 @@ function showNextScreenCooldownReady()
 	local cooldownReady = p_displayCooldownsQueue[1]
 
 	_.pull(p_displayCooldownsQueue, cooldownReady)
-	e_cooldownReadyPanel:raiseActivate()
+	e_cooldownReadyPanel:show()
+	e_cooldownReadyPanel:raise()
 	e_cooldownReadyPanel:applyTransition("opacity", "1", "500ms quadratic ease-out")
 
-	if not e_guarderEvents:isAcquired("screen-cooldown-sound") then
-		g_game.playInterfaceSound("notification_07")
-		e_guarderEvents:hold("screen-cooldown-sound", 2000)
+	local soundEvent = "screen-cooldown-sound-" .. cooldownReady.sound
+
+	if not g_settings.getBoolean("muteCooldownReady", false) and not e_guarderEvents:isAcquired(soundEvent) then
+		g_game.playInterfaceSound(cooldownReady.sound)
+		e_guarderEvents:hold(soundEvent, 2000)
 	end
 
 	local cooldownsPanel = e_cooldownReadyPanel:rchild("cooldowns")
 	local cooldownReadyWidget = e_styler:createWidget("CooldownReadyWidget", cooldownsPanel)
 	local itemWidget = cooldownReadyWidget:rchild("item")
 
-	itemWidget:setItemId(cooldownReady.itemId)
+	if cooldownReady.icon then
+		cooldownReadyWidget:check()
+		cooldownReadyWidget:rchild("icon"):setIconSource(cooldownReady.icon)
+	else
+		itemWidget:setItemId(cooldownReady.itemId)
+	end
 
 	local hotkeyWidget = cooldownReadyWidget:rchild("hotkey")
 
