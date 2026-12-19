@@ -2,8 +2,8 @@ indexname: pxgmeclient
 assets:
   -
     path: /assets/appbuild.krev
-    hash: 49e43afc339e55ba06140a40cd433fb08212ffd4
-    time: 1797596411
+    hash: 67b198fdf3654d9f6c16482095944a7dd4c298cc
+    time: 1797681620
   -
     path: /assets/appicon.kpng
     hash: 1c32be9955d3f73f14f687796fbe635688d677ad
@@ -19054,12 +19054,12 @@ assets:
     time: 1796473314
   -
     path: /assets/locales/context.klua
-    hash: 049f7646ad6f95857a3dcd3c6687fafedc3237a8
-    time: 1797596412
+    hash: 1cd635cebec65d5d7678e14ef5705272d27f5d19
+    time: 1797681620
   -
     path: /assets/locales/context.klua32
-    hash: 730f420f3763c2e53b33019d8b4495582e038001
-    time: 1797596412
+    hash: baefb019f7dad7c12b8495a5457085abc48a2eb9
+    time: 1797681620
   -
     path: /assets/locales/en-us.klua
     hash: 8db124f23889cfac9a36e6da2d61d8d069010460
@@ -25854,16 +25854,16 @@ assets:
     time: 1721136678
   -
     path: /assets/modules/game_playerdeath/playerdeath.klua
-    hash: 949d85e31c09f837063ec57a3ec9bf8d8bb9055a
-    time: 1796473340
+    hash: 97817eb64fcc7d3d506770e65b336e9b2ff02a0a
+    time: 1797681620
   -
     path: /assets/modules/game_playerdeath/playerdeath.klua32
-    hash: 539a6de1f263dcd3b8d136537d3e84c944997779
-    time: 1796473340
+    hash: 997a82cb4824e51198023c2051910a5beaf4806b
+    time: 1797681620
   -
     path: /assets/modules/game_playerdeath/recoverdeath.klui
-    hash: aba25a37d21f1f9404a80ee504432b52640050e8
-    time: 1796473340
+    hash: 34045d87d186959ec0d8562a996cc299f2d605ba
+    time: 1797681620
   -
     path: /assets/modules/game_playertrade/playertrade.klmod
     hash: 42a7e9820f5c929eab453ac5ce23ee1dc7f296e0
@@ -30402,12 +30402,12 @@ assets:
     time: 1796473345
   -
     path: /assets/modules/uilib/uitable.klua
-    hash: a1873cf67bc62d08ec0749a1358056313702d1eb
-    time: 1796992268
+    hash: a008f37fe696f73fe7880771665f5820b40495e6
+    time: 1797681620
   -
     path: /assets/modules/uilib/uitable.klua32
-    hash: f61cb9947e665b889eca35a5ef7bbb47c710ad2f
-    time: 1796992268
+    hash: ab2c74362bd3d25465f2e3d35fc0efe425791e3b
+    time: 1797681620
   -
     path: /assets/modules/uilib/uitextedit.klua
     hash: 70bde792993670fc0e304c778fea38fc6b30f9bf
@@ -35492,5 +35492,5 @@ assets:
     path: /win32/pxgme32.exe
     hash: 26839b6485bf08a14c2038d7220155f2a13a9eb4
     time: 1797596415
-hash: 43edee524bc1f72ab0cc7f69f8ac8489617d827b
-date: 1797589827
+hash: 89f4e5828a519652342b5fad97d03b382752eb2e
+date: 1797676208

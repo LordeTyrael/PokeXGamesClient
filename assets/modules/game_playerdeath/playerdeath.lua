@@ -125,7 +125,7 @@ function _onReceiveOpCode(params)
 		end
 
 		_markRecoverSeen(params.deathDate, params.shutdownId)
-		_refresh(recommendation, params.deathDate, params.otherRecoverableDeathCount)
+		_refresh(recommendation, params.deathDate, params.otherRecoverableDeathCount, params.daysLimit, params.maxDeathsCount)
 		e_recoverDeathWindow:raiseActivate()
 		_syncShopAlert(params.deathDate, params.shutdownId)
 	end
@@ -135,7 +135,7 @@ function _requestDeaths()
 	g_game.sendExtended(p_opcode, "request-deaths")
 end
 
-function _refresh(recommendation, deathDate, otherRecoverableDeathCount)
+function _refresh(recommendation, deathDate, otherRecoverableDeathCount, daysLimit, maxDeathsCount)
 	local focused = e_blessPanel:getFocusedChild()
 	local selectedTier
 
@@ -143,7 +143,7 @@ function _refresh(recommendation, deathDate, otherRecoverableDeathCount)
 		selectedTier = focused.blessInfo.blessType
 	end
 
-	_updateTopText(recommendation, otherRecoverableDeathCount)
+	_updateTopText(recommendation, otherRecoverableDeathCount, daysLimit, maxDeathsCount)
 	_updateDaysSinceDeath(recommendation.daysSinceDeath)
 	_updateTaxPaid(recommendation.taxPaid)
 	_updateBlessButtons(recommendation.blessInfos, deathDate, recommendation.recoverRegion)
@@ -285,7 +285,7 @@ function _applySelection(selectedTier)
 	e_blessPanel:focusChild(button)
 end
 
-function _updateTopText(recommendation, otherRecoverableDeathCount)
+function _updateTopText(recommendation, otherRecoverableDeathCount, daysLimit, maxDeathsCount)
 	local hasKiller = recommendation.killerName ~= ""
 	local hasBless = recommendation.bless ~= "none"
 	local expText = _formatExpPhrase(recommendation.expLost.regular, recommendation.expLost.improved)
@@ -312,6 +312,10 @@ function _updateTopText(recommendation, otherRecoverableDeathCount)
 	if expireWarning then
 		text = text .. " " .. expireWarning
 	end
+
+	local revokeWarning = string.format(e_topText.baseTextRevokeOffer, maxDeathsCount, daysLimit)
+
+	text = text .. " " .. revokeWarning
 
 	local recoverableDeathsText = _formatRecoverableDeathsText(otherRecoverableDeathCount)
 
@@ -487,8 +491,8 @@ function _notifyRecoverAvailable(deathDate, shutdownId)
 	_markRecoverNotified(deathDate, shutdownId)
 
 	local params = {
-		type = "recover-death",
 		temporary = true,
+		type = "recover-death",
 		title = tr("Fainted"),
 		description = tr("Recover your experience now!")
 	}

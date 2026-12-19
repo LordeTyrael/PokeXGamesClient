@@ -21,14 +21,14 @@ local context = {
 		"assets/modules/game_customization/customization.lua:1381"
 	},
 	["%d day"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:309"
+		"assets/modules/game_playerdeath/recoverdeath.lui:310"
 	},
 	["%d day ago"] = {
 		"assets/modules/menu_community/characters.lua:214"
 	},
 	["%d days"] = {
 		"assets/modules/menu_characters/menu_characters.lui:450",
-		"assets/modules/game_playerdeath/recoverdeath.lui:308"
+		"assets/modules/game_playerdeath/recoverdeath.lui:309"
 	},
 	["%d days ago"] = {
 		"assets/modules/menu_community/characters.lua:217"
@@ -152,10 +152,10 @@ local context = {
 		"assets/modules/game_tower/tower.lua:270"
 	},
 	["%s experience points"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:420"
+		"assets/modules/game_playerdeath/recoverdeath.lui:421"
 	},
 	["%s experience points <highlight>(%s)</highlight>"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:422"
+		"assets/modules/game_playerdeath/recoverdeath.lui:423"
 	},
 	["%s has finished"] = {
 		"assets/modules/game_chronometer/chronometer.lua:200"
@@ -164,7 +164,7 @@ local context = {
 		"assets/modules/game_console/console.lua:1266"
 	},
 	["%s improved experience points"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:421"
+		"assets/modules/game_playerdeath/recoverdeath.lui:422"
 	},
 	["%s invited you."] = {
 		"assets/modules/game_party/party.lua:619"
@@ -1659,7 +1659,7 @@ local context = {
 	Bless = {
 		"assets/modules/game_playerdeath/playerdeath.lua:180",
 		"assets/modules/game_playerdeath/playerdeath.lua:183",
-		"assets/modules/game_playerdeath/playerdeath.lua:545"
+		"assets/modules/game_playerdeath/playerdeath.lua:548"
 	},
 	Blind = {
 		"assets/modules/game_actionbar/const.lua:160"
@@ -3018,7 +3018,7 @@ local context = {
 		"assets/modules/game_calendar/calendar.lua:110"
 	},
 	["Daily rate:"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:212"
+		"assets/modules/game_playerdeath/recoverdeath.lui:213"
 	},
 	["Daily reward is available for this difficulty"] = {
 		"assets/modules/game_usedballs/pokeballs.lui:162"
@@ -3069,7 +3069,7 @@ local context = {
 		"assets/modules/game_poll/create_poll.lui:368"
 	},
 	["Days since faint:"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:285"
+		"assets/modules/game_playerdeath/recoverdeath.lui:286"
 	},
 	Deaths = {
 		"assets/modules/menu_community/characters.lui:114"
@@ -3349,7 +3349,7 @@ local context = {
 		"assets/modules/game_battle/battle.lua:481"
 	},
 	["Do you want to continue?"] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:388"
+		"assets/modules/game_playerdeath/playerdeath.lua:391"
 	},
 	["Do you want to deposit %s dollars?"] = {
 		"assets/modules/game_safe/deposit.lui:108"
@@ -3877,7 +3877,7 @@ local context = {
 		"assets/modules/game_community/const.lua:9"
 	},
 	Fainted = {
-		"assets/modules/game_playerdeath/playerdeath.lua:506"
+		"assets/modules/game_playerdeath/playerdeath.lua:509"
 	},
 	Fairy = {
 		"assets/modules/gamelib/const.lua:258"
@@ -3917,7 +3917,7 @@ local context = {
 		"assets/modules/game_market/confirm_sell.lui:49"
 	},
 	["Fee already paid:"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:255"
+		"assets/modules/game_playerdeath/recoverdeath.lui:256"
 	},
 	Female = {
 		"assets/modules/menu_createcharacter/menu_createcharacter.lua:55"
@@ -4987,13 +4987,13 @@ local context = {
 		"assets/modules/game_textwindow/textwindow.lua:52"
 	},
 	["It will cost %s diamonds and %s dollars."] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:412"
+		"assets/modules/game_playerdeath/playerdeath.lua:415"
 	},
 	["It will cost %s diamonds."] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:417"
+		"assets/modules/game_playerdeath/playerdeath.lua:420"
 	},
 	["It will cost %s dollars."] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:414"
+		"assets/modules/game_playerdeath/playerdeath.lua:417"
 	},
 	["It's battle time!"] = {
 		"assets/modules/game_duel/confirmation.lui:39"
@@ -5752,7 +5752,7 @@ local context = {
 		"assets/modules/game_poll/poll.lua:610"
 	},
 	["Maximum accumulated fee: %s"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:332"
+		"assets/modules/game_playerdeath/recoverdeath.lui:333"
 	},
 	["Maximum frame rate"] = {
 		"assets/modules/menu_options/const.lua:200"
@@ -7460,13 +7460,13 @@ local context = {
 	["Recover Experience"] = {
 		"assets/modules/game_shop/shop.lui:382",
 		"assets/modules/game_playerdeath/recoverdeath.lui:107",
-		"assets/modules/game_playerdeath/recoverdeath.lui:455"
+		"assets/modules/game_playerdeath/recoverdeath.lui:456"
 	},
 	["Recover Experience does not necessarily use your most recent faint. It recommends the eligible faint that gives back the most experience. If two are tied, it picks the cheaper one. The experience and price shown are calculated for that faint and the blessing you choose, including the fee that grows with the time since the faint."] = {
 		"assets/modules/game_playerdeath/recoverdeath.lui:112"
 	},
 	["Recover your experience now!"] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:507"
+		"assets/modules/game_playerdeath/playerdeath.lua:510"
 	},
 	["Recruit Student"] = {
 		"assets/modules/game_mentoring/student.lui:57",
@@ -9461,7 +9461,7 @@ local context = {
 		"assets/modules/game_resources/resources.lua:338"
 	},
 	["This purchase only restores your lost experience. It will not bless you the next time you faint."] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:443"
+		"assets/modules/game_playerdeath/recoverdeath.lui:444"
 	},
 	["This queue is closed"] = {
 		"assets/modules/game_duel/duel.lua:350",
@@ -9790,7 +9790,7 @@ local context = {
 		"assets/modules/game_market/buy_now.lui:35"
 	},
 	["Total cost:"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:359"
+		"assets/modules/game_playerdeath/recoverdeath.lui:360"
 	},
 	["Total price"] = {
 		"assets/modules/game_market/buyrequest_confirm.lui:81",
@@ -10355,7 +10355,7 @@ local context = {
 		"assets/modules/game_poll/poll.lua:852"
 	},
 	["We noticed you are not blessed. We recommend getting a blessing to stay protected on your next faint. Do you want to buy now?"] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:548"
+		"assets/modules/game_playerdeath/playerdeath.lua:551"
 	},
 	["We recommend choosing a town in Johto as your starting town for a more enjoyable experience."] = {
 		"assets/modules/menu_createcharacter/menu_createcharacter.lua:300"
@@ -10646,6 +10646,9 @@ local context = {
 	},
 	["You can receive rewards from this dungeon %sx per week"] = {
 		"assets/modules/game_join_dungeon/const.lua:81"
+	},
+	["You can recover experience from your %d most recent faints, within %d days of each faint."] = {
+		"assets/modules/game_playerdeath/recoverdeath.lui:172"
 	},
 	["You can rename your Pokémon once it reaches boost +5 or higher.\n\nTo rename it, talk to NPC Shurya at Gary's Lab or in the TC and use the following dialogue:\n\"hi\", \"change name\", \"yes\" e \"[enter the desired name]\""] = {
 		"assets/modules/game_tutorial/const.lua:82"
@@ -11113,7 +11116,7 @@ local context = {
 		"assets/modules/game_duel/duel.lui:243"
 	},
 	["You will receive back:"] = {
-		"assets/modules/game_playerdeath/recoverdeath.lui:405"
+		"assets/modules/game_playerdeath/recoverdeath.lui:406"
 	},
 	["You will receive bonus %s for %s."] = {
 		"assets/modules/game_login_rewards/login_rewards.lua:240"
@@ -11134,13 +11137,13 @@ local context = {
 		"assets/modules/game_confirmation/choose_rewards.lui:172"
 	},
 	["You will recover %s experience points and %s improved experience points."] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:399"
+		"assets/modules/game_playerdeath/playerdeath.lua:402"
 	},
 	["You will recover %s experience points."] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:404"
+		"assets/modules/game_playerdeath/playerdeath.lua:407"
 	},
 	["You will recover %s improved experience points."] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:401"
+		"assets/modules/game_playerdeath/playerdeath.lua:404"
 	},
 	["You won't be able to recommend someone later, are you sure?"] = {
 		"assets/modules/game_community/community.lua:380"
@@ -11427,7 +11430,7 @@ local context = {
 		"assets/modules/game_customization/customization.lua:564"
 	},
 	experience = {
-		"assets/modules/game_playerdeath/playerdeath.lua:349"
+		"assets/modules/game_playerdeath/playerdeath.lua:352"
 	},
 	["for %s dollars each."] = {
 		"assets/modules/game_market/history.lua:77"
@@ -11441,7 +11444,7 @@ local context = {
 		"assets/modules/gamelib/util.lua:378"
 	},
 	["improved experience"] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:353"
+		"assets/modules/game_playerdeath/playerdeath.lua:356"
 	},
 	["in progress"] = {
 		"assets/modules/game_questlog/questlog.lui:520",
@@ -11526,7 +11529,7 @@ local context = {
 		"assets/modules/menu_streamstore/menu_streamstore.lui:321"
 	},
 	["no experience"] = {
-		"assets/modules/game_playerdeath/playerdeath.lua:357"
+		"assets/modules/game_playerdeath/playerdeath.lua:360"
 	},
 	["no more than 3 words are allowed"] = {
 		"assets/modules/menu_createcharacter/menu_createcharacter.lua:65"

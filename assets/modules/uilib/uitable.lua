@@ -197,6 +197,8 @@ function UITable:addColumn(colWidget, config, id)
 			return
 		elseif oldRect.width == 0 then
 			return
+		elseif self.columnSyncPaused then
+			return
 		end
 
 		for _, row in ipairs(self.rows) do
@@ -746,9 +748,9 @@ function UITable:setVirtualMode(options)
 	end
 
 	self.virtualRows = {
+		totalHeight = 0,
 		measurePending = true,
 		selectionVersion = 0,
-		totalHeight = 0,
 		options = options,
 		entries = {},
 		positions = {

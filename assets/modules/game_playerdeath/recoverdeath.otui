@@ -169,6 +169,7 @@ RecoverDeathWindow < MainWindow
         @field baseTextExpireSingular: tr('You have <highlight>%d day</highlight> left to recover it.')
         @field baseTextRecoverableDeaths: tr('You can still recover %d other faints.')
         @field baseTextRecoverableDeathsSingular: tr('You can still recover %d other faint.')
+        @field baseTextRevokeOffer: tr('You can recover experience from your %d most recent faints, within %d days of each faint.')
 
     Panel
       id: blessPanel
