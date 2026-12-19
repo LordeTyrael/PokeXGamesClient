@@ -1,6 +1,6 @@
-# PokeXGames Client — 18/12/2026 build
+# PokeXGames Client — 19/12/2026 build
 
-PokeXGames · OTClient-based PokeTibia · x64 + win32 + Linux · build 1797589805
+PokeXGames · OTClient-based PokeTibia · x64 + win32 + Linux · build 1797676204
 
 Inventory of the decrypted client tree, counted as stored: the SPR is split into 45 parts and the LuaJIT modules were decompiled to `.lua`.
 
@@ -27,7 +27,7 @@ Inventory of the decrypted client tree, counted as stored: the SPR is split into
 | `.log` | 1 | 6.1 KB | client log |
 | `.md` | 1 | 1.6 KB | markdown demo text |
 | `.otmm` | 1 | 485 B | minimap |
-| `.rev` | 1 | 10 B | build id `1797589805` |
+| `.rev` | 1 | 10 B | build id `1797676204` |
 | **Total** | **8,574** | **2,690.8 MB** | |
 
 ## By top level
