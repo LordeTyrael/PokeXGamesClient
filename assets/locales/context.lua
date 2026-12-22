@@ -95,9 +95,9 @@ local context = {
 		"assets/modules/game_duel/duel.lui:296"
 	},
 	["%s (Error %d)"] = {
-		"assets/modules/game_shop/shop.lua:261",
-		"assets/modules/game_shop/shop.lua:367",
-		"assets/modules/game_shop/shop.lua:601",
+		"assets/modules/game_shop/shop.lua:263",
+		"assets/modules/game_shop/shop.lua:369",
+		"assets/modules/game_shop/shop.lua:610",
 		"assets/modules/menu_login/menu_login.lua:318",
 		"assets/modules/menu_createaccount/menu_createaccount.lua:134",
 		"assets/modules/menu_createcharacter/menu_createcharacter.lua:339",
@@ -259,10 +259,10 @@ local context = {
 		"assets/modules/menu_navbar/menu_navbar.lua:307"
 	},
 	["(Bonus: %s%%)"] = {
-		"assets/modules/game_shop/shop.lua:464",
-		"assets/modules/game_shop/shop.lua:467",
-		"assets/modules/game_shop/shop.lua:470",
-		"assets/modules/game_shop/shop.lua:473"
+		"assets/modules/game_shop/shop.lua:473",
+		"assets/modules/game_shop/shop.lua:476",
+		"assets/modules/game_shop/shop.lua:479",
+		"assets/modules/game_shop/shop.lua:482"
 	},
 	["(ERROR %d)"] = {
 		"assets/modules/stdlib/message.lua:14",
@@ -905,7 +905,7 @@ local context = {
 		"assets/modules/game_house/const.lua:120"
 	},
 	Addons = {
-		"assets/modules/game_shop/shop.lua:65",
+		"assets/modules/game_shop/shop.lua:66",
 		"assets/modules/game_customization/addons.lui:112",
 		"assets/modules/game_customization/customization.lui:65"
 	},
@@ -1085,7 +1085,7 @@ local context = {
 		"assets/modules/game_shop/withdraw.lui:39"
 	},
 	["Amount must be between 20 and 10000 reais."] = {
-		"assets/modules/game_shop/shop.lua:441"
+		"assets/modules/game_shop/shop.lua:450"
 	},
 	["An adventurer doesn't want to sit around doing nothing. They seek the thrill of exploration and adventure, never knowing what surprises they might encounter along the way.\n\nTodd Snap, a famous photographer who travels the world in pursuit of dreams and myths, is the mentor of this profession.\n\nUnlike other professions, an adventurer's routine is never predictable. It's all about mystery and discovery. Follow your Item Finder, maps, and clues to uncover treasure chests and explore places no one has ventured into before!"] = {
 		"assets/modules/game_tutorial/const.lua:71"
@@ -1140,19 +1140,19 @@ local context = {
 		"assets/modules/game_crafting/const.lua:27"
 	},
 	["Are you sure that you want to buy %s for %s diamonds and %s (%s dollars)?"] = {
-		"assets/modules/game_shop/shop.lua:728"
+		"assets/modules/game_shop/shop.lua:737"
 	},
 	["Are you sure that you want to buy %s for %s diamonds?"] = {
-		"assets/modules/game_shop/shop.lua:730"
+		"assets/modules/game_shop/shop.lua:739"
 	},
 	["Are you sure that you want to buy %s for %s for %s diamonds and %s (%s dollars)?"] = {
-		"assets/modules/game_shop/shop.lua:715"
+		"assets/modules/game_shop/shop.lua:724"
 	},
 	["Are you sure that you want to buy %s for %s for %s diamonds?"] = {
-		"assets/modules/game_shop/shop.lua:717"
+		"assets/modules/game_shop/shop.lua:726"
 	},
 	["Are you sure that you want to change from clan %s to %s for %s diamonds?"] = {
-		"assets/modules/game_shop/shop.lua:721"
+		"assets/modules/game_shop/shop.lua:730"
 	},
 	["Are you sure you do not want to share any comments, suggestions, or concerns?"] = {
 		"assets/modules/game_report/report.lua:417"
@@ -1450,7 +1450,7 @@ local context = {
 		"assets/modules/menu_gamewatch/menu_gamewatch.lua:551"
 	},
 	["Are you sure you want to withdraw %s %s to your character %s on %s world?"] = {
-		"assets/modules/game_shop/shop.lua:281"
+		"assets/modules/game_shop/shop.lua:283"
 	},
 	["Are you sure you want your Ditto to forget this Pokémon?"] = {
 		"assets/modules/game_pokemon/ditto.lua:50"
@@ -2142,7 +2142,7 @@ local context = {
 		"assets/modules/game_pokedex/pokedex.lui:628"
 	},
 	["Change your name"] = {
-		"assets/modules/game_shop/shop.lua:806"
+		"assets/modules/game_shop/shop.lua:815"
 	},
 	["Changed access from"] = {
 		"assets/modules/game_house/const.lua:104",
@@ -2331,7 +2331,7 @@ local context = {
 		"assets/modules/game_tg/tg.lui:26"
 	},
 	Clans = {
-		"assets/modules/game_shop/shop.lua:72",
+		"assets/modules/game_shop/shop.lua:73",
 		"assets/modules/game_poll/create_poll.lui:444"
 	},
 	Classic = {
@@ -3244,10 +3244,10 @@ local context = {
 		"assets/modules/game_hotkeys/actions.lua:173"
 	},
 	["Diamonds available in your account: %s"] = {
-		"assets/modules/game_shop/shop.lua:272"
+		"assets/modules/game_shop/shop.lua:274"
 	},
 	["Diamonds for character %s."] = {
-		"assets/modules/game_shop/shop.lua:572"
+		"assets/modules/game_shop/shop.lua:581"
 	},
 	Difficulty = {
 		"assets/modules/game_dungeon/ranks.lui:15",
@@ -3857,7 +3857,7 @@ local context = {
 		"assets/modules/game_usedballs/pokeballs.lua:491"
 	},
 	FREE = {
-		"assets/modules/game_shop/shop.lua:894"
+		"assets/modules/game_shop/shop.lua:903"
 	},
 	["Failed to connect to updater: %s"] = {
 		"assets/modules/menu_updater/menu_updater.lua:424"
@@ -4812,7 +4812,7 @@ local context = {
 		"assets/modules/game_join_dungeon/join_dungeon.lui:191"
 	},
 	["Insert a valid name."] = {
-		"assets/modules/game_shop/shop.lua:426"
+		"assets/modules/game_shop/shop.lua:435"
 	},
 	["Insert an objective for your team"] = {
 		"assets/modules/game_party/widgets/teamFinder.lui:441"
@@ -4978,7 +4978,7 @@ local context = {
 		"assets/modules/game_actionbar/const.lua:103"
 	},
 	["Is this information correct?\nName: %s\nCPF: %s\nPrice: %s\nTotal Diamonds: %s %s"] = {
-		"assets/modules/game_shop/shop.lua:476"
+		"assets/modules/game_shop/shop.lua:485"
 	},
 	["It doesn't work on map items"] = {
 		"assets/modules/game_look/const.lua:23"
@@ -5691,7 +5691,7 @@ local context = {
 	},
 	Market = {
 		"assets/modules/game_market/market.lui:60",
-		"assets/modules/game_shop/shop.lua:55",
+		"assets/modules/game_shop/shop.lua:56",
 		"assets/modules/game_notification/const.lua:57"
 	},
 	["Market History"] = {
@@ -6493,7 +6493,7 @@ local context = {
 		"assets/modules/gamelib/const.lua:644"
 	},
 	["Offer expires on %02d/%02d/%04d at %02d:%02d"] = {
-		"assets/modules/game_shop/shop.lua:943"
+		"assets/modules/game_shop/shop.lua:952"
 	},
 	Offers = {
 		"assets/modules/game_market/market.lui:87",
@@ -6737,7 +6737,7 @@ local context = {
 		"assets/modules/inspect/inspect.lua:953"
 	},
 	Outfits = {
-		"assets/modules/game_shop/shop.lua:60",
+		"assets/modules/game_shop/shop.lua:61",
 		"assets/modules/game_trainer_customization/trainer_customization.lui:390"
 	},
 	["Outland is a parallel world where wild Pokémon are very powerful. Only players level 150 or higher may enter this area. There are three portals to Outland: North, South, and East."] = {
@@ -6875,7 +6875,7 @@ local context = {
 		"assets/modules/game_shop/shop.lui:546"
 	},
 	["Pix code copied!"] = {
-		"assets/modules/game_shop/shop.lua:541"
+		"assets/modules/game_shop/shop.lua:550"
 	},
 	["Pix copy and paste QRCode"] = {
 		"assets/modules/game_shop/pix.lui:178"
@@ -7548,7 +7548,7 @@ local context = {
 		"assets/modules/menu_streamstore/const.lua:3"
 	},
 	["Remember, you can only register for the Global Tournament if the required Diamonds remain in your account balance and are not withdrawn to any character."] = {
-		"assets/modules/game_shop/shop.lua:284"
+		"assets/modules/game_shop/shop.lua:286"
 	},
 	["Remember, you cannot transfer to very crowded servers"] = {
 		"assets/modules/game_arena/arena.lui:90"
@@ -7890,7 +7890,7 @@ local context = {
 		"assets/modules/game_battlegrounds/game.lui:99"
 	},
 	["Sale expires on %02d/%02d/%04d at %02d:%02d"] = {
-		"assets/modules/game_shop/shop.lua:946"
+		"assets/modules/game_shop/shop.lua:955"
 	},
 	Sat = {
 		"assets/modules/uilib/uicalendar.lua:10",
@@ -9412,7 +9412,7 @@ local context = {
 		"assets/modules/game_party/widgets/styles.lui:286"
 	},
 	["This method is only available for people in Brazil."] = {
-		"assets/modules/game_shop/shop.lua:407"
+		"assets/modules/game_shop/shop.lua:416"
 	},
 	["This minigame involves guessing a password. Each empty box corresponds to a Pokémon, and each line corresponds to an attempt to guess the password. Each guess attempt must contain a Pokémon combination.\nIt is possible to figure out the passwords by knowing which Pokémon you cannot repeat, which are already in the proper position, and which require a different position.\nRed - The password does not contain this Pokémon;\nYellow - The password contains this Pokémon, but it is in the wrong position;\nGreen - The corresponding Pokémon is in the proper position.\n\nWith this in mind, take a guess!"] = {
 		"assets/modules/game_confirmation/minigame_mastermind.lui:109"
@@ -9452,6 +9452,9 @@ local context = {
 	},
 	["This party needs a voice chat. Do you want to join our Discord server?"] = {
 		"assets/modules/game_party/teamFinder.lua:495"
+	},
+	["This payment method is temporarily unavailable. Would you like to visit the support website to see other donation methods?"] = {
+		"assets/modules/game_shop/shop.lua:404"
 	},
 	["This player is not on your friend list. Be extra cautious of proposals that seem overly advantageous."] = {
 		"assets/modules/game_console/const.lua:236"
@@ -9930,7 +9933,7 @@ local context = {
 		"assets/modules/game_console/console.lui:328"
 	},
 	["Type a new name for your character"] = {
-		"assets/modules/game_shop/shop.lua:806"
+		"assets/modules/game_shop/shop.lua:815"
 	},
 	["Type your answer here"] = {
 		"assets/modules/game_report/report_feedback.lui:80"
@@ -10243,7 +10246,7 @@ local context = {
 	View = {
 		"assets/modules/game_house_floor/house_floor.lui:52",
 		"assets/modules/game_market/offers.lui:8",
-		"assets/modules/game_shop/shop.lua:779"
+		"assets/modules/game_shop/shop.lua:788"
 	},
 	["View Logs"] = {
 		"assets/modules/game_house/house_invite_logs.lua:207",
@@ -10714,10 +10717,10 @@ local context = {
 		"assets/modules/gameui/uigamemap.lua:105"
 	},
 	["You can't withdraw diamonds while watching TV."] = {
-		"assets/modules/game_shop/shop.lua:378"
+		"assets/modules/game_shop/shop.lua:380"
 	},
 	["You cannot buy this."] = {
-		"assets/modules/game_shop/shop.lua:963"
+		"assets/modules/game_shop/shop.lua:972"
 	},
 	["You cannot place two identical held items on a Pokémon."] = {
 		"assets/modules/game_tg/const.lua:3"
@@ -10735,7 +10738,7 @@ local context = {
 		"assets/modules/game_market/sell.lua:180"
 	},
 	["You cannot try this on."] = {
-		"assets/modules/game_shop/shop.lua:971"
+		"assets/modules/game_shop/shop.lua:980"
 	},
 	["You caught a %s!"] = {
 		"assets/modules/game_catch/catch.lua:14"
@@ -10763,13 +10766,13 @@ local context = {
 		"assets/modules/game_join_dungeon/dungeon_infos.lua:139"
 	},
 	["You don't have any diamonds on your account."] = {
-		"assets/modules/game_shop/shop.lua:253"
+		"assets/modules/game_shop/shop.lua:255"
 	},
 	["You don't have enough diamonds in your account."] = {
 		"assets/modules/game_shop/const.lua:6"
 	},
 	["You don't have enough diamonds."] = {
-		"assets/modules/game_shop/shop.lua:704",
+		"assets/modules/game_shop/shop.lua:713",
 		"assets/modules/menu_characters/tg_menu.lui:97"
 	},
 	["You don't have enough level to enter Dimensional Zones."] = {
@@ -10876,7 +10879,7 @@ local context = {
 		"assets/modules/game_tg/tg.lua:142"
 	},
 	["You have successfully withdrawn %s %s.\nIt may take a few minutes for the %s to arrive."] = {
-		"assets/modules/game_shop/shop.lua:362"
+		"assets/modules/game_shop/shop.lua:364"
 	},
 	["You have the Lunar Feather bonus active."] = {
 		"assets/modules/game_nightmare/widgets/contractDialogBrotherhood.lui:99"
@@ -11313,8 +11316,8 @@ local context = {
 		"assets/modules/game_management/animations.lui:16"
 	},
 	["a few moments"] = {
-		"assets/modules/game_shop/shop.lua:1174",
-		"assets/modules/game_shop/shop.lua:1179"
+		"assets/modules/game_shop/shop.lua:1183",
+		"assets/modules/game_shop/shop.lua:1188"
 	},
 	["a month ago"] = {
 		"assets/modules/menu_community/characters.lua:224"
@@ -11391,10 +11394,10 @@ local context = {
 		"assets/modules/game_house/const.lua:85"
 	},
 	diamond = {
-		"assets/modules/game_shop/shop.lua:293"
+		"assets/modules/game_shop/shop.lua:295"
 	},
 	diamonds = {
-		"assets/modules/game_shop/shop.lua:293"
+		"assets/modules/game_shop/shop.lua:295"
 	},
 	["does not contain '%s'"] = {
 		"assets/modules/stdlib/validator.lua:118"

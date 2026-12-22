@@ -9,6 +9,7 @@ local p_generatedImages = 0
 local p_restockDeadlines = {}
 local p_isShopAvailable = true
 local p_unavailableMessage
+local p_isPixEnabled = true
 
 function init()
 	e_styler = g_styler:fork("shop")
@@ -220,6 +221,8 @@ function refreshAccountDiamonds()
 		local res = cjson.decode(body)
 		local diamonds = res.diamonds
 
+		p_isPixEnabled = res.pix_enabled ~= false
+
 		_updateAccountDiamonds(diamonds)
 	end, function(e)
 		return
@@ -396,6 +399,14 @@ function showAccountDiamondsNotification(params)
 end
 
 function openPixWindow()
+	if not p_isPixEnabled then
+		UIMessageBox.displayYesNoBox("MessageBox", "xf071", tr("This payment method is temporarily unavailable. Would you like to visit the support website to see other donation methods?"), function()
+			g_account:donate()
+		end)
+
+		return
+	end
+
 	local settingsHash = g_account:getSettingsHash()
 
 	e_namePix:setChecked(g_settings.getBoolean("hide-pix-name" .. settingsHash))
