@@ -2,8 +2,8 @@ indexname: pxgmeclient
 assets:
   -
     path: /assets/appbuild.krev
-    hash: 8801af6e5a978b413076e6f7289def1a8e561af9
-    time: 1797940823
+    hash: fdeb2e600d8c0af78e91f8d2e31475dbb79a5393
+    time: 1798629752
   -
     path: /assets/appicon.kpng
     hash: 1c32be9955d3f73f14f687796fbe635688d677ad
@@ -19054,12 +19054,12 @@ assets:
     time: 1797857493
   -
     path: /assets/locales/context.klua
-    hash: 253b00dc6d086e07a6172f1ea2435db1f41ff951
-    time: 1797940823
+    hash: 28ec2ef001c1d9f1c63bfc43ed7fcad68b3a92bf
+    time: 1798629752
   -
     path: /assets/locales/context.klua32
-    hash: d377df4a265c04ffc0efd3474ad4bdbb4ac46d90
-    time: 1797940823
+    hash: a10c8081dff00c6cf95541b5b49c9a097c64a386
+    time: 1798629752
   -
     path: /assets/locales/en-us.klua
     hash: 8db124f23889cfac9a36e6da2d61d8d069010460
@@ -19070,28 +19070,28 @@ assets:
     time: 1797857493
   -
     path: /assets/locales/es-419.klua
-    hash: 9928e7f80d943fb11834d243ce433cc31ff12dc0
-    time: 1797940823
+    hash: 8656bb06c17d7cf544248ff894129b006b558e7d
+    time: 1798629752
   -
     path: /assets/locales/es-419.klua32
-    hash: 60acdac01b4bc2dbc869e64180286a48e441b661
-    time: 1797940823
+    hash: b79babfda6eca126e28edddb1b0d63278f7cd2f3
+    time: 1798629752
   -
     path: /assets/locales/pl-pl.klua
-    hash: 924e660a6b36054dc9116bc6a028af617ae043e8
-    time: 1797940824
+    hash: ce7ada8d1f6fd7fd4ffff2852bbe2c34c6667ce0
+    time: 1798629752
   -
     path: /assets/locales/pl-pl.klua32
-    hash: 5721171b4284d780aafd5af1233fd415bd4454be
-    time: 1797940824
+    hash: f6b048d4bafef96c55297dbf04a6a9819b03ab65
+    time: 1798629752
   -
     path: /assets/locales/pt-br.klua
-    hash: ac42e9b3ddec029de174cdc93f662fb9766a6218
-    time: 1797940824
+    hash: 35453bdaab415492b56d1f52870a68a0df309a05
+    time: 1798629752
   -
     path: /assets/locales/pt-br.klua32
-    hash: a5099db72b3d2c7762a7fd136e35b1d213389154
-    time: 1797940824
+    hash: 256ac9babe967091bbca9bd85da62fc584d8e2a1
+    time: 1798629752
   -
     path: /assets/modules/discord/discord.klmod
     hash: f0cae91812b1421456da86b313099be4ae6c7d1b
@@ -35470,12 +35470,12 @@ assets:
     time: 1718905732
   -
     path: /pxgme-linux
-    hash: 47345f7dd7b5bce773e51c867d11e72e576a26a4
-    time: 1797596413
+    hash: 5a06454b8ac0daf2c13176fdab390e0fc424e85e
+    time: 1798629753
   -
     path: /pxgme.exe
-    hash: 6e7bad969fdd98af9fc0a30ed44033da4d4714d2
-    time: 1797857627
+    hash: b767314eb48fbd25eb4910aa1b8dff0bd1ce2826
+    time: 1798629753
   -
     path: /win32/d3dcompiler_47.dll
     hash: 76012f31db8618624bc8b563698b2669365e49cb
@@ -35490,7 +35490,7 @@ assets:
     time: 1669742896
   -
     path: /win32/pxgme32.exe
-    hash: 26839b6485bf08a14c2038d7220155f2a13a9eb4
-    time: 1797857627
-hash: 0b7720fd77fcef28702aa70f600b6808cec1bfb5
-date: 1797900857
+    hash: 74eb2380e893139696437b3aebbd889df760eaf3
+    time: 1798629754
+hash: 41f53f08502990c7d20aab1a4926ad3c6260dcce
+date: 1798626625
